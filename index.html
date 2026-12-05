@@ -813,45 +813,8 @@
     transform:none !important;
   }
 
-  /* ---- Animated Research Thumbnail Patterns ---- */
-  .guilloche-even{
-    transform-origin:320px 180px;
-    animation:rosetteCW 42s linear infinite;
-  }
-  .guilloche-odd{
-    transform-origin:320px 180px;
-    animation:rosetteCCW 52s linear infinite;
-  }
-  @keyframes rosetteCW{
-    from{transform:rotate(0deg);}
-    to{transform:rotate(360deg);}
-  }
-  @keyframes rosetteCCW{
-    from{transform:rotate(360deg);}
-    to{transform:rotate(0deg);}
-  }
-
-  #p2-lines path{
-    stroke-dasharray:90 18;
-    animation:streamFlow 16s linear infinite;
-  }
-  @keyframes streamFlow{
-    from{stroke-dashoffset:0;}
-    to{stroke-dashoffset:432;}
-  }
-
-  #p2-dots{
-    transform-origin:320px 180px;
-    animation:particlesDrift 16s ease-in-out infinite alternate;
-  }
-  @keyframes particlesDrift{
-    0%{transform:translate(0,0);}
-    50%{transform:translate(-14px,7px) scale(1.02);}
-    100%{transform:translate(12px,-6px) scale(0.98);}
-  }
-
   @media (prefers-reduced-motion: reduce){
-    #p-aaai-c1,#p-aaai-c2,.guilloche-even,.guilloche-odd,#p1-dots,#p2-lines path,#p2-dots{
+    #p-aaai-c1,#p-aaai-c2,#p-ieee-pat,#p-comsys-pat,#p-ts-pat,#p1-dots,#p2-lines path,#p2-dots{
       animation:none!important;
       transform:none!important;
     }
@@ -985,42 +948,19 @@
           <!-- 4. Financial TS Forecasting Preprint -->
           <div class="yt-card">
             <div class="yt-thumb">
-              <svg class="yt-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Evolution of Financial Time Series Forecasting: Econometric baseline expanding into probabilistic quantile fan and multimodal attention arcs">
+              <svg class="yt-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Evolution of Financial Time Series Forecasting: Harmonic ridge-wave field">
                 <defs>
                   <linearGradient id="p-ts-bg" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#090714"/>
-                    <stop offset="55%" stop-color="#0d081c"/>
                     <stop offset="100%" stop-color="#030208"/>
-                  </linearGradient>
-                  <radialGradient id="p-ts-glow" cx="68%" cy="48%" r="55%">
-                    <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
-                    <stop offset="50%" stop-color="#6366f1" stop-opacity="0.09"/>
-                    <stop offset="100%" stop-color="#04030a" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="p-ts-fan-outer" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.02"/>
-                    <stop offset="50%" stop-color="#818cf8" stop-opacity="0.14"/>
-                    <stop offset="100%" stop-color="#c084fc" stop-opacity="0.22"/>
-                  </linearGradient>
-                  <linearGradient id="p-ts-fan-mid" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.04"/>
-                    <stop offset="55%" stop-color="#a855f7" stop-opacity="0.20"/>
-                    <stop offset="100%" stop-color="#e879f9" stop-opacity="0.26"/>
-                  </linearGradient>
-                  <linearGradient id="p-ts-fan-inner" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.06"/>
-                    <stop offset="60%" stop-color="#c084fc" stop-opacity="0.26"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.30"/>
                   </linearGradient>
                   <linearGradient id="p-ts-spine" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#6366f1"/>
-                    <stop offset="48%" stop-color="#a855f7"/>
-                    <stop offset="82%" stop-color="#e879f9"/>
+                    <stop offset="50%" stop-color="#a855f7"/>
                     <stop offset="100%" stop-color="#38bdf8"/>
                   </linearGradient>
                 </defs>
                 <rect width="640" height="360" fill="url(#p-ts-bg)"/>
-                <rect width="640" height="360" fill="url(#p-ts-glow)"/>
                 <g id="p-ts-pat"></g>
               </svg>
             </div>
@@ -1531,254 +1471,121 @@
     }
     updateAAAI(0);
 
-    // 2. IEEE: Smooth Multi-Loop Harmonograph Lissajous Ribbon with Dynamic 3D Phase Animation
-    var gIEEE=document.getElementById('p-ieee-pat');
-    var updateRibbon = null;
+    // 2. IEEE (P²INNs): Coupled 2D Vector Field Lattice (Crisp oriented needles flowing in a continuous curl field)
+    var gIEEE = document.getElementById('p-ieee-pat');
+    var ieeeNeedles = [];
     if(gIEEE){
-      var ribbonConfigs = [
-        { phase: 0.0, stroke: '#57C7B0', width: 2.0, opacity: 0.8 },
-        { phase: 0.35, stroke: '#7FC77A', width: 1.4, opacity: 0.6 },
-        { phase: 0.7, stroke: '#00f5d4', width: 1.0, opacity: 0.45 },
-        { phase: 1.05, stroke: '#6BAEEF', width: 0.8, opacity: 0.35 }
-      ];
-      var ribbonPaths = ribbonConfigs.map(function(cfg){
-        var pPath = document.createElementNS(svgNS, 'path');
-        pPath.setAttribute('fill', 'none');
-        pPath.setAttribute('stroke', cfg.stroke);
-        pPath.setAttribute('stroke-width', cfg.width);
-        pPath.setAttribute('opacity', cfg.opacity);
-        gIEEE.appendChild(pPath);
-        return { el: pPath, basePhase: cfg.phase };
-      });
-
-      updateRibbon = function(phaseOffset){
-        var steps = 360;
-        ribbonPaths.forEach(function(item){
-          var curPhase = item.basePhase + phaseOffset;
-          var dStr = '';
-          for(var si=0; si<=steps; si++){
-            var t = (si / steps) * (Math.PI * 6);
-            var x = 320 + 265 * Math.sin(3 * t) * Math.cos(t + curPhase);
-            var y = 180 + 135 * Math.sin(4 * t + curPhase * 1.4);
-            dStr += (si === 0 ? 'M' : ' L') + x.toFixed(1) + ' ' + y.toFixed(1);
-          }
-          item.el.setAttribute('d', dStr);
-        });
-      };
-
-      updateRibbon(0);
-    }
-
-    // 3. COMSYS: Multi-Harmonic Guilloché Rosette Curves (Counter-Rotating Kaleidoscopic Mandala)
-    var gCOM=document.getElementById('p-comsys-pat');
-    if(gCOM){
-      var gEven = document.createElementNS(svgNS, 'g');
-      gEven.setAttribute('class', 'guilloche-even');
-      var gOdd = document.createElementNS(svgNS, 'g');
-      gOdd.setAttribute('class', 'guilloche-odd');
-      var layers = 28;
-      for(var i = 0; i < layers; i++){
-        var rBase = 26 + i * 5.6;
-        var amp = 14 + (i % 5) * 4.5;
-        var lobes = 6 + (i % 4) * 2; // 6, 8, 10, 12 harmonic lobes
-        var phase = i * 0.17;
-        var dStr = '';
-        var steps = 220;
-        for(var s = 0; s <= steps; s++){
-          var theta = (s / steps) * Math.PI * 2;
-          var r = rBase + amp * Math.cos(lobes * theta + phase);
-          var x = 320 + r * 1.58 * Math.cos(theta);
-          var y = 180 + r * 0.94 * Math.sin(theta);
-          dStr += (s === 0 ? 'M' : ' L') + x.toFixed(1) + ' ' + y.toFixed(1);
-        }
-        dStr += ' Z';
-        var pPath = document.createElementNS(svgNS, 'path');
-        pPath.setAttribute('d', dStr);
-        pPath.setAttribute('fill', 'none');
-        pPath.setAttribute('stroke', i % 2 === 0 ? '#f59e0b' : '#fbbf24');
-        pPath.setAttribute('stroke-width', (0.75 + (i % 3) * 0.3).toFixed(2));
-        var op = Math.max(0.12, Math.min(0.72, 0.2 + 0.55 * Math.sin((i / layers) * Math.PI))).toFixed(2);
-        pPath.setAttribute('opacity', op);
-        if(i % 2 === 0){
-          gEven.appendChild(pPath);
-        } else {
-          gOdd.appendChild(pPath);
+      for(var iy = 22; iy <= 338; iy += 26){
+        for(var ix = 22; ix <= 618; ix += 26){
+          var ln = document.createElementNS(svgNS, 'line');
+          ln.setAttribute('stroke', ((ix + iy) / 26) % 3 === 0 ? '#7FC77A' : '#57C7B0');
+          ln.setAttribute('stroke-width', '1.6');
+          ln.setAttribute('stroke-linecap', 'round');
+          gIEEE.appendChild(ln);
+          ieeeNeedles.push({ el: ln, x: ix, y: iy });
         }
       }
-      gCOM.appendChild(gEven);
-      gCOM.appendChild(gOdd);
     }
 
-    // 4. Financial TS Forecasting: Evolutionary Horizon (Econometrics -> Foundation Quantile Fan -> Multimodal Attention)
-    var gTS = document.getElementById('p-ts-pat');
-    var tsFanBands = [], tsFanEdges = [], tsArcs = [], tsNodes = [], tsSpine = null;
-
-    function tsMeanY(x, t){
-      // Smooth regime shift: calm mean-reverting econometrics -> richer foundation-model dynamics
-      var blend = Math.max(0, Math.min(1, (x - 140) / 220));
-      var classical = 188 + 18 * Math.sin(0.022 * x + t * 0.45) + 7 * Math.cos(0.045 * x - t * 0.3);
-      var foundation = 176 + 34 * Math.sin(0.011 * x - t * 0.72 + 0.6) + 16 * Math.cos(0.023 * x + t * 0.55) - 18 * blend * Math.sin(0.006 * x + t * 0.25);
-      return classical * (1 - blend) + foundation * blend;
+    function updateIEEE(tSec){
+      if(!gIEEE) return;
+      for(var i = 0; i < ieeeNeedles.length; i++){
+        var n = ieeeNeedles[i];
+        var angle = Math.sin(n.x * 0.011 + tSec * 0.65) * 1.4 + Math.cos(n.y * 0.014 - tSec * 0.5) * 1.4;
+        var mag = 0.5 + 0.5 * Math.sin(n.x * 0.016 - n.y * 0.012 + tSec * 0.9);
+        var len = 5.5 + mag * 5.0;
+        var dx = Math.cos(angle) * len;
+        var dy = Math.sin(angle) * len;
+        n.el.setAttribute('x1', (n.x - dx).toFixed(1));
+        n.el.setAttribute('y1', (n.y - dy).toFixed(1));
+        n.el.setAttribute('x2', (n.x + dx).toFixed(1));
+        n.el.setAttribute('y2', (n.y + dy).toFixed(1));
+        n.el.setAttribute('opacity', (0.22 + mag * 0.65).toFixed(2));
+      }
     }
+    updateIEEE(0);
 
-    function tsSpread(x, t){
-      if(x <= 120) return 4;
-      var u = Math.min(1, (x - 120) / 520);
-      var breathe = 1 + 0.10 * Math.sin(t * 0.85 - x * 0.008);
-      return (4 + 108 * Math.pow(u, 1.55)) * breathe;
-    }
-
-    if(gTS){
-      // Stage 2: Nested probabilistic quantile fan bands (90%, 60%, 30%)
-      [
-        { scale: 1.00, fill: 'url(#p-ts-fan-outer)' },
-        { scale: 0.64, fill: 'url(#p-ts-fan-mid)' },
-        { scale: 0.34, fill: 'url(#p-ts-fan-inner)' }
-      ].forEach(function(band){
-        var pBand = document.createElementNS(svgNS, 'path');
-        pBand.setAttribute('fill', band.fill);
-        pBand.setAttribute('stroke', 'none');
-        gTS.appendChild(pBand);
-        tsFanBands.push({ el: pBand, scale: band.scale });
-      });
-
-      // Quantile envelope boundary curves (smooth solid lines)
-      [
-        { sign: 1, scale: 1.0, stroke: '#c084fc', op: 0.45 },
-        { sign: -1, scale: 1.0, stroke: '#38bdf8', op: 0.40 },
-        { sign: 1, scale: 0.64, stroke: '#e879f9', op: 0.35 },
-        { sign: -1, scale: 0.64, stroke: '#818cf8', op: 0.35 }
-      ].forEach(function(edge){
-        var pEdge = document.createElementNS(svgNS, 'path');
-        pEdge.setAttribute('fill', 'none');
-        pEdge.setAttribute('stroke', edge.stroke);
-        pEdge.setAttribute('stroke-width', '1.0');
-        pEdge.setAttribute('opacity', edge.op.toFixed(2));
-        gTS.appendChild(pEdge);
-        tsFanEdges.push({ el: pEdge, sign: edge.sign, scale: edge.scale });
-      });
-
-      // Primary foundation trajectory spine
-      tsSpine = document.createElementNS(svgNS, 'path');
-      tsSpine.setAttribute('fill', 'none');
-      tsSpine.setAttribute('stroke', 'url(#p-ts-spine)');
-      tsSpine.setAttribute('stroke-width', '2.2');
-      tsSpine.setAttribute('stroke-linecap', 'round');
-      tsSpine.setAttribute('opacity', '0.92');
-      gTS.appendChild(tsSpine);
-
-      // Stage 3: Multimodal LLM attention arcs (linking past anchors to future forecast modes)
-      var arcDefs = [
-        { x1: 84,  x2: 390, qOffset: 0.0,  color: '#a855f7', arch: -58, phase: 0.0 },
-        { x1: 140, x2: 468, qOffset: 0.55, color: '#e879f9', arch: -68, phase: 1.1 },
-        { x1: 196, x2: 536, qOffset: -0.55,color: '#38bdf8', arch: 62,  phase: 2.2 },
-        { x1: 224, x2: 592, qOffset: 0.25, color: '#c084fc', arch: -48, phase: 3.1 },
-        { x1: 280, x2: 560, qOffset: -0.25,color: '#818cf8', arch: 46,  phase: 4.0 }
-      ];
-      arcDefs.forEach(function(ad){
-        var pArc = document.createElementNS(svgNS, 'path');
-        pArc.setAttribute('fill', 'none');
-        pArc.setAttribute('stroke', ad.color);
-        pArc.setAttribute('stroke-width', '1.05');
-        pArc.setAttribute('stroke-linecap', 'round');
-        gTS.appendChild(pArc);
-        tsArcs.push({ el: pArc, def: ad });
-      });
-
-      // Generative token & regime anchor nodes
-      var nodeDefs = [
-        { x: 84,  qOffset: 0.0,   r: 2.6, color: '#6366f1', halo: false, phase: 0.2 },
-        { x: 140, qOffset: 0.0,   r: 2.8, color: '#818cf8', halo: false, phase: 0.9 },
-        { x: 196, qOffset: 0.0,   r: 3.0, color: '#818cf8', halo: false, phase: 1.6 },
-        { x: 280, qOffset: 0.0,   r: 3.8, color: '#e9d5ff', halo: true,  phase: 0.0 },
-        { x: 390, qOffset: 0.0,   r: 3.0, color: '#c084fc', halo: true,  phase: 2.1 },
-        { x: 468, qOffset: 0.55,  r: 2.8, color: '#e879f9', halo: false, phase: 2.8 },
-        { x: 536, qOffset: -0.55, r: 2.8, color: '#38bdf8', halo: false, phase: 3.5 },
-        { x: 560, qOffset: -0.25, r: 2.4, color: '#818cf8', halo: false, phase: 4.1 },
-        { x: 592, qOffset: 0.25,  r: 3.2, color: '#f0abfc', halo: true,  phase: 4.8 }
-      ];
-      nodeDefs.forEach(function(nd){
-        var haloEl = null;
-        if(nd.halo){
-          haloEl = document.createElementNS(svgNS, 'circle');
-          haloEl.setAttribute('fill', 'none');
-          haloEl.setAttribute('stroke', nd.color);
-          haloEl.setAttribute('stroke-width', '1.0');
-          gTS.appendChild(haloEl);
+    // 3. COMSYS (DICE-RoBERTa): Concentric Harmonic Entropy Arcs (Rotating segmented rings)
+    var gCOM = document.getElementById('p-comsys-pat');
+    var comArcs = [];
+    if(gCOM){
+      var nComRings = 16;
+      for(var ci = 0; ci < nComRings; ci++){
+        var r = 24 + ci * 18;
+        var segs = 3 + (ci % 4);
+        var speed = (ci % 2 === 0 ? 1 : -1) * (0.14 + (ci % 5) * 0.045);
+        var color = ci % 3 === 0 ? '#fbbf24' : '#f59e0b';
+        var sw = (1.1 + (ci % 3) * 0.45).toFixed(2);
+        var baseOp = (0.24 + 0.52 * Math.sin(((ci + 1) / (nComRings + 1)) * Math.PI)).toFixed(2);
+        for(var si = 0; si < segs; si++){
+          var pArc = document.createElementNS(svgNS, 'path');
+          pArc.setAttribute('fill', 'none');
+          pArc.setAttribute('stroke', color);
+          pArc.setAttribute('stroke-width', sw);
+          pArc.setAttribute('stroke-linecap', 'round');
+          pArc.setAttribute('opacity', baseOp);
+          gCOM.appendChild(pArc);
+          comArcs.push({
+            el: pArc,
+            r: r,
+            segs: segs,
+            segIdx: si,
+            speed: speed,
+            phase: ci * 0.42,
+            spanRatio: 0.48 + (ci % 3) * 0.12
+          });
         }
-        var cNode = document.createElementNS(svgNS, 'circle');
-        cNode.setAttribute('r', nd.r.toFixed(1));
-        cNode.setAttribute('fill', nd.color);
-        gTS.appendChild(cNode);
-        tsNodes.push({ el: cNode, halo: haloEl, def: nd });
-      });
+      }
+    }
+
+    function updateCOMSYS(tSec){
+      if(!gCOM) return;
+      for(var i = 0; i < comArcs.length; i++){
+        var a = comArcs[i];
+        var slice = (Math.PI * 2) / a.segs;
+        var startA = a.phase + a.segIdx * slice + tSec * a.speed;
+        var endA = startA + slice * a.spanRatio;
+        var x1 = 320 + a.r * Math.cos(startA);
+        var y1 = 180 + a.r * Math.sin(startA);
+        var x2 = 320 + a.r * Math.cos(endA);
+        var y2 = 180 + a.r * Math.sin(endA);
+        var largeArc = (endA - startA) > Math.PI ? 1 : 0;
+        a.el.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A' + a.r + ' ' + a.r + ' 0 ' + largeArc + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1));
+      }
+    }
+    updateCOMSYS(0);
+
+    // 4. Financial TS Forecasting: Harmonic Ridge-Wave Field (Minimalist layered wave packets)
+    var gTS = document.getElementById('p-ts-pat');
+    var tsRidges = [];
+    var nTSRidges = 16;
+    if(gTS){
+      for(var ti = 0; ti < nTSRidges; ti++){
+        var pRidge = document.createElementNS(svgNS, 'path');
+        pRidge.setAttribute('fill', 'none');
+        pRidge.setAttribute('stroke', 'url(#p-ts-spine)');
+        pRidge.setAttribute('stroke-width', ti % 4 === 0 ? '1.8' : '1.15');
+        pRidge.setAttribute('stroke-linecap', 'round');
+        var rOp = (0.18 + 0.62 * Math.sin(((ti + 1) / (nTSRidges + 1)) * Math.PI)).toFixed(2);
+        pRidge.setAttribute('opacity', rOp);
+        gTS.appendChild(pRidge);
+        tsRidges.push({ el: pRidge, idx: ti, yBase: 44 + ti * 18.2 });
+      }
     }
 
     function updateTSForecast(tSec){
       if(!gTS) return;
-      var step = 10;
-
-      // Compute spine & quantile fan paths
-      var spinePts = [];
-      for(var x = 0; x <= 640; x += step){
-        spinePts.push({ x: x, y: tsMeanY(x, tSec), s: tsSpread(x, tSec) });
-      }
-
-      for(var bi = 0; bi < tsFanBands.length; bi++){
-        var b = tsFanBands[bi];
-        var dTop = '', dBot = '';
-        for(var pi = 0; pi < spinePts.length; pi++){
-          var pt = spinePts[pi];
-          var yTop = pt.y - pt.s * b.scale;
-          var yBot = pt.y + pt.s * b.scale;
-          dTop += (pi === 0 ? 'M' : ' L') + pt.x + ' ' + yTop.toFixed(1);
-          dBot = ' L' + pt.x + ' ' + yBot.toFixed(1) + dBot;
+      for(var i = 0; i < tsRidges.length; i++){
+        var r = tsRidges[i];
+        var dStr = '';
+        for(var x = 0; x <= 640; x += 12){
+          var env = Math.exp(-Math.pow((x - 340) / 210, 2));
+          var w1 = Math.sin(x * 0.024 - tSec * 1.15 + r.idx * 0.45);
+          var w2 = Math.cos(x * 0.041 + tSec * 0.75 - r.idx * 0.3);
+          var y = r.yBase + (w1 * 14 + w2 * 7) * (0.28 + 0.92 * env);
+          dStr += (x === 0 ? 'M' : ' L') + x + ' ' + y.toFixed(1);
         }
-        b.el.setAttribute('d', dTop + dBot + ' Z');
-      }
-
-      for(var ei = 0; ei < tsFanEdges.length; ei++){
-        var ed = tsFanEdges[ei];
-        var dEd = '';
-        for(var pi2 = 0; pi2 < spinePts.length; pi2++){
-          var pt2 = spinePts[pi2];
-          var yEd = pt2.y + ed.sign * pt2.s * ed.scale;
-          dEd += (pi2 === 0 ? 'M' : ' L') + pt2.x + ' ' + yEd.toFixed(1);
-        }
-        ed.el.setAttribute('d', dEd);
-      }
-
-      if(tsSpine){
-        var dSp = '';
-        for(var si = 0; si < spinePts.length; si++){
-          dSp += (si === 0 ? 'M' : ' L') + spinePts[si].x + ' ' + spinePts[si].y.toFixed(1);
-        }
-        tsSpine.setAttribute('d', dSp);
-      }
-
-      for(var ai = 0; ai < tsArcs.length; ai++){
-        var arc = tsArcs[ai];
-        var y1 = tsMeanY(arc.def.x1, tSec);
-        var y2 = tsMeanY(arc.def.x2, tSec) + arc.def.qOffset * tsSpread(arc.def.x2, tSec);
-        var cx = (arc.def.x1 + arc.def.x2) * 0.5;
-        var cy = (y1 + y2) * 0.5 + arc.def.arch;
-        arc.el.setAttribute('d', 'M' + arc.def.x1 + ' ' + y1.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + arc.def.x2 + ' ' + y2.toFixed(1));
-        arc.el.setAttribute('stroke-opacity', (0.20 + 0.30 * (0.5 + 0.5 * Math.sin(tSec * 1.4 + arc.def.phase))).toFixed(2));
-      }
-
-      for(var ni = 0; ni < tsNodes.length; ni++){
-        var nd = tsNodes[ni];
-        var ny = tsMeanY(nd.def.x, tSec) + nd.def.qOffset * tsSpread(nd.def.x, tSec);
-        var pulse = 0.5 + 0.5 * Math.sin(tSec * 2.1 + nd.def.phase);
-        nd.el.setAttribute('cx', nd.def.x);
-        nd.el.setAttribute('cy', ny.toFixed(1));
-        nd.el.setAttribute('opacity', (0.55 + 0.42 * pulse).toFixed(2));
-        if(nd.halo){
-          nd.halo.setAttribute('cx', nd.def.x);
-          nd.halo.setAttribute('cy', ny.toFixed(1));
-          nd.halo.setAttribute('r', (nd.def.r + 3.2 + 3.5 * pulse).toFixed(1));
-          nd.halo.setAttribute('opacity', (0.45 * (1 - pulse * 0.7)).toFixed(2));
-        }
+        r.el.setAttribute('d', dStr);
       }
     }
     updateTSForecast(0);
@@ -1814,29 +1621,49 @@
     }
     updateWeightSpace(0);
 
-    // 6. Rippleflow: horizontal flow lines displaced by ripple + scattered accent dots
-    var g2=document.getElementById('p2-lines');
+    // 6. Diffusion Physics: Animated Rippleflow + Drifting Particles
+    var g2 = document.getElementById('p2-lines');
+    var g2d = document.getElementById('p2-dots');
+    var p2Lines = [], p2Particles = [];
     if(g2){
-      var r2=mulberry32(7);
-      for(var i2=0;i2<14;i2++){
-        var y0=30+i2*23, d='M0 '+y0.toFixed(1);
-        for(var x2=0;x2<=640;x2+=16){
-          var dy=Math.sin(x2*0.024+ i2*0.7)*7 + Math.sin(x2*0.006)*5;
-          d+=' L'+x2+' '+(y0+dy).toFixed(1);
-        }
-        var p=document.createElementNS(svgNS,'path');
-        p.setAttribute('d',d);
-        p.setAttribute('opacity',(0.18+r2()*0.5).toFixed(2));
+      var r2 = mulberry32(7);
+      for(var i2 = 0; i2 < 14; i2++){
+        var y0 = 30 + i2 * 23;
+        var p = document.createElementNS(svgNS, 'path');
+        p.setAttribute('opacity', (0.18 + r2() * 0.5).toFixed(2));
         g2.appendChild(p);
+        p2Lines.push({ el: p, y0: y0, idx: i2 });
       }
-      var g2d=document.getElementById('p2-dots');
-      for(var k=0;k<26;k++){
-        var c2=document.createElementNS(svgNS,'circle');
-        c2.setAttribute('cx',(r2()*640).toFixed(1));c2.setAttribute('cy',(r2()*360).toFixed(1));
-        c2.setAttribute('r',(1.5+r2()*3).toFixed(1));c2.setAttribute('opacity',(0.3+r2()*0.6).toFixed(2));
+      for(var k = 0; k < 26; k++){
+        var c2 = document.createElementNS(svgNS, 'circle');
+        var bx = r2() * 640, by = r2() * 360, br = 1.5 + r2() * 3;
+        c2.setAttribute('r', br.toFixed(1));
+        c2.setAttribute('opacity', (0.3 + r2() * 0.6).toFixed(2));
         g2d.appendChild(c2);
+        p2Particles.push({ el: c2, x: bx, y: by, phase: r2() * Math.PI * 2, speed: 0.45 + r2() * 0.6 });
       }
     }
+
+    function updateDiffusion(tSec){
+      if(!g2) return;
+      for(var i = 0; i < p2Lines.length; i++){
+        var ln = p2Lines[i];
+        var d = 'M0 ' + (ln.y0 + Math.sin(ln.idx * 0.7 - tSec * 0.9) * 7).toFixed(1);
+        for(var x2 = 16; x2 <= 640; x2 += 16){
+          var dy = Math.sin(x2 * 0.024 + ln.idx * 0.7 - tSec * 0.9) * 7 + Math.sin(x2 * 0.006 + tSec * 0.4) * 5;
+          d += ' L' + x2 + ' ' + (ln.y0 + dy).toFixed(1);
+        }
+        ln.el.setAttribute('d', d);
+      }
+      for(var k = 0; k < p2Particles.length; k++){
+        var pt = p2Particles[k];
+        var px = (pt.x + tSec * 14 * pt.speed) % 640;
+        var py = pt.y + Math.sin(tSec * 1.1 + pt.phase) * 7;
+        pt.el.setAttribute('cx', px.toFixed(1));
+        pt.el.setAttribute('cy', py.toFixed(1));
+      }
+    }
+    updateDiffusion(0);
 
     // Unified Performance-Optimized Animation Loop (Pauses when off-screen)
     if(!rm){
@@ -1851,9 +1678,11 @@
         var elapsedSec = (timestamp - startTs) * 0.001;
 
         if(gAAAI) updateAAAI(elapsedSec);
-        if(updateRibbon) updateRibbon(elapsedSec * 0.22);
+        if(gIEEE) updateIEEE(elapsedSec);
+        if(gCOM) updateCOMSYS(elapsedSec);
         if(gTS) updateTSForecast(elapsedSec);
         if(g1) updateWeightSpace(elapsedSec);
+        if(g2) updateDiffusion(elapsedSec);
 
         researchRaf = requestAnimationFrame(animateResearch);
       }
