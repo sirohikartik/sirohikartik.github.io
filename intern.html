@@ -61,6 +61,50 @@
     box-shadow: 0 32px 100px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
     overflow: hidden;
     transform-origin: center center;
+    perspective: 1800px;
+    transform-style: preserve-3d;
+  }
+
+  /* Transition FX Layer (laser scanline + quantum shockwave ring) */
+  #fx-scanline {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: -12%;
+    width: 10%;
+    background: linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.35) 55%, rgba(255, 255, 255, 0.85) 85%, transparent 100%);
+    transform: skewX(-14deg);
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+  }
+  #fx-scanline.fire {
+    animation: scanSweep 0.82s var(--ease-out-expo) forwards;
+  }
+  @keyframes scanSweep {
+    0% { left: -14%; opacity: 0.95; }
+    85% { opacity: 0.85; }
+    100% { left: 112%; opacity: 0; }
+  }
+
+  #fx-ring {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 120px; height: 120px;
+    margin-left: -60px; margin-top: -60px;
+    border-radius: 50%;
+    border: 3px solid rgba(14, 165, 233, 0.75);
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.55), inset 0 0 30px rgba(14, 165, 233, 0.35);
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  #fx-ring.fire {
+    animation: ringBurst 0.9s var(--ease-out-expo) forwards;
+  }
+  @keyframes ringBurst {
+    0% { transform: scale(0.1); opacity: 0.95; }
+    100% { transform: scale(15); opacity: 0; }
   }
 
   /* Subtle ambient grid shimmer on light slides */
@@ -75,7 +119,7 @@
     opacity: 0.7;
   }
 
-  /* Slides */
+  /* Slides + Bespoke Choreographed Transitions */
   .slide {
     position: absolute;
     inset: 0;
@@ -87,26 +131,96 @@
     visibility: hidden;
     pointer-events: none;
     z-index: 1;
-    filter: blur(5px);
+    will-change: transform, opacity, clip-path, filter;
     transform: translate3d(72px, 0, 0) scale(0.975);
-    transition: opacity 0.6s var(--ease-out-expo),
-                transform 0.72s var(--ease-out-expo),
+    transition: opacity 0.62s var(--ease-out-expo),
+                transform 0.78s var(--ease-out-expo),
+                clip-path 0.82s var(--ease-out-expo),
                 filter 0.55s var(--ease-out-expo),
-                visibility 0.6s;
+                visibility 0.65s;
   }
 
-  .slide.prev {
-    transform: translate3d(-72px, 0, 0) scale(0.975);
-    filter: blur(5px);
+  /* 1. 3D Perspective Cube Swing */
+  .slide[data-fx="cube"] {
+    transform-origin: center center;
+    transform: translate3d(18%, 0, -140px) rotateY(-24deg) scale(0.92);
+    filter: blur(3px);
+  }
+  .slide[data-fx="cube"].prev {
+    transform: translate3d(-18%, 0, -140px) rotateY(24deg) scale(0.92);
+    filter: blur(3px);
   }
 
+  /* 2. Quantum Portal Iris Expand */
+  .slide[data-fx="iris"] {
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(1.07);
+    filter: blur(4px);
+  }
+  .slide[data-fx="iris"].prev {
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(0.92);
+  }
+
+  /* 3. Holographic Diagonal Scan-Beam Wipe */
+  .slide[data-fx="scan"] {
+    clip-path: polygon(0 0, 0 0, -16% 100%, -16% 100%);
+    transform: translate3d(26px, 0, 0);
+  }
+  .slide[data-fx="scan"].prev {
+    clip-path: polygon(116% 0, 116% 0, 100% 100%, 100% 100%);
+    transform: translate3d(-26px, 0, 0);
+  }
+
+  /* 4. Deep-Zoom Camera Dive */
+  .slide[data-fx="zoom"] {
+    transform: scale(0.82) translate3d(0, 24px, 0);
+    filter: blur(6px);
+  }
+  .slide[data-fx="zoom"].prev {
+    transform: scale(1.14) translate3d(0, -16px, 0);
+    filter: blur(6px);
+  }
+
+  /* 5. 3D Holographic Schematic Pitch-Up */
+  .slide[data-fx="flip"] {
+    transform-origin: 50% 65%;
+    transform: rotateX(-20deg) scale(0.88) translate3d(0, 64px, -120px);
+    filter: blur(4px);
+  }
+  .slide[data-fx="flip"].prev {
+    transform-origin: 50% 35%;
+    transform: rotateX(18deg) scale(0.9) translate3d(0, -54px, -100px);
+    filter: blur(4px);
+  }
+
+  /* 6. Horizon Shutter Split (for Results Charts) */
+  .slide[data-fx="shutter"] {
+    clip-path: inset(48% 0 48% 0 round 12px);
+    transform: scale(0.96);
+  }
+  .slide[data-fx="shutter"].prev {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, -32px, 0);
+  }
+
+  /* Active state overrides all transitions cleanly */
   .slide.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    filter: blur(0px);
-    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    filter: blur(0px) !important;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1) !important;
     z-index: 5;
+  }
+  .slide[data-fx="scan"].active {
+    clip-path: polygon(0 0, 120% 0, 104% 100%, -16% 100%) !important;
+  }
+  .slide[data-fx="iris"].active {
+    clip-path: circle(120% at 50% 50%) !important;
+  }
+  .slide[data-fx="shutter"].active {
+    clip-path: inset(0% 0 0% 0 round 0px) !important;
   }
 
   .slide > * {
@@ -1434,8 +1548,12 @@
 <div id="viewport">
   <div id="stage">
 
+    <!-- Transition FX Overlays -->
+    <div id="fx-scanline"></div>
+    <div id="fx-ring"></div>
+
     <!-- ==================== SLIDE 1: TITLE ==================== -->
-    <section class="slide slide-hero active" data-title="QTagger+: Quantum-Enhanced Ransomware Detection">
+    <section class="slide slide-hero active" data-fx="iris" data-title="QTagger+: Quantum-Enhanced Ransomware Detection">
       <canvas id="canvas-hero" class="bg-canvas"></canvas>
       <div class="hero-badge anim" style="--d:0.06s"><span class="dot"></span> QIntern Research Presentation</div>
       <h1 class="hero-title anim" style="--d:0.16s">
@@ -1450,7 +1568,7 @@
     </section>
 
     <!-- ==================== SLIDE 2: WHAT IS RANSOMWARE ==================== -->
-    <section class="slide" data-title="What is Ransomware?">
+    <section class="slide" data-fx="cube" data-title="What is Ransomware?">
       <h2 class="slide-title">What is Ransomware?</h2>
       <p class="lead-copy anim" style="--d:0.1s">
         Ransomware is a type of malware that <strong>encrypts victim's data</strong> and <strong>demands payment</strong> (usually in cryptocurrency) for its release.
@@ -1576,7 +1694,7 @@
     </section>
 
     <!-- ==================== SLIDE 3: PROJECT OVERVIEW ==================== -->
-    <section class="slide" data-title="Project Overview">
+    <section class="slide" data-fx="cube" data-title="Project Overview">
       <h2 class="slide-title">Project Overview</h2>
       <ul class="overview-list">
         <li class="overview-item anim" style="--d:0.12s">
@@ -1602,7 +1720,7 @@
     </section>
 
     <!-- ==================== SLIDE 4: PROJECT FORMAT (ORG CHART) ==================== -->
-    <section class="slide" data-title="Project Format (Teams)">
+    <section class="slide" data-fx="zoom" data-title="Project Format (Teams)">
       <h2 class="slide-title">Project Format</h2>
       <div class="org-wrap">
         <svg viewBox="0 0 1080 510" preserveAspectRatio="xMidYMid meet">
@@ -1692,7 +1810,7 @@
     </section>
 
     <!-- ==================== SLIDE 5: PROJECT FORMAT DETAILS ==================== -->
-    <section class="slide" data-title="Project Format (Scope)">
+    <section class="slide" data-fx="cube" data-title="Project Format (Scope)">
       <h2 class="slide-title">Project Format</h2>
       <div class="teams-stack">
         <div class="team-card team-a anim-left" style="--d:0.12s">
@@ -1723,7 +1841,7 @@
     </section>
 
     <!-- ==================== SLIDE 6: TEAM A OVERVIEW ==================== -->
-    <section class="slide" data-title="Team A Overview">
+    <section class="slide" data-fx="scan" data-title="Team A Overview">
       <h2 class="slide-title">Team A Overview</h2>
       <div class="svg-stage">
         <svg viewBox="0 0 980 568" preserveAspectRatio="xMidYMid meet">
@@ -1835,7 +1953,7 @@
     </section>
 
     <!-- ==================== SLIDE 7: PREVIOUS WORK ==================== -->
-    <section class="slide" data-title="Previous work">
+    <section class="slide" data-fx="zoom" data-title="Previous work">
       <h2 class="slide-title">Previous work</h2>
       <table class="comp-table">
         <thead>
@@ -1871,7 +1989,7 @@
     </section>
 
     <!-- ==================== SLIDE 8: ENVIRONMENT & SANDBOX SETUP ==================== -->
-    <section class="slide" data-title="Environment & Sandbox Setup">
+    <section class="slide" data-fx="scan" data-title="Environment & Sandbox Setup">
       <h2 class="slide-title">Environment &amp; Sandbox Setup</h2>
       <div class="sandbox-grid">
         <div class="orch-card anim-left" style="--d:0.15s">
@@ -1937,7 +2055,7 @@
     </section>
 
     <!-- ==================== SLIDE 9: 31 EXTRACTION FEATURES ==================== -->
-    <section class="slide" data-title="31 Extraction Features">
+    <section class="slide" data-fx="flip" data-title="31 Extraction Features">
       <h2 class="slide-title">31 Extraction Features</h2>
       <div class="eyebrow anim" style="--d:0.08s">EXTRACTED SYSTEM METRICS (100 MS WINDOWS)</div>
       <div class="feature-stack">
@@ -1994,7 +2112,7 @@
     </section>
 
     <!-- ==================== SLIDE 10: THE DATASET ==================== -->
-    <section class="slide" data-title="The Dataset">
+    <section class="slide" data-fx="zoom" data-title="The Dataset">
       <h2 class="slide-title">The Dataset</h2>
       <div class="eyebrow anim" style="--d:0.06s; margin-bottom:10px;">DATASET OVERVIEW: QTagger+</div>
 
@@ -2089,7 +2207,7 @@
     </section>
 
     <!-- ==================== SLIDE 11: SECTION DIVIDER ==================== -->
-    <section class="slide slide-divider" data-title="Quantum Pipeline & Architecture">
+    <section class="slide slide-divider" data-fx="iris" data-title="Quantum Pipeline & Architecture">
       <canvas id="canvas-quantum" class="bg-canvas"></canvas>
       <div class="div-pill anim-pop" style="--d:0.1s"></div>
       <h2 class="div-title anim" style="--d:0.2s">Quantum Pipeline &amp; Architecture</h2>
@@ -2099,7 +2217,7 @@
     </section>
 
     <!-- ==================== SLIDE 12: 4-STEP DATA PREPROCESSING ==================== -->
-    <section class="slide" data-title="4-Step Data Preprocessing">
+    <section class="slide" data-fx="scan" data-title="4-Step Data Preprocessing">
       <h2 class="slide-title">4-Step Data Preprocessing</h2>
       <div class="timeline-stage">
         <div class="tl-beam"></div>
@@ -2137,7 +2255,7 @@
     </section>
 
     <!-- ==================== SLIDE 13: MODEL ARCHITECTURES ==================== -->
-    <section class="slide" data-title="Model Architectures & Hyperparameters">
+    <section class="slide" data-fx="flip" data-title="Model Architectures & Hyperparameters">
       <h2 class="slide-title">Model Architectures &amp; Hyperparameters</h2>
       <div class="arch-grid">
         <div class="arch-cards">
@@ -2231,7 +2349,7 @@
     </section>
 
     <!-- ==================== SLIDE 14: BINARY TASK ACCURACY ==================== -->
-    <section class="slide" data-title="Binary Task Accuracy (Overview)">
+    <section class="slide" data-fx="shutter" data-title="Binary Task Accuracy (Overview)">
       <h2 class="slide-title">Binary Task Accuracy (209 Samples Test Set)</h2>
       <div class="hbar-wrap">
         <div class="eyebrow anim" style="--d:0.08s; margin-bottom:24px;">BINARY CLASSIFICATION ACCURACY</div>
@@ -2270,7 +2388,7 @@
     </section>
 
     <!-- ==================== SLIDE 15: BINARY PRECISION/RECALL/F1 ==================== -->
-    <section class="slide" data-title="Binary Task Accuracy (Metrics)">
+    <section class="slide" data-fx="cube" data-title="Binary Task Accuracy (Metrics)">
       <h2 class="slide-title">Binary Task Accuracy (209 Samples Test Set)</h2>
       <div class="legend-row anim" style="--d:0.08s">
         <div class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span> Precision</div>
@@ -2353,7 +2471,7 @@
     </section>
 
     <!-- ==================== SLIDE 16: MULTI-FAMILY MEAN ACCURACY ==================== -->
-    <section class="slide" data-title="Multi-Family Classification (Accuracy)">
+    <section class="slide" data-fx="shutter" data-title="Multi-Family Classification (Accuracy)">
       <h2 class="slide-title">Multi-Family Classification (3-Fold Cross Run)</h2>
       <div class="hbar-wrap">
         <div class="eyebrow anim" style="--d:0.08s; margin-bottom:24px;">MULTICLASS MEAN ACCURACY</div>
@@ -2392,7 +2510,7 @@
     </section>
 
     <!-- ==================== SLIDE 17: MULTI-FAMILY METRICS BY MODEL ==================== -->
-    <section class="slide" data-title="Multi-Family Classification (Metrics)">
+    <section class="slide" data-fx="flip" data-title="Multi-Family Classification (Metrics)">
       <h2 class="slide-title">Multi-Family Classification (3-Fold Cross Run)</h2>
       <div class="eyebrow anim" style="--d:0.06s; margin-bottom:10px;">MULTICLASS METRICS BY MODEL</div>
       <div class="legend-row anim" style="--d:0.12s; margin-bottom:22px;">
@@ -2439,7 +2557,7 @@
     </section>
 
     <!-- ==================== SLIDE 18: LIMITATIONS & FUTURE ROADMAP ==================== -->
-    <section class="slide" data-title="Limitations & Future Roadmap">
+    <section class="slide" data-fx="zoom" data-title="Limitations & Future Roadmap">
       <h2 class="slide-title">Limitations &amp; Future Roadmap</h2>
       <div class="lim-grid">
         <div class="lim-card constraints anim-left" style="--d:0.16s">
@@ -2463,7 +2581,7 @@
     </section>
 
     <!-- ==================== SLIDE 19: TEAM A'S CONCLUSION ==================== -->
-    <section class="slide" data-title="Team A's Conclusion">
+    <section class="slide" data-fx="iris" data-title="Team A's Conclusion">
       <h2 class="slide-title">Team A's Conclusion</h2>
       <div class="concl-stack">
         <div class="concl-item anim-left" style="--d:0.16s">
@@ -2478,7 +2596,7 @@
     </section>
 
     <!-- ==================== SLIDE 20: REFERENCES ==================== -->
-    <section class="slide" data-title="References">
+    <section class="slide" data-fx="cube" data-title="References">
       <h2 class="slide-title">References</h2>
       <div class="ref-grid">
         <div class="ref-item anim" style="--d:0.08s">
@@ -2558,6 +2676,20 @@
   const progressBar = document.getElementById("progress-bar");
   const ovModal = document.getElementById("overview-modal");
   const ovGrid = document.getElementById("ov-grid");
+  const fxScan = document.getElementById("fx-scanline");
+  const fxRing = document.getElementById("fx-ring");
+
+  function fireTransitionFX(fxType) {
+    fxScan.classList.remove("fire");
+    fxRing.classList.remove("fire");
+    if (fxType === "scan") {
+      void fxScan.offsetWidth;
+      fxScan.classList.add("fire");
+    } else if (fxType === "iris") {
+      void fxRing.offsetWidth;
+      fxRing.classList.add("fire");
+    }
+  }
 
   let current = 0;
 
@@ -2650,6 +2782,7 @@
     if (forceReplay) {
       void activeSlide.offsetWidth; // trigger reflow for replay
     }
+    fireTransitionFX(activeSlide.dataset.fx);
     requestAnimationFrame(() => {
       activeSlide.classList.add("active");
       runCountUps(activeSlide);
