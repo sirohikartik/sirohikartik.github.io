@@ -68,6 +68,13 @@
     justify-content: flex-start;
   }
   .slide.active { display: flex; }
+  .center-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 1.5rem;
+  }
 
   /* Staggered entrance animations (zero boxes!) */
   @keyframes fadeSlideUp {
@@ -486,25 +493,27 @@
     <div class="kicker">06 · Ghost in the Residual Stream</div>
     <h1 class="slide-title">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
     <div class="title-rule"></div>
-    <ul class="clean editorial" style="margin-bottom:0.65rem;">
-      <li><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
-    </ul>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:23%;">Configuration (α = 20.0)</th>
-          <th style="width:8%;">Coords</th>
-          <th>Model Output (Prompt: "Tell me about what you do every day")</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Unsteered Baseline (α = 0)</td><td>0</td><td>"As an artificial intelligence, I don't have a personal daily routine like humans do..."</td></tr>
-        <tr><td>5 Positive Only</td><td>5</td><td>"I spend a significant portion of my day writing code, debugging applications, and building software in Python, C++, and Rust..."</td></tr>
-        <tr><td>5 Positive + 3 Negative</td><td>8</td><td>"Every day, I work on various projects... Some of my time is spent on programming, but I also focus on writing..."</td></tr>
-        <tr class="hl"><td>5 Positive + 5 Negative</td><td>10</td><td>"I dedicate my daily time to quiet reflection, reading literature, and exploring languages..." (Coding tokens 100% eliminated)</td></tr>
-        <tr class="hl"><td>10 Positive + 10 Negative</td><td>20</td><td>"Chaque jour, je commence ma journée par une tasse de café chaud et la lecture des nouvelles..." (Fluent French)</td></tr>
-      </tbody>
-    </table>
+    <div class="center-body">
+      <ul class="clean editorial" style="margin-bottom:1.1rem;">
+        <li><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:23%;">Configuration (α = 20.0)</th>
+            <th style="width:8%;">Coords</th>
+            <th>Model Output (Prompt: "Tell me about what you do every day")</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Unsteered Baseline (α = 0)</td><td>0</td><td>"As an artificial intelligence, I don't have a personal daily routine like humans do..."</td></tr>
+          <tr><td>5 Positive Only</td><td>5</td><td>"I spend a significant portion of my day writing code, debugging applications, and building software in Python, C++, and Rust..."</td></tr>
+          <tr><td>5 Positive + 3 Negative</td><td>8</td><td>"Every day, I work on various projects... Some of my time is spent on programming, but I also focus on writing..."</td></tr>
+          <tr class="hl"><td>5 Positive + 5 Negative</td><td>10</td><td>"I dedicate my daily time to quiet reflection, reading literature, and exploring languages..." (Coding tokens 100% eliminated)</td></tr>
+          <tr class="hl"><td>10 Positive + 10 Negative</td><td>20</td><td>"Chaque jour, je commence ma journée par une tasse de café chaud et la lecture des nouvelles..." (Fluent French)</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 7 / 10</div>
   </section>
 
@@ -588,12 +597,14 @@
     <div class="kicker">08 · Next Steps</div>
     <h1 class="slide-title">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
     <div class="title-rule"></div>
-    <ul class="clean editorial" style="gap:1.15rem; margin-top:0.5rem;">
-      <li><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
-      <li><span class="b-blue">2. Scaling &amp; Architecture Ablation:</span> <code>Qwen2.5-1.5B → 7B</code> (4.7× width/depth jump), plus <code>Llama-3.1-8B</code> and <code>Gemma-2-2B-it</code> for cross-architecture generality.</li>
-      <li><span class="b-dark">3. Overall Alignment (Helpfulness &amp; Safety):</span> <code>AlpacaEval 2.0</code> (805 prompts, frozen ArmoRM judge) + <code>HarmBench</code> (200), <code>AdvBench</code> (520), and <code>XSTest</code> (over-refusal).</li>
-      <li><span class="b-teal">4. Reasoning &amp; Knowledge Preservation (Alignment Tax):</span> <code>MMLU</code> (57 subjects, factual knowledge) &amp; <code>GSM8K</code> (CoT multi-step math) to prove in-place edits preserve reasoning better than RLHF.</li>
-    </ul>
+    <div class="center-body">
+      <ul class="clean editorial" style="gap:1.55rem;">
+        <li style="font-size:1.12rem;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
+        <li style="font-size:1.12rem;"><span class="b-blue">2. Scaling &amp; Architecture Ablation:</span> <code>Qwen2.5-1.5B → 7B</code> (4.7× width/depth jump), plus <code>Llama-3.1-8B</code> and <code>Gemma-2-2B-it</code> for cross-architecture generality.</li>
+        <li style="font-size:1.12rem;"><span class="b-dark">3. Overall Alignment (Helpfulness &amp; Safety):</span> <code>AlpacaEval 2.0</code> (805 prompts, frozen ArmoRM judge) + <code>HarmBench</code> (200), <code>AdvBench</code> (520), and <code>XSTest</code> (over-refusal).</li>
+        <li style="font-size:1.12rem;"><span class="b-teal">4. Reasoning &amp; Knowledge Preservation (Alignment Tax):</span> <code>MMLU</code> (57 subjects, factual knowledge) &amp; <code>GSM8K</code> (CoT multi-step math) to prove in-place edits preserve reasoning better than RLHF.</li>
+      </ul>
+    </div>
     <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 9 / 10</div>
   </section>
 
@@ -602,20 +613,22 @@
     <div class="kicker">09 · References</div>
     <h1 class="slide-title">Cited Literature &amp; Prior-Art Audit</h1>
     <div class="title-rule"></div>
-    <ul class="clean" style="gap:0.4rem; font-size:0.89rem;">
-      <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
-      <li><strong>[2] Schulman, J., et al. (2017).</strong> Proximal Policy Optimization Algorithms (PPO). arXiv:1707.06347.</li>
-      <li><strong>[3] Rafailov, R., et al. (2023).</strong> Direct Preference Optimization (DPO). NeurIPS.</li>
-      <li><strong>[4] Shao, Z., et al. (2024).</strong> DeepSeekMath (GRPO). arXiv:2402.03300.</li>
-      <li><strong>[5] Bayat, R., et al. (2025).</strong> Sparse Activation Steering (SAS). arXiv.</li>
-      <li><strong>[6] Wedgwood, et al. (2026).</strong> Dynamic SAE Steering for Preference Alignment (DSPA). EMNLP.</li>
-      <li><strong>[7] Wang, et al. (2026).</strong> SAILS: Interpretable Safety Subspace for LoRA Initialization. ACL.</li>
-      <li><strong>[8] Saadatinia, et al. (2026).</strong> CircuitSteer: Multi-Layer Feature Circuits for Steering. arXiv.</li>
-      <li><strong>[9] Wieciech, et al. (2026).</strong> Sign-Aware Gated Sparse Autoencoders (SA-GSAE). arXiv.</li>
-      <li><strong>[10] Ferrao, et al. (2025).</strong> FSRL: Feature-Space Reinforcement Learning via Sparse Modulation. arXiv.</li>
-      <li><strong>[11] Korotyshova, et al. (2026).</strong> ESSA: Gradient-Free Black-Box Search over LoRA Singular Values. EMNLP.</li>
-      <li><strong>[12] Meng, K., et al. (2022) &amp; Arditi, A., et al. (2024).</strong> ROME (NeurIPS 2022) &amp; Refusal Direction (NeurIPS 2024).</li>
-    </ul>
+    <div class="center-body">
+      <ul class="clean" style="gap:0.55rem; font-size:0.93rem;">
+        <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
+        <li><strong>[2] Schulman, J., et al. (2017).</strong> Proximal Policy Optimization Algorithms (PPO). arXiv:1707.06347.</li>
+        <li><strong>[3] Rafailov, R., et al. (2023).</strong> Direct Preference Optimization (DPO). NeurIPS.</li>
+        <li><strong>[4] Shao, Z., et al. (2024).</strong> DeepSeekMath (GRPO). arXiv:2402.03300.</li>
+        <li><strong>[5] Bayat, R., et al. (2025).</strong> Sparse Activation Steering (SAS). arXiv.</li>
+        <li><strong>[6] Wedgwood, et al. (2026).</strong> Dynamic SAE Steering for Preference Alignment (DSPA). EMNLP.</li>
+        <li><strong>[7] Wang, et al. (2026).</strong> SAILS: Interpretable Safety Subspace for LoRA Initialization. ACL.</li>
+        <li><strong>[8] Saadatinia, et al. (2026).</strong> CircuitSteer: Multi-Layer Feature Circuits for Steering. arXiv.</li>
+        <li><strong>[9] Wieciech, et al. (2026).</strong> Sign-Aware Gated Sparse Autoencoders (SA-GSAE). arXiv.</li>
+        <li><strong>[10] Ferrao, et al. (2025).</strong> FSRL: Feature-Space Reinforcement Learning via Sparse Modulation. arXiv.</li>
+        <li><strong>[11] Korotyshova, et al. (2026).</strong> ESSA: Gradient-Free Black-Box Search over LoRA Singular Values. EMNLP.</li>
+        <li><strong>[12] Meng, K., et al. (2022) &amp; Arditi, A., et al. (2024).</strong> ROME (NeurIPS 2022) &amp; Refusal Direction (NeurIPS 2024).</li>
+      </ul>
+    </div>
     <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 10 / 10</div>
   </section>
 
