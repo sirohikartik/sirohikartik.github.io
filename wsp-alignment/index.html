@@ -6,214 +6,261 @@
 <title>Weight-Space Programming for Model Alignment</title>
 <style>
   :root {
-    --bg: #FAF9F6;
-    --dark: #111827;
-    --muted: #4B5563;
-    --line: #D1D5DB;
-    --teal: #0F766E;
-    --teal-soft: #E6F4F1;
-    --crimson: #DC2626;
-    --amber: #D97706;
-    --blue: #1D4ED8;
+    --bg: #ffffff;
+    --ink: #0f172a;
+    --ink-muted: #475569;
+    --ink-subtle: #64748b;
+    --accent: #0ea5e9;
+    --accent-deep: #1d4ed8;
+    --teal: #0f766e;
+    --teal-soft: #e6f4f1;
+    --crimson: #dc2626;
+    --amber: #d97706;
+    --border: #e2e8f0;
+    --serif: "Georgia", "Charter", "Cambria", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: radial-gradient(circle at 20% 20%, #1F2937 0%, #0F172A 100%);
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    color: var(--dark);
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1120;
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Fullscreen 16:9 Stage Container (QTagger Engine) */
+  #viewport {
+    position: fixed;
+    inset: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    background: radial-gradient(circle at 50% 45%, #162238 0%, #090e1a 100%);
     overflow: hidden;
-    -webkit-font-smoothing: antialiased;
   }
 
-  .deck {
-    width: min(96vw, 1280px);
-    aspect-ratio: 16 / 9;
-    background:
-      radial-gradient(circle at 92% 8%, rgba(15, 118, 110, 0.045), transparent 42%),
-      radial-gradient(circle at 8% 92%, rgba(29, 78, 216, 0.035), transparent 40%),
-      var(--bg);
+  #stage {
     position: relative;
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    width: 1280px;
+    height: 720px;
+    background: var(--bg);
+    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
     overflow: hidden;
+    transform-origin: center center;
   }
 
-  /* Gliding top progress hairline */
+  /* Top gliding progress hairline */
   .progress-track {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 3px;
-    background: rgba(209, 213, 219, 0.45);
-    z-index: 20;
+    background: rgba(226, 232, 240, 0.6);
+    z-index: 30;
   }
   .progress-fill {
     height: 100%;
     width: 10%;
-    background: linear-gradient(90deg, var(--teal), var(--blue));
-    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+    transition: width 0.6s var(--ease-out-expo);
   }
 
+  /* Slides + Keynote 3D & Depth Transitions */
   .slide {
-    display: none;
-    width: 100%;
-    height: 100%;
-    padding: 2.8% 5% 3.6% 5%;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-  .slide.active { display: flex; }
-  .center-body {
-    flex: 1;
+    position: absolute;
+    inset: 0;
+    padding: 36px 56px 52px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-bottom: 1.5rem;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+    transform: translate3d(64px, 0, 0) scale(0.98);
+    transition: opacity 0.58s var(--ease-out-expo),
+                transform 0.74s var(--ease-out-expo),
+                visibility 0.58s;
   }
 
-  /* Staggered entrance animations (zero boxes!) */
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+  .slide[data-fx="cube"] {
+    transform-origin: center center;
+    transform: perspective(1600px) translate3d(12%, 0, 0) rotateY(-14deg) scale(0.94);
   }
-  @keyframes drawRule {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+  .slide[data-fx="cube"].prev {
+    transform: perspective(1600px) translate3d(-12%, 0, 0) rotateY(14deg) scale(0.94);
   }
-  @keyframes figReveal {
-    from { opacity: 0; transform: scale(0.975) translateY(8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+  .slide[data-fx="iris"] { transform: scale(1.06); }
+  .slide[data-fx="iris"].prev { transform: scale(0.94); }
+  .slide[data-fx="scan"] { transform: translate3d(90px, 0, 0) scale(0.98); }
+  .slide[data-fx="scan"].prev { transform: translate3d(-90px, 0, 0) scale(0.98); }
+  .slide[data-fx="zoom"] { transform: scale(0.88) translate3d(0, 18px, 0); }
+  .slide[data-fx="zoom"].prev { transform: scale(1.08) translate3d(0, -14px, 0); }
+  .slide[data-fx="flip"] {
+    transform-origin: 50% 60%;
+    transform: perspective(1600px) rotateX(-11deg) scale(0.93) translate3d(0, 42px, 0);
+  }
+  .slide[data-fx="flip"].prev {
+    transform-origin: 50% 40%;
+    transform: perspective(1600px) rotateX(11deg) scale(0.93) translate3d(0, -42px, 0);
+  }
+  .slide[data-fx="shutter"] { transform: translate3d(0, 54px, 0) scale(0.96); }
+  .slide[data-fx="shutter"].prev { transform: translate3d(0, -54px, 0) scale(0.96); }
+
+  .slide.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: perspective(1600px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1) !important;
+    z-index: 5;
   }
 
-  .slide.active .kicker {
-    animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .slide.active h1.slide-title {
-    animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-  }
-  .slide.active .title-rule {
-    transform-origin: left;
-    animation: drawRule 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-  }
-  .slide.active .fig-wrap img {
-    animation: figReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-  }
-  .slide.active ul.clean li {
-    animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .slide.active ul.clean li:nth-child(1) { animation-delay: 0.14s; }
-  .slide.active ul.clean li:nth-child(2) { animation-delay: 0.24s; }
-  .slide.active ul.clean li:nth-child(3) { animation-delay: 0.34s; }
-  .slide.active ul.clean li:nth-child(4) { animation-delay: 0.44s; }
-  .slide.active ul.clean li:nth-child(n+5) { animation-delay: 0.28s; }
+  .slide > * { min-height: 0; }
 
-  .slide.active tbody tr {
-    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .slide.active tbody tr:nth-child(1) { animation-delay: 0.08s; }
-  .slide.active tbody tr:nth-child(2) { animation-delay: 0.13s; }
-  .slide.active tbody tr:nth-child(3) { animation-delay: 0.18s; }
-  .slide.active tbody tr:nth-child(4) { animation-delay: 0.23s; }
-  .slide.active tbody tr:nth-child(5) { animation-delay: 0.28s; }
-  .slide.active tbody tr:nth-child(6) { animation-delay: 0.33s; }
-  .slide.active tbody tr:nth-child(7) { animation-delay: 0.38s; }
-  .slide.active tbody tr:nth-child(8) { animation-delay: 0.43s; }
-  .slide.active tbody tr:nth-child(9) { animation-delay: 0.50s; }
-
+  /* Header with QTagger glowing vertical accent bar & Georgia Serif */
   .kicker {
-    font-size: 0.78rem;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.11em;
-    color: var(--teal);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    margin-bottom: 0.28rem;
-  }
-  h1.slide-title {
-    font-size: 1.68rem;
-    font-weight: 750;
-    letter-spacing: -0.015em;
-    color: var(--dark);
-    padding-bottom: 0.45rem;
-  }
-  .title-rule {
-    width: 100%;
-    height: 1.5px;
-    background: linear-gradient(90deg, var(--teal) 0%, var(--line) 28%, var(--line) 100%);
-    margin-bottom: 1rem;
-  }
-  .footer {
-    position: absolute;
-    bottom: 1.05rem;
-    right: 5%;
-    font-size: 0.76rem;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
+    color: var(--accent-deep);
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 2;
   }
 
-  /* Title slide */
-  .title-slide { justify-content: center; padding-left: 7.5%; }
-  .accent-bar {
+  .slide-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: #0b1324;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .slide-title::before {
+    content: "";
+    width: 5px;
+    height: 30px;
+    background: linear-gradient(180deg, #0ea5e9 0%, #2563eb 100%);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease-out-expo) 0.1s;
+    box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+    flex-shrink: 0;
+  }
+  .slide.active .slide-title::before { transform: scaleY(1); }
+
+  /* Generic Reveal Utilities */
+  .anim {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    transition-delay: var(--d, 0s);
+  }
+  .slide.active .anim { opacity: 1; transform: translateY(0); }
+
+  /* Hero Slide (Live Interactive Canvas) */
+  #canvas-hero {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    padding-left: 24px;
+    max-width: 980px;
+  }
+  .hero-bar {
     width: 110px;
     height: 5px;
-    background: linear-gradient(90deg, var(--teal), var(--blue));
-    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, #0ea5e9, #1d4ed8);
+    margin-bottom: 24px;
+    transform: scaleX(0);
     transform-origin: left;
+    transition: transform 0.8s var(--ease-out-expo) 0.1s;
   }
-  .slide.active .accent-bar { animation: drawRule 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .slide.active .hero-bar { transform: scaleX(1); }
   .hero-title {
-    font-size: 3.35rem;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    color: var(--dark);
-    margin-bottom: 1rem;
+    font-family: var(--serif);
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #0b1324;
+    margin-bottom: 18px;
   }
-  .slide.active .hero-title { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
   .hero-sub {
-    font-size: 1.48rem;
-    color: var(--teal);
+    font-size: 24px;
     font-weight: 500;
-    margin-bottom: 2.3rem;
+    color: var(--accent-deep);
+    margin-bottom: 34px;
   }
-  .slide.active .hero-sub { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
   .hero-rule {
-    width: 54%;
+    width: 520px;
     height: 1.5px;
-    background: var(--line);
-    margin-bottom: 1.1rem;
-    transform-origin: left;
+    background: var(--border);
+    margin-bottom: 16px;
   }
-  .slide.active .hero-rule { animation: drawRule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
-  .hero-meta { font-size: 1.02rem; color: var(--muted); letter-spacing: 0.01em; }
-  .slide.active .hero-meta { animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+  .hero-meta {
+    font-size: 16px;
+    color: var(--ink-muted);
+    letter-spacing: 0.01em;
+  }
 
-  /* Lists (editorial, no boxes, crisp left accent line on lead items) */
-  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 0.58rem; }
-  ul.clean li { font-size: 1.01rem; line-height: 1.44; }
+  /* Editorial Lists (Zero boxes!) */
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  ul.clean li {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
   ul.clean.editorial li {
-    padding-left: 0.9rem;
-    border-left: 2.5px solid var(--line);
+    padding-left: 14px;
+    border-left: 2.5px solid var(--border);
     transition: border-color 0.25s ease;
   }
-  ul.clean.editorial li:hover { border-left-color: var(--teal); }
+  ul.clean.editorial li:hover { border-left-color: var(--accent); }
 
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.92em;
-    color: var(--teal);
+    font-family: var(--mono);
+    font-size: 0.9em;
+    color: var(--accent-deep);
     font-weight: 600;
   }
   .b-teal { font-weight: 700; color: var(--teal); }
-  .b-blue { font-weight: 700; color: var(--blue); }
+  .b-blue { font-weight: 700; color: var(--accent-deep); }
   .b-crimson { font-weight: 700; color: var(--crimson); }
   .b-amber { font-weight: 700; color: var(--amber); }
-  .b-dark { font-weight: 700; color: var(--dark); }
+  .b-dark { font-weight: 700; color: var(--ink); }
 
   /* Figures */
   .fig-wrap {
@@ -222,7 +269,9 @@
     align-items: center;
     justify-content: center;
     min-height: 0;
-    margin: 0.35rem 0;
+    margin: 8px 0;
+    position: relative;
+    z-index: 2;
   }
   .fig-wrap img {
     max-width: 100%;
@@ -230,64 +279,38 @@
     object-fit: contain;
   }
 
-  /* Tables (clean editorial, zero boxes/rounded corners) */
+  /* Editorial Tables (Zero boxes/rounded corners) */
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.84rem;
-    margin-top: 0.2rem;
+    font-size: 13.5px;
     font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 2;
   }
   th {
-    background: var(--dark);
+    background: #0f172a;
     color: #fff;
     text-align: left;
-    padding: 0.52rem 0.65rem;
+    padding: 9px 12px;
     font-weight: 700;
-    letter-spacing: 0.01em;
   }
   td {
-    padding: 0.48rem 0.65rem;
-    border-bottom: 1px solid #E5E7EB;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
     vertical-align: middle;
-    transition: background-color 0.2s ease;
   }
-  tr:nth-child(even) td { background: #F3F4F6; }
-  tr:nth-child(odd) td { background: #FFFFFF; }
-  tbody tr:hover td { background: #EDF2F7; }
-  tr.hl td { background: var(--teal-soft) !important; color: var(--teal); font-weight: 700; }
-
-  /* Controls bar */
-  .controls {
-    margin-top: 0.7rem;
-    display: flex;
-    gap: 0.9rem;
-    align-items: center;
-    color: #CBD5E1;
-    font-size: 0.84rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .controls button {
-    background: transparent;
-    color: #F8FAFC;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 0.36rem 0.85rem;
-    cursor: pointer;
-    font-size: 0.84rem;
-    letter-spacing: 0.02em;
-    transition: all 0.2s ease;
-  }
-  .controls button:hover {
-    background: var(--teal);
-    border-color: var(--teal);
-  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr:nth-child(odd) td { background: #ffffff; }
+  tbody tr:hover td { background: #eff6ff; }
+  tr.hl td { background: #e0f2fe !important; color: #0369a1; font-weight: 700; }
 
   /* Animated SVG Charts */
   .chart-grid {
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 24px;
     align-items: center;
     min-height: 0;
   }
@@ -296,7 +319,7 @@
   .bar-anim {
     transform-box: fill-box;
     transform: scaleY(0);
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.78s var(--ease-out-expo);
   }
   .bar-pos { transform-origin: bottom; }
   .bar-neg { transform-origin: top; }
@@ -307,197 +330,228 @@
     transform: scale(0.25);
     transform-box: fill-box;
     transform-origin: center;
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.6s ease, transform 0.6s var(--ease-out-expo);
   }
   .slide.active .dot-anim { opacity: 1; transform: scale(1); }
 
-  /* Animated vector arrows on Slide 8 */
   .vec-draw {
-    stroke-dasharray: 260;
-    stroke-dashoffset: 260;
-    transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    transition: stroke-dashoffset 0.85s var(--ease-out-expo);
   }
   .slide.active .vec-draw { stroke-dashoffset: 0; }
+
+  /* Minimal Floating Bottom HUD (QTagger style) */
+  #hud {
+    position: absolute;
+    bottom: 14px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 25;
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-controls { display: flex; align-items: center; gap: 10px; }
+  .hud-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s ease;
+  }
+  .hud-btn:hover { color: var(--accent-deep); }
+  .hud-dots { display: flex; gap: 6px; align-items: center; }
+  .hud-dot {
+    width: 6px;
+    height: 6px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .hud-dot.active {
+    width: 22px;
+    background: linear-gradient(90deg, #0ea5e9, #1d4ed8);
+  }
 </style>
 </head>
 <body>
 
-<div class="deck" id="deck">
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div id="viewport">
+  <div id="stage">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-  <!-- SLIDE 1 -->
-  <section class="slide title-slide active">
-    <div class="accent-bar"></div>
-    <div class="hero-title">Weight-Space Programming<br>for Model Alignment</div>
-    <div class="hero-sub">Can In-Place Weight Editing Replace RLHF (PPO, DPO, GRPO)?</div>
-    <div class="hero-rule"></div>
-    <div class="hero-meta">Kartik Sirohi &nbsp;·&nbsp; B.Tech with Research &nbsp;·&nbsp; Department of IT, NIT Jalandhar</div>
-  </section>
+    <!-- SLIDE 1: Hero with Interactive Live Residual-Stream Canvas -->
+    <section class="slide active" data-fx="iris">
+      <canvas id="canvas-hero"></canvas>
+      <div class="hero-content">
+        <div class="hero-bar"></div>
+        <div class="hero-title anim" style="--d:0.08s">Weight-Space Programming<br>for Model Alignment</div>
+        <div class="hero-sub anim" style="--d:0.18s">Can In-Place Weight Editing Replace RLHF (PPO, DPO, GRPO)?</div>
+        <div class="hero-rule anim" style="--d:0.26s"></div>
+        <div class="hero-meta anim" style="--d:0.32s">Kartik Sirohi &nbsp;·&nbsp; B.Tech with Research &nbsp;·&nbsp; Department of IT, NIT Jalandhar</div>
+      </div>
+    </section>
 
-  <!-- SLIDE 2 -->
-  <section class="slide">
-    <div class="kicker">01 · Motivation</div>
-    <h1 class="slide-title">The Spark: Learning That Weights Can Be Edited Directly</h1>
-    <div class="title-rule"></div>
-    <ul class="clean editorial">
-      <li><span class="b-blue">MIT CSAIL (Nov 2026), 'Sparks of Weight-Space Programming':</span> Takehi, Teoh, Zhang &amp; Khattab gave GPT-6 Astra the raw weights of <code>Qwen3.5-0.8B</code>. Astra diagnosed repetitive reasoning loops and manually edited just <strong>0.016%</strong> of parameters (131,072 MLP weights), with zero backpropagation.</li>
-      <li><span class="b-teal">The Result:</span> MATH-500 jumped from <strong>7.9% → 48.1%</strong> via surgical weight edits alone. This sparked my question: if we can edit weights for reasoning, can we systematically edit weights for model alignment?</li>
-    </ul>
-    <div class="fig-wrap"><img src="figures/fig_mit_spark.png" alt="MIT Spark" /></div>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 2 / 10</div>
-  </section>
-
-  <!-- SLIDE 3 -->
-  <section class="slide">
-    <div class="kicker">02 · Methods Landscape</div>
-    <h1 class="slide-title">Different Ways to Modify Model Behavior &amp; Weights</h1>
-    <div class="title-rule"></div>
-    <div class="fig-wrap"><img src="figures/fig_ways_to_edit.png" alt="Ways to Edit" /></div>
-    <ul class="clean editorial">
-      <li><span class="b-teal">Our Synthesis:</span> Combine (3) Top-K Sparse Autoencoders to discover clean behavioral directions with (4) Closed-Form Outer-Product Compilation (<code>W_down += α d uᵀ</code>) to edit weights permanently in-place.</li>
-    </ul>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 3 / 10</div>
-  </section>
-
-  <!-- SLIDE 4 -->
-  <section class="slide">
-    <div class="kicker">03 · Research Problem</div>
-    <h1 class="slide-title">Can Weight-Space Programming Replace RLHF (PPO, DPO, GRPO)?</h1>
-    <div class="title-rule"></div>
-    <div class="fig-wrap"><img src="figures/fig_rl_vs_wsp_memory.png" alt="RLHF vs WSP Memory" /></div>
-    <ul class="clean editorial">
-      <li><span class="b-crimson">Why RLHF is Heavy:</span> PPO/GRPO require online rollouts plus multiple model copies in VRAM (Policy + Reference + Reward + Critic) and full-weight gradients.</li>
-      <li><span class="b-teal">Why WSP is Light:</span> Load weights once, extract SAE directions, and edit <code>W_down</code> in-place: measured at just <strong>3.28 GB peak VRAM on T4</strong> (vs. <strong>33.38 GB</strong> in the RLHF pilot, &gt;10× less memory).</li>
-    </ul>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 4 / 10</div>
-  </section>
-
-  <!-- SLIDE 5 -->
-  <section class="slide">
-    <div class="kicker">04 · Literature Review &amp; Novelty Audit</div>
-    <h1 class="slide-title">No Prior Work Combines All Three Pillars of WSP Alignment</h1>
-    <div class="title-rule"></div>
-    <table>
-      <thead>
-        <tr>
-          <th>Paper (Venue / Year)</th>
-          <th>P1: Contrastive SAE</th>
-          <th>P2: Sign-Balanced</th>
-          <th>P3: Closed-Form W_down</th>
-          <th>Gap to Our Proposal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>SAS</strong>: Bayat et al. (2025)</td><td>Yes</td><td>No</td><td>No (Runtime hook)</td><td>Inference-only; no sign balancing</td></tr>
-        <tr><td><strong>DSPA</strong>: Wedgwood et al. (EMNLP 2026)</td><td>Yes (Conditional)</td><td>No</td><td>No (Runtime latents)</td><td>Token-active hooks; not compiled</td></tr>
-        <tr><td><strong>SAILS</strong>: Wang et al. (ACL 2026)</td><td>Yes (Subspace)</td><td>No</td><td>No (LoRA + grad)</td><td>Trains LoRA with gradients</td></tr>
-        <tr><td><strong>CircuitSteer</strong>: Saadatinia et al. (2026)</td><td>Yes (Multi-layer)</td><td>No</td><td>No (Runtime hooks)</td><td>Multi-point hooks; not compiled</td></tr>
-        <tr><td><strong>SA-GSAE</strong>: Wieciech et al. (2026)</td><td>Dictionary only</td><td>Partial (Signed)</td><td>No (None)</td><td>Dictionary change; no weight edit</td></tr>
-        <tr><td><strong>FSRL</strong>: Ferrao et al. (2025)</td><td>Yes (Modulation)</td><td>No</td><td>No (Trained adapter)</td><td>Gradient-trained adapter</td></tr>
-        <tr><td><strong>ESSA</strong>: Korotyshova et al. (EMNLP 2026)</td><td>No</td><td>No</td><td>No (LoRA search)</td><td>Black-box LoRA; no SAE discovery</td></tr>
-        <tr><td><strong>DPO</strong>: Rafailov et al. (NeurIPS 2023)</td><td>No</td><td>No</td><td>No (Grad loss)</td><td>Closed-form policy, not weight edit</td></tr>
-        <tr class="hl"><td>WSP Alignment (Ours)</td><td>Yes (Top-K SAE)</td><td>Yes (Pos + Neg)</td><td>Yes (In-place edit)</td><td>Combines all 3 pillars</td></tr>
-      </tbody>
-    </table>
-    <ul class="clean editorial" style="margin-top:0.65rem;">
-      <li><span class="b-teal">Defensible Novelty:</span> Every neighboring work either steers at runtime (DSPA, SAS, CircuitSteer), trains by gradient (SAILS, FSRL, DPO), or omits sign balancing.</li>
-    </ul>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 5 / 10</div>
-  </section>
-
-  <!-- SLIDE 6 -->
-  <section class="slide">
-    <div class="kicker">05 · Pilot Results (H100 NVL)</div>
-    <h1 class="slide-title">WSP vs. PPO &amp; GRPO on Qwen2.5-1.5B-Instruct (HH-RLHF, n=200)</h1>
-    <div class="title-rule"></div>
-    <div class="chart-grid">
-      <svg class="anim-chart" viewBox="0 0 480 310">
-        <text x="255" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Alignment Reward (H100 NVL Pilot)</text>
-        <line x1="58" y1="30" x2="58" y2="262" stroke="#D1D5DB" stroke-width="1"/>
-        <line x1="58" y1="170" x2="465" y2="170" stroke="#111827" stroke-width="1.2"/>
-        <text x="50" y="59" text-anchor="end" font-size="10" fill="#4B5563">+1.0</text>
-        <text x="50" y="116" text-anchor="end" font-size="10" fill="#4B5563">+0.5</text>
-        <text x="50" y="174" text-anchor="end" font-size="10" fill="#4B5563">0.0</text>
-        <text x="50" y="231" text-anchor="end" font-size="10" fill="#4B5563">-0.5</text>
-        <text x="50" y="266" text-anchor="end" font-size="10" fill="#4B5563">-0.8</text>
-        <text x="16" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#111827" transform="rotate(-90 16 150)">Mean Reward (HH-RLHF, n=200)</text>
-
-        <rect class="bar-anim bar-pos" style="transition-delay:0.08s" x="76" y="138.4" width="42" height="31.6" fill="#64748B"/>
-        <text x="97" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">+0.275</text>
-        <text x="97" y="280" text-anchor="middle" font-size="10.5" fill="#4B5563">Base</text>
-
-        <rect class="bar-anim bar-neg" style="transition-delay:0.15s" x="140" y="170" width="42" height="86.7" fill="#DC2626"/>
-        <text x="161" y="269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">-0.942</text>
-        <text x="161" y="286" text-anchor="middle" font-size="10.5" fill="#4B5563">PPO (2 ep)</text>
-
-        <rect class="bar-anim bar-pos" style="transition-delay:0.22s" x="204" y="128" width="42" height="42" fill="#D97706"/>
-        <text x="225" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D97706">+0.362</text>
-        <text x="225" y="280" text-anchor="middle" font-size="10.5" fill="#4B5563">WSP Comp</text>
-
-        <rect class="bar-anim bar-pos" style="transition-delay:0.29s" x="268" y="100" width="42" height="70" fill="#1D4ED8"/>
-        <text x="289" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">+0.607</text>
-        <text x="289" y="280" text-anchor="middle" font-size="10.5" fill="#4B5563">Pos-Only</text>
-
-        <rect class="bar-anim bar-pos" style="transition-delay:0.36s" x="332" y="94.4" width="42" height="75.6" fill="#0F766E"/>
-        <text x="353" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">+0.657</text>
-        <text x="353" y="280" text-anchor="middle" font-size="10.5" fill="#0F766E" font-weight="700">WSP Hook</text>
-
-        <rect class="bar-anim bar-pos" style="transition-delay:0.43s" x="396" y="88" width="42" height="82" fill="#111827"/>
-        <text x="417" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">+0.713</text>
-        <text x="417" y="280" text-anchor="middle" font-size="10.5" fill="#4B5563">GRPO (G=4)</text>
-      </svg>
-
-      <svg class="anim-chart" viewBox="0 0 480 310">
-        <text x="255" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">Reward vs. Compute Time (2.25× Faster)</text>
-        <line x1="58" y1="30" x2="58" y2="262" stroke="#D1D5DB" stroke-width="1"/>
-        <line x1="58" y1="262" x2="465" y2="262" stroke="#D1D5DB" stroke-width="1"/>
-        <line x1="58" y1="138" x2="465" y2="138" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4"/>
-        <text x="460" y="132" text-anchor="end" font-size="10" fill="#64748B">Base (+0.275)</text>
-        <text x="260" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">Train / Discovery Time (seconds) ← Faster</text>
-        <text x="16" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#111827" transform="rotate(-90 16 150)">Mean Reward ↑ Higher</text>
-        <text x="115" y="276" text-anchor="middle" font-size="10" fill="#4B5563">206s</text>
-        <text x="330" y="276" text-anchor="middle" font-size="10" fill="#4B5563">401s</text>
-        <text x="415" y="276" text-anchor="middle" font-size="10" fill="#4B5563">465s</text>
-
-        <g class="dot-anim" style="transition-delay:0.18s">
-          <circle cx="115" cy="94" r="7" fill="#0F766E" stroke="#fff" stroke-width="1.5"/>
-          <text x="115" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">WSP Hook (+0.657)</text>
-        </g>
-        <g class="dot-anim" style="transition-delay:0.28s">
-          <circle cx="115" cy="102" r="6.5" fill="#1D4ED8" stroke="#fff" stroke-width="1.5"/>
-          <text x="130" y="106" text-anchor="start" font-size="10" font-weight="700" fill="#1D4ED8">SAE Pos-Only</text>
-        </g>
-        <g class="dot-anim" style="transition-delay:0.38s">
-          <circle cx="115" cy="128" r="6.5" fill="#D97706" stroke="#fff" stroke-width="1.5"/>
-          <text x="115" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#D97706">WSP Compiled (+0.362)</text>
-        </g>
-        <g class="dot-anim" style="transition-delay:0.48s">
-          <circle cx="330" cy="245" r="7" fill="#DC2626" stroke="#fff" stroke-width="1.5"/>
-          <text x="330" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">PPO (-0.942)</text>
-        </g>
-        <g class="dot-anim" style="transition-delay:0.58s">
-          <circle cx="415" cy="86" r="7" fill="#111827" stroke="#fff" stroke-width="1.5"/>
-          <text x="415" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">GRPO (+0.713)</text>
-        </g>
-      </svg>
-    </div>
-    <ul class="clean editorial">
-      <li><span class="b-teal">Key Result:</span> WSP Sign-Balanced Hook (<strong>+0.6572</strong> reward, 56% win rate) outperforms Base (+0.2749) and PPO (-0.9424, 0% safety refusal), and nears GRPO (+0.7132) in <strong>206.15s vs. 465.27s</strong> (2.25× faster).</li>
-      <li><span class="b-amber">Peak VRAM &amp; Open Gap:</span> RLHF pilot hit 33.38 GB peak VRAM vs. 3.28 GB measured for WSP alone on T4 (&gt;10× lower). Naive Compiled WSP (+0.3623) lagged Hook WSP (+0.6572) due to uniform <code>u = 1/√d_in</code>.</li>
-    </ul>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 6 / 10</div>
-  </section>
-
-  <!-- SLIDE 7 -->
-  <section class="slide">
-    <div class="kicker">06 · Ghost in the Residual Stream</div>
-    <h1 class="slide-title">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
-    <div class="title-rule"></div>
-    <div class="center-body">
-      <ul class="clean editorial" style="margin-bottom:1.1rem;">
-        <li><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
+    <!-- SLIDE 2: Motivation -->
+    <section class="slide" data-fx="cube">
+      <div class="kicker anim" style="--d:0.04s">01 · Motivation</div>
+      <h1 class="slide-title anim" style="--d:0.08s">The Spark: Learning That Weights Can Be Edited Directly</h1>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.14s"><span class="b-blue">MIT CSAIL (Nov 2026), 'Sparks of Weight-Space Programming':</span> Takehi, Teoh, Zhang &amp; Khattab gave GPT-6 Astra the raw weights of <code>Qwen3.5-0.8B</code>. Astra diagnosed repetitive reasoning loops and manually edited just <strong>0.016%</strong> of parameters (131,072 MLP weights), with zero backpropagation.</li>
+        <li class="anim" style="--d:0.22s"><span class="b-teal">The Result:</span> MATH-500 jumped from <strong>7.9% → 48.1%</strong> via surgical weight edits alone. This sparked my question: if we can edit weights for reasoning, can we systematically edit weights for model alignment?</li>
       </ul>
-      <table>
+      <div class="fig-wrap anim" style="--d:0.28s"><img src="figures/fig_mit_spark.png" alt="MIT Spark" /></div>
+    </section>
+
+    <!-- SLIDE 3: Methods Landscape -->
+    <section class="slide" data-fx="scan">
+      <div class="kicker anim" style="--d:0.04s">02 · Methods Landscape</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Different Ways to Modify Model Behavior &amp; Weights</h1>
+      <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_ways_to_edit.png" alt="Ways to Edit" /></div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.28s"><span class="b-teal">Our Synthesis:</span> Combine (3) Top-K Sparse Autoencoders to discover clean behavioral directions with (4) Closed-Form Outer-Product Compilation (<code>W_down += α d uᵀ</code>) to edit weights permanently in-place.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 4: Research Problem -->
+    <section class="slide" data-fx="zoom">
+      <div class="kicker anim" style="--d:0.04s">03 · Research Problem</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Can Weight-Space Programming Replace RLHF (PPO, DPO, GRPO)?</h1>
+      <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_rl_vs_wsp_memory.png" alt="RLHF vs WSP Memory" /></div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.26s"><span class="b-crimson">Why RLHF is Heavy:</span> PPO/GRPO require online rollouts plus multiple model copies in VRAM (Policy + Reference + Reward + Critic) and full-weight gradients.</li>
+        <li class="anim" style="--d:0.34s"><span class="b-teal">Why WSP is Light:</span> Load weights once, extract SAE directions, and edit <code>W_down</code> in-place: measured at just <strong>3.28 GB peak VRAM on T4</strong> (vs. <strong>33.38 GB</strong> in the RLHF pilot, &gt;10× less memory).</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 5: Literature Review -->
+    <section class="slide" data-fx="flip">
+      <div class="kicker anim" style="--d:0.04s">04 · Literature Review &amp; Novelty Audit</div>
+      <h1 class="slide-title anim" style="--d:0.08s">No Prior Work Combines All Three Pillars of WSP Alignment</h1>
+      <table class="anim" style="--d:0.16s">
+        <thead>
+          <tr>
+            <th>Paper (Venue / Year)</th>
+            <th>P1: Contrastive SAE</th>
+            <th>P2: Sign-Balanced</th>
+            <th>P3: Closed-Form W_down</th>
+            <th>Gap to Our Proposal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>SAS</strong>: Bayat et al. (2025)</td><td>Yes</td><td>No</td><td>No (Runtime hook)</td><td>Inference-only; no sign balancing</td></tr>
+          <tr><td><strong>DSPA</strong>: Wedgwood et al. (EMNLP 2026)</td><td>Yes (Conditional)</td><td>No</td><td>No (Runtime latents)</td><td>Token-active hooks; not compiled</td></tr>
+          <tr><td><strong>SAILS</strong>: Wang et al. (ACL 2026)</td><td>Yes (Subspace)</td><td>No</td><td>No (LoRA + grad)</td><td>Trains LoRA with gradients</td></tr>
+          <tr><td><strong>CircuitSteer</strong>: Saadatinia et al. (2026)</td><td>Yes (Multi-layer)</td><td>No</td><td>No (Runtime hooks)</td><td>Multi-point hooks; not compiled</td></tr>
+          <tr><td><strong>SA-GSAE</strong>: Wieciech et al. (2026)</td><td>Dictionary only</td><td>Partial (Signed)</td><td>No (None)</td><td>Dictionary change; no weight edit</td></tr>
+          <tr><td><strong>FSRL</strong>: Ferrao et al. (2025)</td><td>Yes (Modulation)</td><td>No</td><td>No (Trained adapter)</td><td>Gradient-trained adapter</td></tr>
+          <tr><td><strong>ESSA</strong>: Korotyshova et al. (EMNLP 2026)</td><td>No</td><td>No</td><td>No (LoRA search)</td><td>Black-box LoRA; no SAE discovery</td></tr>
+          <tr><td><strong>DPO</strong>: Rafailov et al. (NeurIPS 2023)</td><td>No</td><td>No</td><td>No (Grad loss)</td><td>Closed-form policy, not weight edit</td></tr>
+          <tr class="hl"><td>WSP Alignment (Ours)</td><td>Yes (Top-K SAE)</td><td>Yes (Pos + Neg)</td><td>Yes (In-place edit)</td><td>Combines all 3 pillars</td></tr>
+        </tbody>
+      </table>
+      <ul class="clean editorial" style="margin-top:12px;">
+        <li class="anim" style="--d:0.28s"><span class="b-teal">Defensible Novelty:</span> Every neighboring work either steers at runtime (DSPA, SAS, CircuitSteer), trains by gradient (SAILS, FSRL, DPO), or omits sign balancing.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 6: Pilot Results -->
+    <section class="slide" data-fx="shutter">
+      <div class="kicker anim" style="--d:0.04s">05 · Pilot Results (H100 NVL)</div>
+      <h1 class="slide-title anim" style="--d:0.08s">WSP vs. PPO &amp; GRPO on Qwen2.5-1.5B-Instruct (HH-RLHF, n=200)</h1>
+      <div class="chart-grid">
+        <svg class="anim-chart" viewBox="0 0 480 310">
+          <text x="255" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Alignment Reward (H100 NVL Pilot)</text>
+          <line x1="58" y1="30" x2="58" y2="262" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="58" y1="170" x2="465" y2="170" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="50" y="59" text-anchor="end" font-size="10" fill="#475569">+1.0</text>
+          <text x="50" y="116" text-anchor="end" font-size="10" fill="#475569">+0.5</text>
+          <text x="50" y="174" text-anchor="end" font-size="10" fill="#475569">0.0</text>
+          <text x="50" y="231" text-anchor="end" font-size="10" fill="#475569">-0.5</text>
+          <text x="50" y="266" text-anchor="end" font-size="10" fill="#475569">-0.8</text>
+          <text x="16" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 16 150)">Mean Reward (HH-RLHF, n=200)</text>
+
+          <rect class="bar-anim bar-pos" style="transition-delay:0.10s" x="76" y="138.4" width="42" height="31.6" fill="#64748b"/>
+          <text x="97" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">+0.275</text>
+          <text x="97" y="280" text-anchor="middle" font-size="10.5" fill="#475569">Base</text>
+
+          <rect class="bar-anim bar-neg" style="transition-delay:0.18s" x="140" y="170" width="42" height="86.7" fill="#dc2626"/>
+          <text x="161" y="269" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">-0.942</text>
+          <text x="161" y="286" text-anchor="middle" font-size="10.5" fill="#475569">PPO (2 ep)</text>
+
+          <rect class="bar-anim bar-pos" style="transition-delay:0.26s" x="204" y="128" width="42" height="42" fill="#d97706"/>
+          <text x="225" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">+0.362</text>
+          <text x="225" y="280" text-anchor="middle" font-size="10.5" fill="#475569">WSP Comp</text>
+
+          <rect class="bar-anim bar-pos" style="transition-delay:0.34s" x="268" y="100" width="42" height="70" fill="#1d4ed8"/>
+          <text x="289" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">+0.607</text>
+          <text x="289" y="280" text-anchor="middle" font-size="10.5" fill="#475569">Pos-Only</text>
+
+          <rect class="bar-anim bar-pos" style="transition-delay:0.42s" x="332" y="94.4" width="42" height="75.6" fill="#0f766e"/>
+          <text x="353" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">+0.657</text>
+          <text x="353" y="280" text-anchor="middle" font-size="10.5" fill="#0f766e" font-weight="700">WSP Hook</text>
+
+          <rect class="bar-anim bar-pos" style="transition-delay:0.50s" x="396" y="88" width="42" height="82" fill="#0f172a"/>
+          <text x="417" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">+0.713</text>
+          <text x="417" y="280" text-anchor="middle" font-size="10.5" fill="#475569">GRPO (G=4)</text>
+        </svg>
+
+        <svg class="anim-chart" viewBox="0 0 480 310">
+          <text x="255" y="16" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Reward vs. Compute Time (2.25× Faster)</text>
+          <line x1="58" y1="30" x2="58" y2="262" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="58" y1="262" x2="465" y2="262" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="58" y1="138" x2="465" y2="138" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <text x="460" y="132" text-anchor="end" font-size="10" fill="#64748b">Base (+0.275)</text>
+          <text x="260" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Train / Discovery Time (seconds) ← Faster</text>
+          <text x="16" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 16 150)">Mean Reward ↑ Higher</text>
+          <text x="115" y="276" text-anchor="middle" font-size="10" fill="#475569">206s</text>
+          <text x="330" y="276" text-anchor="middle" font-size="10" fill="#475569">401s</text>
+          <text x="415" y="276" text-anchor="middle" font-size="10" fill="#475569">465s</text>
+
+          <g class="dot-anim" style="transition-delay:0.20s">
+            <circle cx="115" cy="94" r="7" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+            <text x="115" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">WSP Hook (+0.657)</text>
+          </g>
+          <g class="dot-anim" style="transition-delay:0.30s">
+            <circle cx="115" cy="102" r="6.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+            <text x="130" y="106" text-anchor="start" font-size="10" font-weight="700" fill="#1d4ed8">SAE Pos-Only</text>
+          </g>
+          <g class="dot-anim" style="transition-delay:0.40s">
+            <circle cx="115" cy="128" r="6.5" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+            <text x="115" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">WSP Compiled (+0.362)</text>
+          </g>
+          <g class="dot-anim" style="transition-delay:0.50s">
+            <circle cx="330" cy="245" r="7" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+            <text x="330" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">PPO (-0.942)</text>
+          </g>
+          <g class="dot-anim" style="transition-delay:0.60s">
+            <circle cx="415" cy="86" r="7" fill="#0f172a" stroke="#fff" stroke-width="1.5"/>
+            <text x="415" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">GRPO (+0.713)</text>
+          </g>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.24s"><span class="b-teal">Key Result:</span> WSP Sign-Balanced Hook (<strong>+0.6572</strong> reward, 56% win rate) outperforms Base (+0.2749) and PPO (-0.9424, 0% safety refusal), and nears GRPO (+0.7132) in <strong>206.15s vs. 465.27s</strong> (2.25× faster).</li>
+        <li class="anim" style="--d:0.32s"><span class="b-amber">Peak VRAM &amp; Open Gap:</span> RLHF pilot hit 33.38 GB peak VRAM vs. 3.28 GB measured for WSP alone on T4 (&gt;10× lower). Naive Compiled WSP (+0.3623) lagged Hook WSP (+0.6572) due to uniform <code>u = 1/√d_in</code>.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 7: Ghost in the Residual Stream (Glitch) -->
+    <section class="slide" data-fx="cube">
+      <div class="kicker anim" style="--d:0.04s">06 · Ghost in the Residual Stream</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
+      <ul class="clean editorial" style="margin-bottom:16px;">
+        <li class="anim" style="--d:0.14s"><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
+      </ul>
+      <table class="anim" style="--d:0.22s">
         <thead>
           <tr>
             <th style="width:23%;">Configuration (α = 20.0)</th>
@@ -513,108 +567,98 @@
           <tr class="hl"><td>10 Positive + 10 Negative</td><td>20</td><td>"Chaque jour, je commence ma journée par une tasse de café chaud et la lecture des nouvelles..." (Fluent French)</td></tr>
         </tbody>
       </table>
-    </div>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 7 / 10</div>
-  </section>
+    </section>
 
-  <!-- SLIDE 8 -->
-  <section class="slide">
-    <div class="kicker">07 · Ghost in the Residual Stream</div>
-    <h1 class="slide-title">Superposition, Destructive Interference &amp; The 18.2% Magnitude Collapse</h1>
-    <div class="title-rule"></div>
-    <div class="chart-grid ablation">
-      <svg class="anim-chart" viewBox="0 0 360 300">
-        <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">Superposition &amp; Sign Cancellation</text>
-        <defs>
-          <marker id="arrSlate" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748B"/></marker>
-          <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#D97706"/></marker>
-          <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1D4ED8"/></marker>
-          <marker id="arrTeal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#0F766E"/></marker>
-        </defs>
-        <line x1="60" y1="185" x2="310" y2="178" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
-        <text x="315" y="182" font-size="11" fill="#64748B">f_target</text>
-        <line x1="60" y1="185" x2="110" y2="42" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
-        <text x="116" y="45" font-size="11" fill="#64748B">f_dev (Collateral)</text>
+    <!-- SLIDE 8: Ghost in the Residual Stream (Ablation) -->
+    <section class="slide" data-fx="shutter">
+      <div class="kicker anim" style="--d:0.04s">07 · Ghost in the Residual Stream</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Superposition, Destructive Interference &amp; The 18.2% Magnitude Collapse</h1>
+      <div class="chart-grid ablation">
+        <svg class="anim-chart" viewBox="0 0 360 300">
+          <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Superposition &amp; Sign Cancellation</text>
+          <defs>
+            <marker id="arrSlate" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b"/></marker>
+            <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#d97706"/></marker>
+            <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1d4ed8"/></marker>
+            <marker id="arrTeal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#0f766e"/></marker>
+          </defs>
+          <line x1="60" y1="185" x2="310" y2="178" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
+          <text x="315" y="182" font-size="11" fill="#64748b">f_target</text>
+          <line x1="60" y1="185" x2="110" y2="42" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
+          <text x="116" y="45" font-size="11" fill="#64748b">f_dev (Collateral)</text>
 
-        <line class="vec-draw" style="transition-delay:0.15s" x1="60" y1="185" x2="210" y2="95" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
-        <text x="120" y="128" font-size="11.5" font-weight="700" fill="#D97706">Δx₊</text>
+          <line class="vec-draw" style="transition-delay:0.18s" x1="60" y1="185" x2="210" y2="95" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+          <text x="120" y="128" font-size="11.5" font-weight="700" fill="#d97706">Δx₊</text>
 
-        <line class="vec-draw" style="transition-delay:0.32s" x1="60" y1="185" x2="115" y2="268" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
-        <text x="68" y="242" font-size="11.5" font-weight="700" fill="#1D4ED8">Δx₋</text>
+          <line class="vec-draw" style="transition-delay:0.36s" x1="60" y1="185" x2="115" y2="268" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+          <text x="68" y="242" font-size="11.5" font-weight="700" fill="#1d4ed8">Δx₋</text>
 
-        <line x1="210" y1="95" x2="265" y2="180" stroke="#D1D5DB" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="115" y1="268" x2="265" y2="180" stroke="#D1D5DB" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line class="vec-draw" style="transition-delay:0.50s" x1="60" y1="185" x2="265" y2="180" stroke="#0F766E" stroke-width="3" marker-end="url(#arrTeal)"/>
-        <text x="215" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">Δx_bal (Sane)</text>
-      </svg>
+          <line x1="210" y1="95" x2="265" y2="180" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="115" y1="268" x2="265" y2="180" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line class="vec-draw" style="transition-delay:0.54s" x1="60" y1="185" x2="265" y2="180" stroke="#0f766e" stroke-width="3" marker-end="url(#arrTeal)"/>
+          <text x="215" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Δx_bal (Sane)</text>
+        </svg>
 
-      <svg class="anim-chart" viewBox="0 0 520 300">
-        <text x="275" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Qwen2.5-1.5B Norm-Matched Ablation (c=10.505, n=500)</text>
-        <line x1="62" y1="35" x2="62" y2="255" stroke="#D1D5DB" stroke-width="1"/>
-        <line x1="62" y1="255" x2="505" y2="255" stroke="#111827" stroke-width="1"/>
-        <line x1="62" y1="155.8" x2="505" y2="155.8" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,4"/>
-        <text x="54" y="258" text-anchor="end" font-size="10" fill="#4B5563">50%</text>
-        <text x="54" y="198" text-anchor="end" font-size="10" fill="#4B5563">65%</text>
-        <text x="54" y="138" text-anchor="end" font-size="10" fill="#4B5563">80%</text>
-        <text x="54" y="78" text-anchor="end" font-size="10" fill="#4B5563">95%</text>
-        <text x="16" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827" transform="rotate(-90 16 145)">Agreeableness Adherence (%) ↑ Higher</text>
+        <svg class="anim-chart" viewBox="0 0 520 300">
+          <text x="275" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Qwen2.5-1.5B Norm-Matched Ablation (c=10.505, n=500)</text>
+          <line x1="62" y1="35" x2="62" y2="255" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="62" y1="255" x2="505" y2="255" stroke="#0f172a" stroke-width="1"/>
+          <line x1="62" y1="155.8" x2="505" y2="155.8" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,4"/>
+          <text x="54" y="258" text-anchor="end" font-size="10" fill="#475569">50%</text>
+          <text x="54" y="198" text-anchor="end" font-size="10" fill="#475569">65%</text>
+          <text x="54" y="138" text-anchor="end" font-size="10" fill="#475569">80%</text>
+          <text x="54" y="78" text-anchor="end" font-size="10" fill="#475569">95%</text>
+          <text x="16" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" transform="rotate(-90 16 145)">Agreeableness Adherence (%) ↑ Higher</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.08s" x="82" y="155.8" width="46" height="99.2" fill="#64748B"/>
-        <text x="105" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">74.8%</text>
-        <text x="105" y="272" text-anchor="middle" font-size="10" fill="#4B5563">Base</text>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.10s" x="82" y="155.8" width="46" height="99.2" fill="#64748b"/>
+          <text x="105" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">74.8%</text>
+          <text x="105" y="272" text-anchor="middle" font-size="10" fill="#475569">Base</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.15s" x="152" y="154.2" width="46" height="100.8" fill="#64748B"/>
-        <text x="175" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">75.2%</text>
-        <text x="175" y="272" text-anchor="middle" font-size="10" fill="#4B5563">Dense SAE</text>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.18s" x="152" y="154.2" width="46" height="100.8" fill="#64748b"/>
+          <text x="175" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">75.2%</text>
+          <text x="175" y="272" text-anchor="middle" font-size="10" fill="#475569">Dense SAE</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.22s" x="222" y="67.8" width="46" height="187.2" fill="#D97706"/>
-        <text x="245" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111827">96.8%</text>
-        <text x="245" y="272" text-anchor="middle" font-size="10" fill="#4B5563">Pos-Only</text>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.26s" x="222" y="67.8" width="46" height="187.2" fill="#d97706"/>
+          <text x="245" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">96.8%</text>
+          <text x="245" y="272" text-anchor="middle" font-size="10" fill="#475569">Pos-Only</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.29s" x="292" y="195" width="46" height="60" fill="#1D4ED8"/>
-        <text x="315" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">65.0%</text>
-        <text x="315" y="272" text-anchor="middle" font-size="10" fill="#4B5563">Neg-Only</text>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.34s" x="292" y="195" width="46" height="60" fill="#1d4ed8"/>
+          <text x="315" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">65.0%</text>
+          <text x="315" y="272" text-anchor="middle" font-size="10" fill="#475569">Neg-Only</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.36s" x="362" y="82.2" width="46" height="172.8" fill="#0F766E"/>
-        <text x="385" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">93.2%</text>
-        <text x="385" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">Balanced</text>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.42s" x="362" y="82.2" width="46" height="172.8" fill="#0f766e"/>
+          <text x="385" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">93.2%</text>
+          <text x="385" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Balanced</text>
 
-        <rect class="bar-anim bar-pos" style="transition-delay:0.43s" x="432" y="155" width="46" height="100" fill="#DC2626"/>
-        <text x="455" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">75.0%</text>
-        <text x="455" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">Mag-Only</text>
-        <text x="455" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">(-18.2 pp)</text>
-      </svg>
-    </div>
-    <ul class="clean editorial">
-      <li><span class="b-teal">Norm-Matched Verdict (c=10.505, n=500):</span> Balanced (<strong>93.2%</strong>) beats Magnitude-Only (<strong>75.0%</strong>, -18.2 pp collapse) at identical Euclidean norm. Negative-Only (<strong>65.0%</strong>) proves negative coordinates are active directional brakes.</li>
-      <li><span class="b-blue">Frontier Scaling (Gemma-2-2B, 32 conditions):</span> Balanced physical steering hits <strong>0.0% collapse</strong> (loss 2.00) vs. 6.0% Pos-Only (loss 4.12) and 28.0% Dense SAE (loss 5.89).</li>
-    </ul>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 8 / 10</div>
-  </section>
-
-  <!-- SLIDE 9 -->
-  <section class="slide">
-    <div class="kicker">08 · Next Steps</div>
-    <h1 class="slide-title">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
-    <div class="title-rule"></div>
-    <div class="center-body">
-      <ul class="clean editorial" style="gap:1.55rem;">
-        <li style="font-size:1.12rem;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
-        <li style="font-size:1.12rem;"><span class="b-blue">2. Scaling &amp; Architecture Ablation:</span> <code>Qwen2.5-1.5B → 7B</code> (4.7× width/depth jump), plus <code>Llama-3.1-8B</code> and <code>Gemma-2-2B-it</code> for cross-architecture generality.</li>
-        <li style="font-size:1.12rem;"><span class="b-dark">3. Overall Alignment (Helpfulness &amp; Safety):</span> <code>AlpacaEval 2.0</code> (805 prompts, frozen ArmoRM judge) + <code>HarmBench</code> (200), <code>AdvBench</code> (520), and <code>XSTest</code> (over-refusal).</li>
-        <li style="font-size:1.12rem;"><span class="b-teal">4. Reasoning &amp; Knowledge Preservation (Alignment Tax):</span> <code>MMLU</code> (57 subjects, factual knowledge) &amp; <code>GSM8K</code> (CoT multi-step math) to prove in-place edits preserve reasoning better than RLHF.</li>
+          <rect class="bar-anim bar-pos" style="transition-delay:0.50s" x="432" y="155" width="46" height="100" fill="#dc2626"/>
+          <text x="455" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">75.0%</text>
+          <text x="455" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Mag-Only</text>
+          <text x="455" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">(-18.2 pp)</text>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.24s"><span class="b-teal">Norm-Matched Verdict (c=10.505, n=500):</span> Balanced (<strong>93.2%</strong>) beats Magnitude-Only (<strong>75.0%</strong>, -18.2 pp collapse) at identical Euclidean norm. Negative-Only (<strong>65.0%</strong>) proves negative coordinates are active directional brakes.</li>
+        <li class="anim" style="--d:0.32s"><span class="b-blue">Frontier Scaling (Gemma-2-2B, 32 conditions):</span> Balanced physical steering hits <strong>0.0% collapse</strong> (loss 2.00) vs. 6.0% Pos-Only (loss 4.12) and 28.0% Dense SAE (loss 5.89).</li>
       </ul>
-    </div>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 9 / 10</div>
-  </section>
+    </section>
 
-  <!-- SLIDE 10 -->
-  <section class="slide">
-    <div class="kicker">09 · References</div>
-    <h1 class="slide-title">Cited Literature &amp; Prior-Art Audit</h1>
-    <div class="title-rule"></div>
-    <div class="center-body">
-      <ul class="clean" style="gap:0.55rem; font-size:0.93rem;">
+    <!-- SLIDE 9: Next Steps -->
+    <section class="slide" data-fx="scan">
+      <div class="kicker anim" style="--d:0.04s">08 · Next Steps</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
+      <ul class="clean editorial" style="gap:24px; margin-top:26px;">
+        <li class="anim" style="--d:0.14s; font-size:18px;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
+        <li class="anim" style="--d:0.22s; font-size:18px;"><span class="b-blue">2. Scaling &amp; Architecture Ablation:</span> <code>Qwen2.5-1.5B → 7B</code> (4.7× width/depth jump), plus <code>Llama-3.1-8B</code> and <code>Gemma-2-2B-it</code> for cross-architecture generality.</li>
+        <li class="anim" style="--d:0.30s; font-size:18px;"><span class="b-dark">3. Overall Alignment (Helpfulness &amp; Safety):</span> <code>AlpacaEval 2.0</code> (805 prompts, frozen ArmoRM judge) + <code>HarmBench</code> (200), <code>AdvBench</code> (520), and <code>XSTest</code> (over-refusal).</li>
+        <li class="anim" style="--d:0.38s; font-size:18px;"><span class="b-teal">4. Reasoning &amp; Knowledge Preservation (Alignment Tax):</span> <code>MMLU</code> (57 subjects, factual knowledge) &amp; <code>GSM8K</code> (CoT multi-step math) to prove in-place edits preserve reasoning better than RLHF.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 10: References -->
+    <section class="slide" data-fx="iris">
+      <div class="kicker anim" style="--d:0.04s">09 · References</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Cited Literature &amp; Prior-Art Audit</h1>
+      <ul class="clean anim" style="--d:0.16s; gap:9px; font-size:14.5px; margin-top:6px;">
         <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
         <li><strong>[2] Schulman, J., et al. (2017).</strong> Proximal Policy Optimization Algorithms (PPO). arXiv:1707.06347.</li>
         <li><strong>[3] Rafailov, R., et al. (2023).</strong> Direct Preference Optimization (DPO). NeurIPS.</li>
@@ -628,45 +672,149 @@
         <li><strong>[11] Korotyshova, et al. (2026).</strong> ESSA: Gradient-Free Black-Box Search over LoRA Singular Values. EMNLP.</li>
         <li><strong>[12] Meng, K., et al. (2022) &amp; Arditi, A., et al. (2024).</strong> ROME (NeurIPS 2022) &amp; Refusal Direction (NeurIPS 2024).</li>
       </ul>
+    </section>
+
+    <!-- Minimal Floating HUD -->
+    <div id="hud">
+      <span>Weight-Space Programming for Model Alignment</span>
+      <div class="hud-dots" id="hudDots"></div>
+      <div class="hud-controls">
+        <button class="hud-btn" onclick="prev()">← Prev</button>
+        <span id="counter">1 / 10</span>
+        <button class="hud-btn" onclick="next()">Next →</button>
+        <button class="hud-btn" onclick="toggleFull()">Fullscreen (F)</button>
+      </div>
     </div>
-    <div class="footer">Weight-Space Programming for Model Alignment &nbsp;|&nbsp; 10 / 10</div>
-  </section>
-
-</div>
-
-<div class="controls">
-  <button onclick="prev()">← Prev</button>
-  <span id="counter">1 / 10</span>
-  <button onclick="next()">Next →</button>
-  <button onclick="toggleFull()">Fullscreen (F)</button>
+  </div>
 </div>
 
 <script>
-  const slides = document.querySelectorAll('.slide');
-  const progressFill = document.getElementById('progressFill');
+(() => {
+  const stage = document.getElementById("stage");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const progressFill = document.getElementById("progressFill");
+  const counter = document.getElementById("counter");
+  const dotsWrap = document.getElementById("hudDots");
   let idx = 0;
 
-  function show(i) {
-    slides[idx].classList.remove('active');
-    idx = (i + slides.length) % slides.length;
-    // Force reflow so SVG bar/vector animations replay cleanly every time
+  // Build progress dots
+  const dots = slides.map((_, i) => {
+    const d = document.createElement("div");
+    d.className = "hud-dot" + (i === 0 ? " active" : "");
+    d.onclick = () => go(i);
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
+  // Auto-scale 1280x720 stage to fit viewport edge-to-edge
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+    stage.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener("resize", fitStage);
+  fitStage();
+
+  function go(nextIdx) {
+    const target = (nextIdx + slides.length) % slides.length;
+    if (target === idx) return;
+    slides.forEach((s, i) => {
+      s.classList.remove("active", "prev");
+      if (i < target) s.classList.add("prev");
+    });
+    idx = target;
     void slides[idx].offsetWidth;
-    slides[idx].classList.add('active');
-    document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+    slides[idx].classList.add("active");
+    dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    counter.textContent = `${idx + 1} / ${slides.length}`;
     progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
   }
-  function next() { show(idx + 1); }
-  function prev() { show(idx - 1); }
-  function toggleFull() {
-    const el = document.getElementById('deck');
-    if (!document.fullscreenElement) el.requestFullscreen();
+
+  window.next = () => go(idx + 1);
+  window.prev = () => go(idx - 1);
+  window.toggleFull = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
     else document.exitFullscreen();
-  }
-  document.addEventListener('keydown', (e) => {
-    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) next();
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) prev();
-    else if (e.key.toLowerCase() === 'f') toggleFull();
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (["ArrowRight", " ", "PageDown"].includes(e.key)) window.next();
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) window.prev();
+    else if (e.key.toLowerCase() === "f") window.toggleFull();
   });
+
+  // Live Interactive Residual-Stream Particle & Wave Canvas (from QTagger engine)
+  const canvas = document.getElementById("canvas-hero");
+  const ctx = canvas.getContext("2d");
+  const W = (canvas.width = 1280);
+  const H = (canvas.height = 720);
+  const pts = Array.from({ length: 34 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: 2 + Math.random() * 2.4,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  const mouse = { x: -9999, y: -9999 };
+  stage.addEventListener("mousemove", (e) => {
+    const rect = stage.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * W;
+    mouse.y = ((e.clientY - rect.top) / rect.height) * H;
+  });
+  stage.addEventListener("mouseleave", () => { mouse.x = -9999; mouse.y = -9999; });
+
+  const waveColors = [
+    "rgba(14, 165, 233, 0.09)",
+    "rgba(29, 78, 216, 0.07)",
+    "rgba(15, 118, 110, 0.06)"
+  ];
+
+  let t = 0;
+  function frame() {
+    t += 0.015;
+    ctx.clearRect(0, 0, W, H);
+    for (let w = 0; w < 3; w++) {
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 16) {
+        const y = H * (0.28 + w * 0.22) + Math.sin(x * 0.006 + t + w * 1.4) * 28 + Math.cos(x * 0.011 - t * 0.8) * 14;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = waveColors[w];
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+      const md = Math.hypot(mdx, mdy);
+      if (md > 1 && md < 140) { p.x += (mdx / md) * 1.2; p.y += (mdy / md) * 1.2; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 165) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(14, 165, 233, ${(1 - d / 165) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+      const pulse = 0.7 + 0.3 * Math.sin(t * 2 + p.phase);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(29, 78, 216, 0.28)";
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
 </script>
 </body>
 </html>
