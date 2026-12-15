@@ -63,16 +63,9 @@
     transform-origin: center center;
   }
 
-  /* Subtle ambient grid shimmer on light slides */
+  /* Clean pure white stage */
   #stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-    background-size: 28px 28px;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.7;
+    display: none;
   }
 
   /* Slides + Clean Keynote 3D & Depth Transitions (zero seam artifacts) */
@@ -367,60 +360,53 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    margin-top: 8px;
+    gap: 22px;
+    margin-top: 28px;
+    max-width: 1080px;
     position: relative;
     z-index: 2;
   }
   .overview-item {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #0ea5e9;
-    border-radius: 14px;
-    padding: 18px 22px;
+    gap: 18px;
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
     font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.5;
+    font-size: 22px;
+    line-height: 1.55;
     color: #334155;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .overview-item:hover {
-    transform: translateX(6px);
-    box-shadow: var(--shadow-md);
   }
   .overview-bullet {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: #0ea5e9;
-    margin-top: 10px;
+    background: #334155;
+    margin-top: 12px;
     flex-shrink: 0;
   }
   .sub-list {
     list-style: none;
-    margin-top: 12px;
+    margin-top: 14px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-left: 8px;
+    gap: 12px;
+    padding-left: 16px;
   }
   .sub-list li {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    font-size: 18.5px;
+    font-size: 20px;
     color: #475569;
   }
   .sub-ring {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    border: 2px solid #2563eb;
-    margin-top: 9px;
+    border: 1.8px solid #475569;
+    margin-top: 10px;
     flex-shrink: 0;
   }
 
@@ -439,107 +425,79 @@
   .teams-stack {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 22px;
     flex: 1;
     justify-content: center;
+    padding-left: 12px;
   }
   .team-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 16px 24px;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
   }
-  .team-card.team-a {
-    border-left: 5px solid #0ea5e9;
-    background: linear-gradient(90deg, rgba(14, 165, 233, 0.05) 0%, #ffffff 30%);
-  }
-  .team-card.team-b { border-left: 5px solid #6366f1; }
-  .team-card.team-c { border-left: 5px solid #10b981; }
   .team-card h3 {
     font-family: var(--serif);
     font-size: 20px;
     font-weight: 700;
-    color: #0f172a;
+    color: #1e293b;
     margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .team-tag {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: #e0f2fe;
-    color: #0369a1;
   }
   .team-card ul {
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    padding-left: 12px;
   }
   .team-card li {
     font-family: var(--serif);
-    font-size: 16.5px;
-    line-height: 1.42;
+    font-size: 17.5px;
+    line-height: 1.46;
     color: #334155;
-    padding-left: 18px;
+    padding-left: 20px;
     position: relative;
   }
   .team-card li::before {
     content: "";
     position: absolute;
     left: 2px;
-    top: 9px;
+    top: 10px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #475569;
+    background: #334155;
   }
 
   /* ================= SLIDE 7: PREVIOUS WORK TABLE ================= */
   .comp-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 12px;
-    margin-top: 8px;
+    border-collapse: collapse;
+    margin-top: 14px;
   }
   .comp-table thead th {
     text-align: left;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: #0f172a;
-    padding: 10px 22px 14px;
-    border-bottom: 2.5px solid #0f172a;
+    padding: 12px 18px 16px;
+    border-bottom: 2px solid #0f172a;
   }
   .comp-table tbody tr {
-    background: #ffffff;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .comp-table tbody tr:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    background: transparent;
   }
   .comp-table tbody td {
-    padding: 22px 22px;
-    font-size: 20px;
-    line-height: 1.42;
-    border-top: 1px solid #e2e8f0;
+    padding: 26px 18px;
+    font-size: 21px;
+    line-height: 1.45;
     border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .comp-table tbody tr:last-child td {
+    border-bottom: none;
   }
   .comp-table tbody td:first-child {
-    font-weight: 700;
+    font-weight: 500;
     color: #0f172a;
-    border-left: 4px solid #0ea5e9;
-    border-radius: 12px 0 0 12px;
     width: 26%;
   }
   .comp-table tbody td:nth-child(2) {
@@ -547,11 +505,8 @@
     width: 39%;
   }
   .comp-table tbody td:last-child {
-    color: #0369a1;
-    font-weight: 600;
-    background: rgba(14, 165, 233, 0.04);
-    border-right: 1px solid #e2e8f0;
-    border-radius: 0 12px 12px 0;
+    color: #0f172a;
+    font-weight: 500;
     width: 35%;
   }
 
@@ -570,37 +525,26 @@
     max-height: 100%;
   }
   .orch-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 32px 30px;
-    box-shadow: var(--shadow-md);
-    position: relative;
-    overflow: hidden;
-  }
-  .orch-card::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #10b981, #0ea5e9);
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
   }
   .orch-header {
     display: flex;
     align-items: center;
     gap: 12px;
     font-family: var(--serif);
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
     color: #10b981;
     margin-bottom: 18px;
   }
   .orch-card p {
     font-family: var(--serif);
-    font-size: 18.5px;
-    line-height: 1.62;
+    font-size: 19px;
+    line-height: 1.65;
     color: #334155;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
   .orch-card p:last-child { margin-bottom: 0; }
 
@@ -1237,17 +1181,16 @@
   }
   .lim-card {
     background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 18px;
-    padding: 32px 30px;
-    min-height: 340px;
-    box-shadow: var(--shadow-md);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 30px 28px;
+    min-height: 330px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  .lim-card.constraints { border-top: 5px solid #0ea5e9; }
-  .lim-card.future { border-top: 5px solid #10b981; }
+  .lim-card.constraints { border-top: 1px solid #e2e8f0; }
+  .lim-card.future { border-top: 1px solid #e2e8f0; }
   .lim-card h3 {
     font-family: var(--serif);
     font-size: 25px;
@@ -1287,33 +1230,32 @@
   .concl-stack {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 34px;
     flex: 1;
     justify-content: center;
     max-width: 1060px;
+    padding-left: 24px;
   }
   .concl-item {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 30px 34px;
-    box-shadow: var(--shadow-md);
-    font-size: 25px;
-    line-height: 1.52;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    font-size: 26px;
+    line-height: 1.55;
     color: #1e293b;
     display: flex;
     align-items: flex-start;
     gap: 20px;
   }
   .concl-dot {
-    width: 14px;
-    height: 14px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    margin-top: 12px;
+    margin-top: 15px;
     flex-shrink: 0;
   }
-  .concl-dot.blue { background: #3b82f6; box-shadow: 0 0 14px rgba(59, 130, 246, 0.5); }
-  .concl-dot.amber { background: #f59e0b; box-shadow: 0 0 14px rgba(245, 158, 11, 0.5); }
+  .concl-dot.blue { background: #0f172a; }
+  .concl-dot.amber { background: #0f172a; }
   .kw-blue { color: #2563eb; font-weight: 800; }
   .kw-amber { color: #d97706; font-weight: 800; }
 
@@ -1321,20 +1263,17 @@
   .ref-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px 26px;
+    gap: 18px 36px;
     flex: 1;
     align-content: center;
   }
   .ref-item {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 3.5px solid #0ea5e9;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-size: 13.8px;
-    line-height: 1.45;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    font-size: 14.5px;
+    line-height: 1.5;
     color: #334155;
-    box-shadow: var(--shadow-sm);
   }
   .ref-num {
     font-family: var(--mono);
@@ -1482,12 +1421,11 @@
     <!-- ==================== SLIDE 1: TITLE ==================== -->
     <section class="slide slide-hero active" data-fx="iris" data-title="QTagger+: Quantum-Enhanced Ransomware Detection">
       <canvas id="canvas-hero" class="bg-canvas"></canvas>
-      <div class="hero-badge anim" style="--d:0.06s"><span class="dot"></span> QIntern Research Presentation</div>
-      <h1 class="hero-title anim" style="--d:0.16s">
-        <span class="grad">QTagger+</span>: Quantum-Enhanced<br/>Ransomware Detection
+      <h1 class="hero-title anim" style="--d:0.12s">
+        QTagger+: Quantum-Enhanced<br/>Ransomware Detection
       </h1>
       <div class="hero-divider"></div>
-      <div class="hero-meta anim" style="--d:0.42s">
+      <div class="hero-meta anim" style="--d:0.38s">
         <strong>Kartik Sirohi</strong><br/>
         Department of IT,<br/>
         NIT Jalandhar
@@ -1741,7 +1679,7 @@
       <h2 class="slide-title">Project Format</h2>
       <div class="teams-stack">
         <div class="team-card team-a anim-left" style="--d:0.12s">
-          <h3>Team A <span class="team-tag">Focus of This Presentation</span></h3>
+          <h3>Team A</h3>
           <ul>
             <li>Collect behavioural data by running ransomwares and goodwares in VMs.</li>
             <li>Train Quantum and Classical models on the collected data and establish performance for binary and multi-class ransomware classification.</li>
