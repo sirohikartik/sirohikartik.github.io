@@ -173,6 +173,20 @@
     line-height: 1.45;
   }
 
+  .footnote {
+    margin-top: 48px;
+    padding: 14px 16px;
+    border-left: 2px solid #444444;
+    background: #0a0a0a;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: #999999;
+  }
+
+  .footnote strong {
+    color: #cccccc;
+  }
+
   pre {
     background: #0a0a0a;
     border: 1px solid #222222;
@@ -382,6 +396,10 @@
   <li><strong>Trained on free-tier hardware:</strong> The complete pipeline was trained in <strong>6 hours and 48 minutes</strong> on a single free NVIDIA Tesla P100 (16GB) on Kaggle (Stage 1: 4h13m, Stage 2: 1h28m, Stage 3: 1h06m), democratizing research without requiring expensive multi-GPU infrastructure.</li>
   <li><strong>Transparent error diagnosis:</strong> Because decisions flow through natural language captions, failure modes are directly inspectable. The model excels on object-centric actions (14 classes with 1.00 F1), but struggles on subtle bodyweight motions (such as <em>BodyWeightSquats</em>, F1: 0.33). Examining the text logs reveals that the vision captioner produced generic descriptions like <em>"person exercising indoors"</em> rather than specific kinematic cues like <em>"person squatting with bent knees"</em>—pinpointing the exact module to improve.</li>
 </ul>
+
+<aside class="footnote">
+  <strong>Author's Note on the 9.8 GFLOPs Figure:</strong> The 9.8 GFLOPs figure above reflects the published paper's reported number, but it should be treated with a technical caveat: it does not account for full end-to-end multi-frame inference. In practice, Stage 3 alone (RoBERTa-Large, ~302M non-embedding parameters) requires $\approx 9.7\text{ GFLOPs}$ even on a 16-token sequence ($2 N S$) and scales linearly with caption length, while Stage 2 (Florence-2-Base, 0.23B parameters) adds tens of GFLOPs per surviving frame. True end-to-end inference compute per video is therefore substantially higher than 9.8 GFLOPs, and the primary contribution of the framework lies in testing whether a natural language bottleneck suffices for interpretable video classification rather than raw FLOP reduction.
+</aside>
 
 <footer>
   <div>&copy; 2026 Kartik Sirohi</div>
