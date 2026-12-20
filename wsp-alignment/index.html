@@ -400,30 +400,9 @@
       </div>
     </section>
 
-    <!-- SLIDE 2: Motivation -->
+    <!-- SLIDE 2: LLM Training Pipeline (Pretraining -> SFT -> Alignment) -->
     <section class="slide" data-fx="cube">
-      <div class="kicker anim" style="--d:0.04s">01 · Motivation</div>
-      <h1 class="slide-title anim" style="--d:0.08s">The Spark: Learning That Weights Can Be Edited Directly</h1>
-      <ul class="clean editorial">
-        <li class="anim" style="--d:0.14s"><span class="b-blue">MIT CSAIL (Nov 2026), 'Sparks of Weight-Space Programming':</span> Takehi, Teoh, Zhang &amp; Khattab gave GPT-6 Astra the raw weights of <code>Qwen3.5-0.8B</code>. Astra diagnosed repetitive reasoning loops and manually edited just <strong>0.016%</strong> of parameters (131,072 MLP weights), with zero backpropagation.</li>
-        <li class="anim" style="--d:0.22s"><span class="b-teal">The Result:</span> MATH-500 jumped from <strong>7.9% → 48.1%</strong> via surgical weight edits alone. This sparked my question: if we can edit weights for reasoning, can we systematically edit weights for model alignment?</li>
-      </ul>
-      <div class="fig-wrap anim" style="--d:0.28s"><img src="figures/fig_mit_spark.png" alt="MIT Spark" /></div>
-    </section>
-
-    <!-- SLIDE 3: Methods Landscape -->
-    <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">02 · Methods Landscape</div>
-      <h1 class="slide-title anim" style="--d:0.08s">Different Ways to Modify Model Behavior &amp; Weights</h1>
-      <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_ways_to_edit.png" alt="Ways to Edit" /></div>
-      <ul class="clean editorial">
-        <li class="anim" style="--d:0.28s"><span class="b-teal">Our Synthesis:</span> Combine (3) Top-K Sparse Autoencoders to discover clean behavioral directions with (4) Closed-Form Outer-Product Compilation (<code>W_down += α d uᵀ</code>) to edit weights permanently in-place.</li>
-      </ul>
-    </section>
-
-    <!-- SLIDE 4 (NEW): LLM Training Pipeline (Pretraining -> SFT -> Alignment) -->
-    <section class="slide" data-fx="cube">
-      <div class="kicker anim" style="--d:0.04s">03 · Background: How LLMs Are Trained</div>
+      <div class="kicker anim" style="--d:0.04s">01 · Background: How LLMs Are Trained</div>
       <h1 class="slide-title anim" style="--d:0.08s">Three Stages: Pretraining, SFT &amp; Alignment Training</h1>
       <div class="fig-wrap anim" style="--d:0.14s">
         <svg class="anim-chart" viewBox="0 0 1120 300" style="max-height:310px;">
@@ -476,7 +455,7 @@
 
     <!-- SLIDE 5 (NEW): PPO -->
     <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">04 · Alignment Algorithms (1 / 3)</div>
+      <div class="kicker anim" style="--d:0.04s">02 · Alignment Algorithms (1 / 3)</div>
       <h1 class="slide-title anim" style="--d:0.08s">PPO: Proximal Policy Optimization (Schulman et al., 2017)</h1>
       <div class="fig-wrap anim" style="--d:0.14s">
         <svg class="anim-chart" viewBox="0 0 1120 270" style="max-height:280px;">
@@ -525,7 +504,7 @@
 
     <!-- SLIDE 6 (NEW): DPO -->
     <section class="slide" data-fx="zoom">
-      <div class="kicker anim" style="--d:0.04s">05 · Alignment Algorithms (2 / 3)</div>
+      <div class="kicker anim" style="--d:0.04s">03 · Alignment Algorithms (2 / 3)</div>
       <h1 class="slide-title anim" style="--d:0.08s">DPO: Direct Preference Optimization (Rafailov et al., 2023)</h1>
       <div class="fig-wrap anim" style="--d:0.14s">
         <svg class="anim-chart" viewBox="0 0 1120 265" style="max-height:275px;">
@@ -569,7 +548,7 @@
 
     <!-- SLIDE 7 (NEW): GRPO -->
     <section class="slide" data-fx="flip">
-      <div class="kicker anim" style="--d:0.04s">06 · Alignment Algorithms (3 / 3)</div>
+      <div class="kicker anim" style="--d:0.04s">04 · Alignment Algorithms (3 / 3)</div>
       <h1 class="slide-title anim" style="--d:0.08s">GRPO: Group Relative Policy Optimization (Shao et al., 2024)</h1>
       <div class="fig-wrap anim" style="--d:0.14s">
         <svg class="anim-chart" viewBox="0 0 1120 270" style="max-height:280px;">
@@ -622,7 +601,7 @@
 
     <!-- SLIDE 8 (NEW): Disadvantages & Heavy Memory Cost -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">07 · Disadvantages &amp; Memory Bottleneck</div>
+      <div class="kicker anim" style="--d:0.04s">05 · Disadvantages &amp; Memory Bottleneck</div>
       <h1 class="slide-title anim" style="--d:0.08s">Why RL Alignment Is Heavy, Fragile &amp; Expensive in VRAM</h1>
       <div class="chart-grid ablation">
         <svg class="anim-chart" viewBox="0 0 430 300">
@@ -670,20 +649,30 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: Research Problem -->
-    <section class="slide" data-fx="zoom">
-      <div class="kicker anim" style="--d:0.04s">08 · Research Problem</div>
-      <h1 class="slide-title anim" style="--d:0.08s">Can Weight-Space Programming Replace RLHF (PPO, DPO, GRPO)?</h1>
-      <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_rl_vs_wsp_memory.png" alt="RLHF vs WSP Memory" /></div>
+    <!-- SLIDE 7: Motivation (MIT CSAIL Spark) -->
+    <section class="slide" data-fx="cube">
+      <div class="kicker anim" style="--d:0.04s">06 · Motivation</div>
+      <h1 class="slide-title anim" style="--d:0.08s">The Spark: Learning That Weights Can Be Edited Directly</h1>
       <ul class="clean editorial">
-        <li class="anim" style="--d:0.26s"><span class="b-crimson">Why RLHF is Heavy:</span> PPO/GRPO require online rollouts plus multiple model copies in VRAM (Policy + Reference + Reward + Critic) and full-weight gradients.</li>
-        <li class="anim" style="--d:0.34s"><span class="b-teal">Why WSP is Light:</span> Load weights once, extract SAE directions, and edit <code>W_down</code> in-place: measured at just <strong>3.28 GB peak VRAM on T4</strong> (vs. <strong>33.38 GB</strong> in the RLHF pilot, &gt;10× less memory).</li>
+        <li class="anim" style="--d:0.14s"><span class="b-blue">MIT CSAIL (Nov 2026), 'Sparks of Weight-Space Programming':</span> Takehi, Teoh, Zhang &amp; Khattab gave GPT-6 Astra the raw weights of <code>Qwen3.5-0.8B</code>. Astra diagnosed repetitive reasoning loops and manually edited just <strong>0.016%</strong> of parameters (131,072 MLP weights), with zero backpropagation.</li>
+        <li class="anim" style="--d:0.22s"><span class="b-teal">The Result:</span> MATH-500 jumped from <strong>7.9% → 48.1%</strong> via surgical weight edits alone. This sparked my question: if we can edit weights for reasoning, can we systematically edit weights for model alignment?</li>
+      </ul>
+      <div class="fig-wrap anim" style="--d:0.28s"><img src="figures/fig_mit_spark.png" alt="MIT Spark" /></div>
+    </section>
+
+    <!-- SLIDE 8: Methods Landscape -->
+    <section class="slide" data-fx="scan">
+      <div class="kicker anim" style="--d:0.04s">07 · Methods Landscape</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Different Ways to Modify Model Behavior &amp; Weights</h1>
+      <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_ways_to_edit.png" alt="Ways to Edit" /></div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.28s"><span class="b-teal">Our Synthesis:</span> Combine (3) Top-K Sparse Autoencoders to discover clean behavioral directions with (4) Closed-Form Outer-Product Compilation (<code>W_down += α d uᵀ</code>) to edit weights permanently in-place.</li>
       </ul>
     </section>
 
     <!-- SLIDE 5: Literature Review -->
     <section class="slide" data-fx="flip">
-      <div class="kicker anim" style="--d:0.04s">09 · Literature Review &amp; Novelty Audit</div>
+      <div class="kicker anim" style="--d:0.04s">08 · Literature Review &amp; Novelty Audit</div>
       <h1 class="slide-title anim" style="--d:0.08s">No Prior Work Combines All Three Pillars of WSP Alignment</h1>
       <table class="anim" style="--d:0.16s">
         <thead>
@@ -714,7 +703,7 @@
 
     <!-- SLIDE 6: Pilot Results -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">10 · Pilot Results (H100 NVL)</div>
+      <div class="kicker anim" style="--d:0.04s">09 · Pilot Results (H100 NVL)</div>
       <h1 class="slide-title anim" style="--d:0.08s">WSP vs. PPO &amp; GRPO on Qwen2.5-1.5B-Instruct (HH-RLHF, n=200)</h1>
       <div class="chart-grid">
         <svg class="anim-chart" viewBox="0 0 480 310">
@@ -795,7 +784,7 @@
 
     <!-- SLIDE 7: Ghost in the Residual Stream (Glitch) -->
     <section class="slide" data-fx="cube">
-      <div class="kicker anim" style="--d:0.04s">11 · Ghost in the Residual Stream</div>
+      <div class="kicker anim" style="--d:0.04s">10 · Ghost in the Residual Stream</div>
       <h1 class="slide-title anim" style="--d:0.08s">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
       <ul class="clean editorial" style="margin-bottom:16px;">
         <li class="anim" style="--d:0.14s"><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
@@ -820,7 +809,7 @@
 
     <!-- SLIDE 8: Ghost in the Residual Stream (Ablation) -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">12 · Ghost in the Residual Stream</div>
+      <div class="kicker anim" style="--d:0.04s">11 · Ghost in the Residual Stream</div>
       <h1 class="slide-title anim" style="--d:0.08s">Superposition, Destructive Interference &amp; The 18.2% Magnitude Collapse</h1>
       <div class="chart-grid ablation">
         <svg class="anim-chart" viewBox="0 0 360 300">
@@ -893,7 +882,7 @@
 
     <!-- SLIDE 9: Next Steps -->
     <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">13 · Next Steps</div>
+      <div class="kicker anim" style="--d:0.04s">12 · Next Steps</div>
       <h1 class="slide-title anim" style="--d:0.08s">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
       <ul class="clean editorial" style="gap:24px; margin-top:26px;">
         <li class="anim" style="--d:0.14s; font-size:18px;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
@@ -905,7 +894,7 @@
 
     <!-- SLIDE 10: References -->
     <section class="slide" data-fx="iris">
-      <div class="kicker anim" style="--d:0.04s">14 · References</div>
+      <div class="kicker anim" style="--d:0.04s">13 · References</div>
       <h1 class="slide-title anim" style="--d:0.08s">Cited Literature &amp; Prior-Art Audit</h1>
       <ul class="clean anim" style="--d:0.16s; gap:9px; font-size:14.5px; margin-top:6px;">
         <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
@@ -929,7 +918,7 @@
       <div class="hud-dots" id="hudDots"></div>
       <div class="hud-controls">
         <button class="hud-btn" onclick="prev()">← Prev</button>
-        <span id="counter">1 / 15</span>
+        <span id="counter">1 / 14</span>
         <button class="hud-btn" onclick="next()">Next →</button>
         <button class="hud-btn" onclick="toggleFull()">Fullscreen (F)</button>
       </div>
