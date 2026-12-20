@@ -57,6 +57,16 @@
     transform-origin: center center;
   }
 
+  /* True edge-to-edge fullscreen (no dark border / no letterbox bars) */
+  :fullscreen #viewport,
+  :-webkit-full-screen #viewport {
+    background: var(--bg);
+  }
+  :fullscreen #stage,
+  :-webkit-full-screen #stage {
+    box-shadow: none;
+  }
+
   /* Top gliding progress hairline */
   .progress-track {
     position: absolute;
@@ -944,12 +954,16 @@
     return d;
   });
 
-  // Auto-scale 1280x720 stage to fit viewport edge-to-edge
+  // Auto-scale 1280x720 stage to fit viewport edge-to-edge (100% in fullscreen)
   function fitStage() {
-    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+    const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    const pad = isFull ? 1.0 : 0.96;
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * pad;
     stage.style.transform = `scale(${scale})`;
   }
   window.addEventListener("resize", fitStage);
+  document.addEventListener("fullscreenchange", fitStage);
+  document.addEventListener("webkitfullscreenchange", fitStage);
   fitStage();
 
   function go(nextIdx) {
