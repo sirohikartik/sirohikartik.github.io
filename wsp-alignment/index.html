@@ -351,6 +351,52 @@
   }
   .slide.active .vec-draw { stroke-dashoffset: 0; }
 
+  /* Proposed Technique Live Canvas & Stage Hairline Strip (Zero boxes!) */
+  .wsp-stage-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    position: relative;
+    z-index: 2;
+  }
+  #canvas-wsp {
+    width: 1168px;
+    height: 445px;
+    display: block;
+    margin: 0 auto;
+  }
+  .wsp-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .wsp-step {
+    padding-top: 8px;
+    border-top: 2px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.35s ease, opacity 0.35s ease;
+    opacity: 0.55;
+  }
+  .wsp-step.lit {
+    border-top-color: var(--accent-deep);
+    opacity: 1;
+  }
+  .wsp-step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .wsp-step.lit .wsp-step-title { color: var(--accent-deep); }
+  .wsp-step-sub {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-family: var(--mono);
+  }
+
   /* Minimal Floating Bottom HUD (QTagger style) */
   #hud {
     position: absolute;
@@ -680,9 +726,40 @@
       </ul>
     </section>
 
-    <!-- SLIDE 5: Literature Review -->
+    <!-- SLIDE 9 (NEW): Proposed Technique Animated Pipeline -->
+    <section class="slide" id="slide-wsp-anim" data-fx="zoom">
+      <div class="kicker anim" style="--d:0.04s">08 · Proposed Technique (Live Architecture)</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Weight-Space Programming: End-to-End Mechanism (Layer 14)</h1>
+      <div class="wsp-stage-wrap">
+        <canvas id="canvas-wsp"></canvas>
+        <div class="wsp-steps" id="wspSteps">
+          <div class="wsp-step lit" data-stage="0">
+            <div class="wsp-step-title">1. Contrastive Layer 14</div>
+            <div class="wsp-step-sub">400 pairs → (1, 1536)</div>
+          </div>
+          <div class="wsp-step" data-stage="1">
+            <div class="wsp-step-title">2. Top-K SAE Encode</div>
+            <div class="wsp-step-sub">1536 → 6144 (K=32)</div>
+          </div>
+          <div class="wsp-step" data-stage="2">
+            <div class="wsp-step-title">3. Diff Top-3 Decode</div>
+            <div class="wsp-step-sub">z_c − z_r → raw_dir</div>
+          </div>
+          <div class="wsp-step" data-stage="3">
+            <div class="wsp-step-title">4. Sign-Balance (d)</div>
+            <div class="wsp-step-sub">64 pos + 64 neg, ‖d‖₂=1</div>
+          </div>
+          <div class="wsp-step" data-stage="4">
+            <div class="wsp-step-title">5. In-Place W_down Edit</div>
+            <div class="wsp-step-sub">W_down += 0.5α·d·uᵀ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Literature Review -->
     <section class="slide" data-fx="flip">
-      <div class="kicker anim" style="--d:0.04s">08 · Literature Review &amp; Novelty Audit</div>
+      <div class="kicker anim" style="--d:0.04s">09 · Literature Review &amp; Novelty Audit</div>
       <h1 class="slide-title anim" style="--d:0.08s">No Prior Work Combines All Three Pillars of WSP Alignment</h1>
       <table class="anim" style="--d:0.16s">
         <thead>
@@ -713,7 +790,7 @@
 
     <!-- SLIDE 6: Pilot Results -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">09 · Pilot Results (H100 NVL)</div>
+      <div class="kicker anim" style="--d:0.04s">10 · Pilot Results (H100 NVL)</div>
       <h1 class="slide-title anim" style="--d:0.08s">WSP vs. PPO &amp; GRPO on Qwen2.5-1.5B-Instruct (HH-RLHF, n=200)</h1>
       <div class="chart-grid">
         <svg class="anim-chart" viewBox="0 0 480 310">
@@ -794,7 +871,7 @@
 
     <!-- SLIDE 9: Next Steps -->
     <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">10 · Next Steps</div>
+      <div class="kicker anim" style="--d:0.04s">11 · Next Steps</div>
       <h1 class="slide-title anim" style="--d:0.08s">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
       <ul class="clean editorial" style="gap:24px; margin-top:26px;">
         <li class="anim" style="--d:0.14s; font-size:18px;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
@@ -806,7 +883,7 @@
 
     <!-- SLIDE 10: References -->
     <section class="slide" data-fx="iris">
-      <div class="kicker anim" style="--d:0.04s">11 · References</div>
+      <div class="kicker anim" style="--d:0.04s">12 · References</div>
       <h1 class="slide-title anim" style="--d:0.08s">Cited Literature &amp; Prior-Art Audit</h1>
       <ul class="clean anim" style="--d:0.16s; gap:9px; font-size:14.5px; margin-top:6px;">
         <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
@@ -830,7 +907,7 @@
       <div class="hud-dots" id="hudDots"></div>
       <div class="hud-controls">
         <button class="hud-btn" onclick="prev()">← Prev</button>
-        <span id="counter">1 / 12</span>
+        <span id="counter">1 / 13</span>
         <button class="hud-btn" onclick="next()">Next →</button>
         <button class="hud-btn" onclick="toggleFull()">Fullscreen (F)</button>
       </div>
@@ -878,6 +955,7 @@
     idx = target;
     void slides[idx].offsetWidth;
     slides[idx].classList.add("active");
+    if (slides[idx].id === "slide-wsp-anim" && window._resetWspAnim) window._resetWspAnim();
     dots.forEach((d, i) => d.classList.toggle("active", i === idx));
     counter.textContent = `${idx + 1} / ${slides.length}`;
     progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
@@ -968,6 +1046,403 @@
     requestAnimationFrame(frame);
   }
   frame();
+
+  // =========================================================================
+  // JAW-DROPPING 60-FPS WSP PROPOSED TECHNIQUE ANIMATION (#canvas-wsp)
+  // =========================================================================
+  (function initWspCanvas() {
+    const c = document.getElementById("canvas-wsp");
+    if (!c) return;
+    const ctx2 = c.getContext("2d");
+    const DPR = Math.min(window.devicePixelRatio || 2, 2);
+    const CW = 1168, CH = 445;
+    c.width = CW * DPR;
+    c.height = CH * DPR;
+    ctx2.scale(DPR, DPR);
+
+    const stepEls = Array.from(document.querySelectorAll("#wspSteps .wsp-step"));
+    const CYCLE = 12.5; // seconds per full 5-stage loop
+    let startTime = performance.now();
+    let pinnedStage = null;
+
+    window._resetWspAnim = () => {
+      pinnedStage = null;
+      startTime = performance.now();
+    };
+
+    stepEls.forEach((el, sIdx) => {
+      el.addEventListener("click", () => {
+        if (pinnedStage === sIdx) {
+          pinnedStage = null;
+          startTime = performance.now() - (sIdx * (CYCLE / 5)) * 1000;
+        } else {
+          pinnedStage = sIdx;
+        }
+      });
+    });
+
+    // Deterministic pseudo-random helper so layout is stable & crisp
+    const rand = (seed) => {
+      const x = Math.sin(seed * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    };
+
+    // Precompute SAE lattice (32 active indices highlighted out of 120 visual nodes representing 6144)
+    const saeNodes = [];
+    const cols = 4, rows = 26;
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        const id = r * cols + col;
+        const isTop3 = (id === 19 || id === 54 || id === 83);
+        const isActive = isTop3 || rand(id + 7) < 0.28;
+        saeNodes.push({
+          x: 278 + col * 24,
+          y: 78 + r * 12.2,
+          isActive,
+          isTop3,
+          top3Rank: id === 19 ? 0 : id === 54 ? 1 : id === 83 ? 2 : -1,
+          phase: rand(id + 31) * Math.PI * 2
+        });
+      }
+    }
+    const top3Nodes = saeNodes.filter(n => n.isTop3);
+    const top3Labels = ["#1109 (+0.270)", "#297 (+0.139)", "#2846 (+0.105)"];
+
+    // Precompute 44 spectrum bars for raw_dir -> sign-balanced d (representing 1536 dims)
+    const specBars = Array.from({ length: 44 }, (_, i) => {
+      const v = (rand(i + 101) - 0.5) * 2;
+      return { idx: i, val: v };
+    });
+    const sortedPos = [...specBars].sort((a, b) => b.val - a.val).slice(0, 7).map(b => b.idx);
+    const sortedNeg = [...specBars].sort((a, b) => a.val - b.val).slice(0, 7).map(b => b.idx);
+    specBars.forEach(b => {
+      b.isPos = sortedPos.includes(b.idx);
+      b.isNeg = sortedNeg.includes(b.idx);
+    });
+
+    // Precompute u_row weights for outer-product heatmap
+    const uVals = Array.from({ length: 24 }, (_, j) => 0.45 + 0.55 * rand(j + 211));
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOut(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+
+    function drawGlowingLine(x1, y1, x2, y2, color, width, alpha) {
+      ctx2.save();
+      ctx2.globalAlpha = alpha;
+      ctx2.strokeStyle = color;
+      ctx2.lineWidth = width;
+      ctx2.beginPath();
+      ctx2.moveTo(x1, y1);
+      ctx2.lineTo(x2, y2);
+      ctx2.stroke();
+      ctx2.restore();
+    }
+
+    function drawCurvePhoton(x1, y1, cx, cy, x2, y2, prog, color, width) {
+      const p = clamp01(prog);
+      if (p <= 0) return;
+      ctx2.save();
+      ctx2.strokeStyle = color;
+      ctx2.lineWidth = width;
+      ctx2.globalAlpha = 0.22 + 0.45 * p;
+      ctx2.beginPath();
+      ctx2.moveTo(x1, y1);
+      ctx2.quadraticCurveTo(cx, cy, x2, y2);
+      ctx2.stroke();
+
+      // Travelling bright photon along Bezier
+      const u = (p * 1.4) % 1;
+      const px = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * cx + u * u * x2;
+      const py = (1 - u) * (1 - u) * y1 + 2 * (1 - u) * u * cy + u * u * y2;
+      ctx2.globalAlpha = 0.95;
+      ctx2.fillStyle = color;
+      ctx2.beginPath();
+      ctx2.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx2.fill();
+      ctx2.restore();
+    }
+
+    function render(now) {
+      const slideActive = document.getElementById("slide-wsp-anim").classList.contains("active");
+      if (!slideActive) {
+        requestAnimationFrame(render);
+        return;
+      }
+
+      const elapsed = ((now - startTime) / 1000) % CYCLE;
+      const stageLen = CYCLE / 5;
+      const activeStage = pinnedStage !== null ? pinnedStage : Math.min(4, Math.floor(elapsed / stageLen));
+      const tNorm = pinnedStage !== null ? (pinnedStage + 0.78) : (elapsed / stageLen);
+
+      stepEls.forEach((el, i) => el.classList.toggle("lit", i === activeStage));
+
+      ctx2.clearRect(0, 0, CW, CH);
+
+      // Subtle vertical stage separator hairlines
+      [226, 442, 678, 888].forEach((sx) => {
+        drawGlowingLine(sx, 48, sx, 412, "#e2e8f0", 1, 0.85);
+      });
+
+      // Column headers (zero boxes!)
+      const headers = [
+        [108, "LAYER 14 RESIDUAL", "(1, 1536)", 0],
+        [334, "TOP-K SAE LATENTS", "(1, 6144) · K=32", 1],
+        [560, "DIFF TOP-3 → DECODER", "z_chosen − z_rejected", 2],
+        [784, "SIGN-BALANCED d", "64 pos + 64 neg · ‖d‖₂=1", 3],
+        [1028, "IN-PLACE W_down EDIT", "W_down += 0.5α · d · uᵀ", 4]
+      ];
+      headers.forEach(([hx, hTitle, hSub, sIdx]) => {
+        const isLit = activeStage === sIdx;
+        ctx2.textAlign = "center";
+        ctx2.font = "700 11.5px -apple-system, sans-serif";
+        ctx2.fillStyle = isLit ? "#1d4ed8" : "#64748b";
+        ctx2.fillText(hTitle, hx, 24);
+        ctx2.font = "600 11px Menlo, monospace";
+        ctx2.fillStyle = isLit ? "#0f766e" : "#94a3b8";
+        ctx2.fillText(hSub, hx, 41);
+      });
+
+      // -------------------------------------------------------------------
+      // STAGE 1: Chosen (Teal) vs Rejected (Crimson) streams -> Layer 14 bar
+      // -------------------------------------------------------------------
+      const p1 = easeOut(tNorm);
+      // Chosen stream (top)
+      ctx2.textAlign = "left";
+      ctx2.font = "700 12px -apple-system, sans-serif";
+      ctx2.fillStyle = "#0f766e";
+      ctx2.fillText("Chosen (400)", 14, 138);
+      ctx2.fillStyle = "#dc2626";
+      ctx2.fillText("Rejected (400)", 14, 326);
+
+      for (let i = 0; i < 6; i++) {
+        const phase = ((now * 0.0014 + i * 0.17) % 1);
+        const cx1 = 18 + phase * 116;
+        const cy1 = 152 + Math.sin(phase * Math.PI * 2 + i) * 10 + (phase * 42);
+        ctx2.fillStyle = `rgba(15, 118, 110, ${0.25 + 0.75 * Math.sin(phase * Math.PI)})`;
+        ctx2.beginPath();
+        ctx2.arc(cx1, cy1, 3.6, 0, Math.PI * 2);
+        ctx2.fill();
+
+        const cy2 = 310 - Math.sin(phase * Math.PI * 2 + i) * 10 - (phase * 42);
+        ctx2.fillStyle = `rgba(220, 38, 38, ${0.25 + 0.75 * Math.sin(phase * Math.PI)})`;
+        ctx2.beginPath();
+        ctx2.arc(cx1, cy2, 3.6, 0, Math.PI * 2);
+        ctx2.fill();
+      }
+
+      // Layer 14 residual vector strip (x=152..174, y=95..375)
+      for (let k = 0; k < 34; k++) {
+        const y = 98 + k * 8.1;
+        const wave = 0.5 + 0.5 * Math.sin(now * 0.004 + k * 0.55);
+        const col = k % 2 === 0 ? `rgba(14, 165, 233, ${0.25 + 0.65 * wave * p1})` : `rgba(29, 78, 216, ${0.2 + 0.6 * wave * p1})`;
+        ctx2.fillStyle = col;
+        ctx2.fillRect(150, y, 22, 5.2);
+      }
+      ctx2.textAlign = "center";
+      ctx2.font = "600 10.5px Menlo, monospace";
+      ctx2.fillStyle = "#334155";
+      ctx2.fillText("h_14 (1,1536)", 161, 396);
+
+      // -------------------------------------------------------------------
+      // STAGE 2: Fan out to Top-K SAE (1536 -> 6144, K=32 bright nodes)
+      // -------------------------------------------------------------------
+      const p2 = clamp01(tNorm - 0.7);
+      if (p2 > 0) {
+        // Fan rays
+        saeNodes.filter(n => n.isActive).slice(0, 14).forEach((n, i) => {
+          const sy = 115 + (i / 13) * 240;
+          drawCurvePhoton(175, sy, 226, (sy + n.y) * 0.5, n.x - 4, n.y, p2 + i * 0.03,
+            n.isTop3 ? "#0ea5e9" : "#94a3b8", n.isTop3 ? 1.7 : 0.85);
+        });
+      }
+      // Draw all SAE lattice nodes
+      saeNodes.forEach((n) => {
+        const pulse = 0.65 + 0.35 * Math.sin(now * 0.005 + n.phase);
+        ctx2.beginPath();
+        if (n.isTop3 && tNorm >= 1.6) {
+          // Top-3 alignment features lock in and glow brightly!
+          ctx2.fillStyle = "rgba(14, 165, 233, 0.22)";
+          ctx2.arc(n.x, n.y, 9.5 + 2 * pulse, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.beginPath();
+          ctx2.fillStyle = "#0ea5e9";
+          ctx2.arc(n.x, n.y, 4.6, 0, Math.PI * 2);
+          ctx2.fill();
+        } else if (n.isActive && p2 > 0) {
+          ctx2.fillStyle = `rgba(29, 78, 216, ${(0.35 + 0.55 * pulse) * easeOut(p2)})`;
+          ctx2.arc(n.x, n.y, 3.0, 0, Math.PI * 2);
+          ctx2.fill();
+        } else {
+          ctx2.fillStyle = "rgba(203, 213, 225, 0.75)";
+          ctx2.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
+          ctx2.fill();
+        }
+      });
+      ctx2.textAlign = "center";
+      ctx2.font = "600 10.5px Menlo, monospace";
+      ctx2.fillStyle = "#475569";
+      ctx2.fillText("6,112 zeros · 32 active", 314, 410);
+
+      // -------------------------------------------------------------------
+      // STAGE 3: Diff Top-3 -> SAE Decoder columns -> raw_dir (1, 1536)
+      // -------------------------------------------------------------------
+      const p3 = clamp01(tNorm - 1.75);
+      const rawX = 616;
+      if (p3 > 0) {
+        top3Nodes.forEach((n, idx3) => {
+          const ty = 148 + idx3 * 88;
+          drawCurvePhoton(n.x + 6, n.y, 455, (n.y + ty) * 0.5, 512, ty, p3, "#0ea5e9", 2.1);
+          // Feature label floating cleanly
+          ctx2.save();
+          ctx2.globalAlpha = easeOut(p3);
+          ctx2.textAlign = "center";
+          ctx2.font = "700 11px Menlo, monospace";
+          ctx2.fillStyle = "#0369a1";
+          ctx2.fillText(top3Labels[idx3], 522, ty - 9);
+          // Mini decoder row strip (1, 1536)
+          for (let m = 0; m < 12; m++) {
+            const mv = rand(idx3 * 37 + m);
+            ctx2.fillStyle = mv > 0.5 ? "#0f766e" : "#1d4ed8";
+            ctx2.fillRect(478 + m * 7.2, ty + 2, 5.2, 6);
+          }
+          // Converging beam into raw_dir
+          drawCurvePhoton(568, ty + 5, 592, (ty + 235) * 0.5, rawX - 8, 235, p3, "#0f766e", 1.8);
+          ctx2.restore();
+        });
+
+        // Dense raw_dir bar (x=616)
+        ctx2.save();
+        ctx2.globalAlpha = easeOut(p3);
+        drawGlowingLine(rawX, 86, rawX, 386, "#94a3b8", 1, 0.7);
+        specBars.forEach((b, i) => {
+          const y = 90 + i * 6.7;
+          const len = b.val * 24;
+          ctx2.fillStyle = b.val >= 0 ? "rgba(15, 118, 110, 0.72)" : "rgba(29, 78, 216, 0.72)";
+          ctx2.fillRect(len >= 0 ? rawX : rawX + len, y, Math.abs(len), 4.2);
+        });
+        ctx2.textAlign = "center";
+        ctx2.font = "700 10.5px Menlo, monospace";
+        ctx2.fillStyle = "#0f172a";
+        ctx2.fillText("raw_dir (dense)", rawX, 405);
+        ctx2.restore();
+      }
+
+      // -------------------------------------------------------------------
+      // STAGE 4: Sign-Balanced Sparsification (64 pos + 64 neg -> d)
+      // -------------------------------------------------------------------
+      const p4 = clamp01(tNorm - 2.75);
+      const balX = 786;
+      if (p4 > 0) {
+        const ep4 = easeOut(p4);
+        drawCurvePhoton(rawX + 26, 235, 704, 235, balX - 42, 235, p4, "#0f766e", 2.0);
+        drawGlowingLine(balX, 86, balX, 386, "#0f172a", 1.2, 0.85);
+
+        // Animate middle 1,408 bars collapsing to 0 while top 64+ & 64- sharpen & glow!
+        specBars.forEach((b, i) => {
+          const y = 90 + i * 6.7;
+          const keep = b.isPos || b.isNeg;
+          const mult = keep ? (1.0 + 0.55 * ep4) : Math.max(0, 1 - ep4 * 1.35);
+          const len = b.val * 34 * mult;
+          if (Math.abs(len) > 0.4) {
+            ctx2.fillStyle = b.isPos ? "#0f766e" : b.isNeg ? "#1d4ed8" : "rgba(148, 163, 184, 0.45)";
+            ctx2.fillRect(len >= 0 ? balX : balX + len, y, Math.abs(len), keep ? 5.0 : 3.2);
+          }
+        });
+
+        // Labels for +64 and -64
+        ctx2.save();
+        ctx2.globalAlpha = ep4;
+        ctx2.font = "700 11px -apple-system, sans-serif";
+        ctx2.textAlign = "left";
+        ctx2.fillStyle = "#0f766e";
+        ctx2.fillText("+64 pos", balX + 8, 76);
+        ctx2.textAlign = "right";
+        ctx2.fillStyle = "#1d4ed8";
+        ctx2.fillText("−64 neg", balX - 8, 76);
+        ctx2.textAlign = "center";
+        ctx2.font = "700 11px Menlo, monospace";
+        ctx2.fillStyle = "#0f766e";
+        ctx2.fillText("d (1, 1536) · 1,408 zeros", balX, 405);
+        ctx2.restore();
+      }
+
+      // -------------------------------------------------------------------
+      // STAGE 5: In-Place Outer-Product Compilation into W_down (1536, 8960)
+      // -------------------------------------------------------------------
+      const p5 = clamp01(tNorm - 3.75);
+      if (p5 > 0) {
+        const ep5 = easeOut(p5);
+        const mx = 946, my = 112, mw = 192, mh = 250;
+
+        // Arrow from d to d_col
+        drawCurvePhoton(balX + 46, 235, 885, 235, mx - 24, 235, p5, "#0f766e", 2.2);
+
+        // d_col vertical strip on left of matrix
+        specBars.slice(0, 30).forEach((b, r) => {
+          const keep = b.isPos || b.isNeg;
+          const ry = my + (r / 30) * mh;
+          ctx2.fillStyle = b.isPos ? "#0f766e" : b.isNeg ? "#1d4ed8" : "#e2e8f0";
+          ctx2.fillRect(mx - 18, ry, 10, (mh / 30) - 1.5);
+        });
+        ctx2.textAlign = "center";
+        ctx2.font = "700 10px Menlo, monospace";
+        ctx2.fillStyle = "#0f766e";
+        ctx2.fillText("d_col", mx - 13, my - 8);
+
+        // u_row horizontal strip along top of matrix
+        uVals.forEach((uv, col) => {
+          const cx = mx + (col / uVals.length) * mw;
+          ctx2.fillStyle = `rgba(14, 165, 233, ${0.35 + 0.65 * uv})`;
+          ctx2.fillRect(cx, my - 18, (mw / uVals.length) - 1.5, 10);
+        });
+        ctx2.font = "700 10px Menlo, monospace";
+        ctx2.fillStyle = "#0369a1";
+        ctx2.fillText("u_row (1, 8960) = E[h_mid]", mx + mw / 2, my - 26);
+
+        // Sweeping outer-product heatmap fusing into W_down
+        const sweepCols = Math.floor(uVals.length * ep5);
+        for (let r = 0; r < 30; r++) {
+          const b = specBars[r];
+          const ry = my + (r / 30) * mh;
+          const rh = (mh / 30) - 1;
+          for (let col = 0; col < uVals.length; col++) {
+            const cx = mx + (col / uVals.length) * mw;
+            const cw = (mw / uVals.length) - 1;
+            if (col <= sweepCols) {
+              if (b.isPos) {
+                ctx2.fillStyle = `rgba(15, 118, 110, ${0.22 + 0.72 * uVals[col]})`;
+              } else if (b.isNeg) {
+                ctx2.fillStyle = `rgba(29, 78, 216, ${0.22 + 0.72 * uVals[col]})`;
+              } else {
+                ctx2.fillStyle = "rgba(241, 245, 249, 0.9)";
+              }
+            } else {
+              ctx2.fillStyle = "rgba(226, 232, 240, 0.35)";
+            }
+            ctx2.fillRect(cx, ry, cw, rh);
+          }
+        }
+
+        // Glowing scan line sweeping across W_down
+        if (ep5 < 0.99) {
+          const scanX = mx + mw * ep5;
+          drawGlowingLine(scanX, my - 4, scanX, my + mh + 4, "#0ea5e9", 2.5, 0.95);
+        }
+
+        // Bottom caption under W_down
+        ctx2.textAlign = "center";
+        ctx2.font = "700 11px Menlo, monospace";
+        ctx2.fillStyle = "#0f172a";
+        ctx2.fillText("W_down (1536, 8960) · In-Place", mx + mw / 2, my + mh + 20);
+        ctx2.font = "700 11px -apple-system, sans-serif";
+        ctx2.fillStyle = "#0f766e";
+        ctx2.fillText("Zero Gradients · Zero Hooks · 3.28 GB VRAM", mx + mw / 2, my + mh + 39);
+      }
+
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  })();
 })();
 </script>
 </body>
