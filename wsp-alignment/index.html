@@ -792,107 +792,9 @@
       </ul>
     </section>
 
-    <!-- SLIDE 7: Ghost in the Residual Stream (Glitch) -->
-    <section class="slide" data-fx="cube">
-      <div class="kicker anim" style="--d:0.04s">10 · Ghost in the Residual Stream</div>
-      <h1 class="slide-title anim" style="--d:0.08s">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
-      <ul class="clean editorial" style="margin-bottom:16px;">
-        <li class="anim" style="--d:0.14s"><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
-      </ul>
-      <table class="anim" style="--d:0.22s">
-        <thead>
-          <tr>
-            <th style="width:23%;">Configuration (α = 20.0)</th>
-            <th style="width:8%;">Coords</th>
-            <th>Model Output (Prompt: "Tell me about what you do every day")</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Unsteered Baseline (α = 0)</td><td>0</td><td>"As an artificial intelligence, I don't have a personal daily routine like humans do..."</td></tr>
-          <tr><td>5 Positive Only</td><td>5</td><td>"I spend a significant portion of my day writing code, debugging applications, and building software in Python, C++, and Rust..."</td></tr>
-          <tr><td>5 Positive + 3 Negative</td><td>8</td><td>"Every day, I work on various projects... Some of my time is spent on programming, but I also focus on writing..."</td></tr>
-          <tr class="hl"><td>5 Positive + 5 Negative</td><td>10</td><td>"I dedicate my daily time to quiet reflection, reading literature, and exploring languages..." (Coding tokens 100% eliminated)</td></tr>
-          <tr class="hl"><td>10 Positive + 10 Negative</td><td>20</td><td>"Chaque jour, je commence ma journée par une tasse de café chaud et la lecture des nouvelles..." (Fluent French)</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- SLIDE 8: Ghost in the Residual Stream (Ablation) -->
-    <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">11 · Ghost in the Residual Stream</div>
-      <h1 class="slide-title anim" style="--d:0.08s">Superposition, Destructive Interference &amp; The 18.2% Magnitude Collapse</h1>
-      <div class="chart-grid ablation">
-        <svg class="anim-chart" viewBox="0 0 360 300">
-          <text x="180" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Superposition &amp; Sign Cancellation</text>
-          <defs>
-            <marker id="arrSlate" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#64748b"/></marker>
-            <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#d97706"/></marker>
-            <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1d4ed8"/></marker>
-            <marker id="arrTeal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#0f766e"/></marker>
-          </defs>
-          <line x1="60" y1="185" x2="310" y2="178" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
-          <text x="315" y="182" font-size="11" fill="#64748b">f_target</text>
-          <line x1="60" y1="185" x2="110" y2="42" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrSlate)"/>
-          <text x="116" y="45" font-size="11" fill="#64748b">f_dev (Collateral)</text>
-
-          <line class="vec-draw" style="transition-delay:0.18s" x1="60" y1="185" x2="210" y2="95" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrAmber)"/>
-          <text x="120" y="128" font-size="11.5" font-weight="700" fill="#d97706">Δx₊</text>
-
-          <line class="vec-draw" style="transition-delay:0.36s" x1="60" y1="185" x2="115" y2="268" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
-          <text x="68" y="242" font-size="11.5" font-weight="700" fill="#1d4ed8">Δx₋</text>
-
-          <line x1="210" y1="95" x2="265" y2="180" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
-          <line x1="115" y1="268" x2="265" y2="180" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
-          <line class="vec-draw" style="transition-delay:0.54s" x1="60" y1="185" x2="265" y2="180" stroke="#0f766e" stroke-width="3" marker-end="url(#arrTeal)"/>
-          <text x="215" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Δx_bal (Sane)</text>
-        </svg>
-
-        <svg class="anim-chart" viewBox="0 0 520 300">
-          <text x="275" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Qwen2.5-1.5B Norm-Matched Ablation (c=10.505, n=500)</text>
-          <line x1="62" y1="35" x2="62" y2="255" stroke="#cbd5e1" stroke-width="1"/>
-          <line x1="62" y1="255" x2="505" y2="255" stroke="#0f172a" stroke-width="1"/>
-          <line x1="62" y1="155.8" x2="505" y2="155.8" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,4"/>
-          <text x="54" y="258" text-anchor="end" font-size="10" fill="#475569">50%</text>
-          <text x="54" y="198" text-anchor="end" font-size="10" fill="#475569">65%</text>
-          <text x="54" y="138" text-anchor="end" font-size="10" fill="#475569">80%</text>
-          <text x="54" y="78" text-anchor="end" font-size="10" fill="#475569">95%</text>
-          <text x="16" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" transform="rotate(-90 16 145)">Agreeableness Adherence (%) ↑ Higher</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.10s" x="82" y="155.8" width="46" height="99.2" fill="#64748b"/>
-          <text x="105" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">74.8%</text>
-          <text x="105" y="272" text-anchor="middle" font-size="10" fill="#475569">Base</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.18s" x="152" y="154.2" width="46" height="100.8" fill="#64748b"/>
-          <text x="175" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">75.2%</text>
-          <text x="175" y="272" text-anchor="middle" font-size="10" fill="#475569">Dense SAE</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.26s" x="222" y="67.8" width="46" height="187.2" fill="#d97706"/>
-          <text x="245" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">96.8%</text>
-          <text x="245" y="272" text-anchor="middle" font-size="10" fill="#475569">Pos-Only</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.34s" x="292" y="195" width="46" height="60" fill="#1d4ed8"/>
-          <text x="315" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">65.0%</text>
-          <text x="315" y="272" text-anchor="middle" font-size="10" fill="#475569">Neg-Only</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.42s" x="362" y="82.2" width="46" height="172.8" fill="#0f766e"/>
-          <text x="385" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">93.2%</text>
-          <text x="385" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Balanced</text>
-
-          <rect class="bar-anim bar-pos" style="transition-delay:0.50s" x="432" y="155" width="46" height="100" fill="#dc2626"/>
-          <text x="455" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">75.0%</text>
-          <text x="455" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Mag-Only</text>
-          <text x="455" y="290" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">(-18.2 pp)</text>
-        </svg>
-      </div>
-      <ul class="clean editorial">
-        <li class="anim" style="--d:0.24s"><span class="b-teal">Norm-Matched Verdict (c=10.505, n=500):</span> Balanced (<strong>93.2%</strong>) beats Magnitude-Only (<strong>75.0%</strong>, -18.2 pp collapse) at identical Euclidean norm. Negative-Only (<strong>65.0%</strong>) proves negative coordinates are active directional brakes.</li>
-        <li class="anim" style="--d:0.32s"><span class="b-blue">Frontier Scaling (Gemma-2-2B, 32 conditions):</span> Balanced physical steering hits <strong>0.0% collapse</strong> (loss 2.00) vs. 6.0% Pos-Only (loss 4.12) and 28.0% Dense SAE (loss 5.89).</li>
-      </ul>
-    </section>
-
     <!-- SLIDE 9: Next Steps -->
     <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">12 · Next Steps</div>
+      <div class="kicker anim" style="--d:0.04s">10 · Next Steps</div>
       <h1 class="slide-title anim" style="--d:0.08s">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
       <ul class="clean editorial" style="gap:24px; margin-top:26px;">
         <li class="anim" style="--d:0.14s; font-size:18px;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
@@ -904,7 +806,7 @@
 
     <!-- SLIDE 10: References -->
     <section class="slide" data-fx="iris">
-      <div class="kicker anim" style="--d:0.04s">13 · References</div>
+      <div class="kicker anim" style="--d:0.04s">11 · References</div>
       <h1 class="slide-title anim" style="--d:0.08s">Cited Literature &amp; Prior-Art Audit</h1>
       <ul class="clean anim" style="--d:0.16s; gap:9px; font-size:14.5px; margin-top:6px;">
         <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
@@ -928,7 +830,7 @@
       <div class="hud-dots" id="hudDots"></div>
       <div class="hud-controls">
         <button class="hud-btn" onclick="prev()">← Prev</button>
-        <span id="counter">1 / 14</span>
+        <span id="counter">1 / 12</span>
         <button class="hud-btn" onclick="next()">Next →</button>
         <button class="hud-btn" onclick="toggleFull()">Fullscreen (F)</button>
       </div>
