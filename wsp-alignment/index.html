@@ -421,9 +421,258 @@
       </ul>
     </section>
 
-    <!-- SLIDE 4: Research Problem -->
+    <!-- SLIDE 4 (NEW): LLM Training Pipeline (Pretraining -> SFT -> Alignment) -->
+    <section class="slide" data-fx="cube">
+      <div class="kicker anim" style="--d:0.04s">03 · Background: How LLMs Are Trained</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Three Stages: Pretraining, SFT &amp; Alignment Training</h1>
+      <div class="fig-wrap anim" style="--d:0.14s">
+        <svg class="anim-chart" viewBox="0 0 1120 300" style="max-height:310px;">
+          <defs>
+            <marker id="arrPipe" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#64748b"/>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <line x1="30" y1="110" x2="320" y2="110" stroke="#0f172a" stroke-width="4"/>
+          <text x="175" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b" letter-spacing="1.5">STAGE 1</text>
+          <text x="175" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a" font-family="Georgia, serif">Pretraining</text>
+          <text x="175" y="142" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">Next-token prediction</text>
+          <text x="175" y="168" text-anchor="middle" font-size="13.5" fill="#475569">Trillions of raw web/code tokens</text>
+          <text x="175" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Output: Base Model</text>
+          <text x="175" y="228" text-anchor="middle" font-size="12.5" fill="#64748b">(Knows facts, bad at instructions)</text>
+
+          <line x1="335" y1="110" x2="385" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#arrPipe)"/>
+
+          <!-- Stage 2 -->
+          <line x1="400" y1="110" x2="690" y2="110" stroke="#1d4ed8" stroke-width="4"/>
+          <text x="545" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8" letter-spacing="1.5">STAGE 2</text>
+          <text x="545" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8" font-family="Georgia, serif">Supervised Fine-Tuning (SFT)</text>
+          <text x="545" y="142" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">Imitation learning</text>
+          <text x="545" y="168" text-anchor="middle" font-size="13.5" fill="#475569">Curated (prompt, response) pairs</text>
+          <text x="545" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">Output: Instruct Model</text>
+          <text x="545" y="228" text-anchor="middle" font-size="12.5" fill="#64748b">(Follows format, not preferences)</text>
+
+          <line x1="705" y1="110" x2="755" y2="110" stroke="#64748b" stroke-width="2" marker-end="url(#arrPipe)"/>
+
+          <!-- Stage 3 -->
+          <line x1="770" y1="110" x2="1090" y2="110" stroke="#0f766e" stroke-width="4"/>
+          <text x="930" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e" letter-spacing="1.5">STAGE 3 (OUR FOCUS)</text>
+          <text x="930" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e" font-family="Georgia, serif">Alignment Training</text>
+          <text x="930" y="142" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">PPO · DPO · GRPO</text>
+          <text x="930" y="168" text-anchor="middle" font-size="13.5" fill="#475569">Preference pairs / reward signals</text>
+          <text x="930" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">Output: Aligned Model</text>
+          <text x="930" y="228" text-anchor="middle" font-size="12.5" fill="#64748b">(Helpful, honest, harmless)</text>
+
+          <!-- Bottom accent line -->
+          <line x1="770" y1="262" x2="1090" y2="262" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="930" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Can WSP replace Stage 3 without RL?</text>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.24s"><span class="b-dark">Why Pretraining + SFT isn't enough:</span> SFT only teaches one "good" answer per prompt. It never explicitly penalizes harmful, rude, or hallucinated outputs.</li>
+        <li class="anim" style="--d:0.32s"><span class="b-teal">What Stage 3 solves:</span> Alignment optimizes <strong>relative preference</strong> (chosen vs. rejected) so the model favors helpful, safe behavior over unsafe completions.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 5 (NEW): PPO -->
+    <section class="slide" data-fx="scan">
+      <div class="kicker anim" style="--d:0.04s">04 · Alignment Algorithms (1 / 3)</div>
+      <h1 class="slide-title anim" style="--d:0.08s">PPO: Proximal Policy Optimization (Schulman et al., 2017)</h1>
+      <div class="fig-wrap anim" style="--d:0.14s">
+        <svg class="anim-chart" viewBox="0 0 1120 270" style="max-height:280px;">
+          <defs>
+            <marker id="arrPpo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#dc2626"/>
+            </marker>
+            <marker id="arrDark" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#475569"/>
+            </marker>
+          </defs>
+          <!-- 4 steps on one clean baseline -->
+          <line x1="40" y1="110" x2="245" y2="110" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="142" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. Policy Rollout</text>
+          <text x="142" y="138" text-anchor="middle" font-size="13.5" fill="#475569">π_θ generates response y</text>
+          <text x="142" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Model #1 (Trainable)</text>
+          <line x1="255" y1="110" x2="295" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+          <line x1="305" y1="110" x2="510" y2="110" stroke="#1d4ed8" stroke-width="3.5"/>
+          <text x="407" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">2. Reward Score</text>
+          <text x="407" y="138" text-anchor="middle" font-size="13.5" fill="#475569">R(x, y) scores response</text>
+          <text x="407" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Model #2 (Frozen RM)</text>
+          <line x1="520" y1="110" x2="560" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+          <line x1="570" y1="110" x2="775" y2="110" stroke="#d97706" stroke-width="3.5"/>
+          <text x="672" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#d97706">3. Critic Baseline</text>
+          <text x="672" y="138" text-anchor="middle" font-size="13.5" fill="#475569">A = R − V_φ(s)</text>
+          <text x="672" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Model #3 (Trainable Critic)</text>
+          <line x1="785" y1="110" x2="825" y2="110" stroke="#475569" stroke-width="1.8" marker-end="url(#arrDark)"/>
+
+          <line x1="835" y1="110" x2="1080" y2="110" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="957" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">4. Clipped Update + KL</text>
+          <text x="957" y="138" text-anchor="middle" font-size="13.5" fill="#475569">clip(r_t, 1−ε, 1+ε) − β·KL</text>
+          <text x="957" y="158" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Model #4 (Frozen π_ref)</text>
+
+          <!-- Feedback arc cleanly below -->
+          <path d="M 957 178 Q 550 250 142 178" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrPpo)"/>
+          <text x="550" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">Iterative RL loop: 4 models live in VRAM simultaneously</text>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.22s"><span class="b-dark">Core Idea:</span> Keep policy updates <strong>proximal</strong> (small) by clipping the probability ratio <code>r_t = π_θ / π_old</code> to <code>[1−ε, 1+ε]</code>, while a <strong>KL penalty</strong> anchors <code>π_θ</code> to the frozen reference model <code>π_ref</code>.</li>
+        <li class="anim" style="--d:0.30s"><span class="b-crimson">Memory &amp; Stability Catch:</span> Requires <strong>4 models in VRAM</strong> + online rollouts + full backprop. Very unstable to tune: in our pilot, PPO collapsed to <code>-0.9424</code> reward and <code>0.0%</code> safety refusal.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 6 (NEW): DPO -->
     <section class="slide" data-fx="zoom">
-      <div class="kicker anim" style="--d:0.04s">03 · Research Problem</div>
+      <div class="kicker anim" style="--d:0.04s">05 · Alignment Algorithms (2 / 3)</div>
+      <h1 class="slide-title anim" style="--d:0.08s">DPO: Direct Preference Optimization (Rafailov et al., 2023)</h1>
+      <div class="fig-wrap anim" style="--d:0.14s">
+        <svg class="anim-chart" viewBox="0 0 1120 265" style="max-height:275px;">
+          <defs>
+            <marker id="arrBlueDpo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+          <!-- Offline pairs -->
+          <line x1="40" y1="108" x2="290" y2="108" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="165" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. Fixed Preference Pairs</text>
+          <text x="165" y="136" text-anchor="middle" font-size="13.5" fill="#475569">(prompt x, chosen y_w, rejected y_l)</text>
+          <text x="165" y="156" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">No RL rollouts · No RM · No Critic</text>
+          <line x1="305" y1="108" x2="365" y2="108" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueDpo)"/>
+
+          <!-- 2 Models -->
+          <line x1="380" y1="108" x2="660" y2="108" stroke="#1d4ed8" stroke-width="3.5"/>
+          <text x="520" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">2. Log-Prob Ratios</text>
+          <text x="520" y="136" text-anchor="middle" font-size="13.5" fill="#475569">log(π_θ / π_ref) on y_w and y_l</text>
+          <text x="520" y="156" text-anchor="middle" font-size="12" fill="#d97706" font-weight="700">2 Models in VRAM (π_θ + frozen π_ref)</text>
+          <line x1="675" y1="108" x2="735" y2="108" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlueDpo)"/>
+
+          <!-- Loss -->
+          <line x1="750" y1="108" x2="1080" y2="108" stroke="#0f766e" stroke-width="3.5"/>
+          <text x="915" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">3. Binary Classification Loss</text>
+          <text x="915" y="136" text-anchor="middle" font-size="13.5" fill="#475569">Push UP y_w  ·  Push DOWN y_l</text>
+          <text x="915" y="156" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Still runs full / LoRA backprop</text>
+
+          <!-- Formula line -->
+          <line x1="160" y1="205" x2="960" y2="205" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="560" y="236" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a" font-family="Georgia, serif">
+            L_DPO  =  − log σ( β · log [π_θ(y_w|x) / π_ref(y_w|x)]  −  β · log [π_θ(y_l|x) / π_ref(y_l|x)] )
+          </text>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.22s"><span class="b-blue">Key Insight:</span> Solves the optimal RLHF policy in <strong>closed form</strong> mathematically, turning preference alignment into a simple supervised logistic loss (no Reward Model or Critic needed).</li>
+        <li class="anim" style="--d:0.30s"><span class="b-amber">Crucial Distinction vs. WSP:</span> DPO is closed-form in the <strong>loss formula</strong>, not in the <strong>weights</strong>. It still stores <strong>2 models</strong> and updates weights via gradient descent across all layers.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 7 (NEW): GRPO -->
+    <section class="slide" data-fx="flip">
+      <div class="kicker anim" style="--d:0.04s">06 · Alignment Algorithms (3 / 3)</div>
+      <h1 class="slide-title anim" style="--d:0.08s">GRPO: Group Relative Policy Optimization (Shao et al., 2024)</h1>
+      <div class="fig-wrap anim" style="--d:0.14s">
+        <svg class="anim-chart" viewBox="0 0 1120 270" style="max-height:280px;">
+          <defs>
+            <marker id="arrGrpo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <polygon points="0 0, 8 4, 0 8" fill="#0f766e"/>
+            </marker>
+          </defs>
+          <!-- Prompt -->
+          <line x1="40" y1="130" x2="220" y2="130" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="130" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Prompt x</text>
+          <text x="130" y="156" text-anchor="middle" font-size="13" fill="#475569">Sample G outputs</text>
+
+          <!-- Fan out to G=4 outputs -->
+          <line x1="230" y1="130" x2="310" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrGrpo)"/>
+          <line x1="230" y1="130" x2="310" y2="105" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrGrpo)"/>
+          <line x1="230" y1="130" x2="310" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrGrpo)"/>
+          <line x1="230" y1="130" x2="310" y2="205" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrGrpo)"/>
+
+          <text x="415" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">y₁ → r₁ = +1.4</text>
+          <text x="415" y="109" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">y₂ → r₂ = +0.6</text>
+          <text x="415" y="159" text-anchor="middle" font-size="14" font-weight="600" fill="#64748b">y₃ → r₃ = −0.2</text>
+          <text x="415" y="209" text-anchor="middle" font-size="14" font-weight="600" fill="#dc2626">y₄ → r₄ = −1.0</text>
+          <text x="415" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">G × rollouts scored by RM (Model #2)</text>
+
+          <!-- Converge to Group Normalization -->
+          <line x1="510" y1="55" x2="590" y2="130" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="510" y1="105" x2="590" y2="130" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="510" y1="155" x2="590" y2="130" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="510" y1="205" x2="590" y2="130" stroke="#64748b" stroke-width="1.5"/>
+
+          <line x1="600" y1="130" x2="825" y2="130" stroke="#0f766e" stroke-width="3.5"/>
+          <text x="712" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Group Z-Score</text>
+          <text x="712" y="158" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Aᵢ = (rᵢ − mean) / std</text>
+          <text x="712" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">NO Critic Network Needed!</text>
+
+          <line x1="835" y1="130" x2="885" y2="130" stroke="#0f766e" stroke-width="2" marker-end="url(#arrGrpo)"/>
+
+          <line x1="895" y1="130" x2="1085" y2="130" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="990" y="110" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Clipped PPO Step</text>
+          <text x="990" y="158" text-anchor="middle" font-size="13.5" fill="#475569">+ KL to frozen π_ref</text>
+          <text x="990" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">3 Models live in VRAM</text>
+        </svg>
+      </div>
+      <ul class="clean editorial">
+        <li class="anim" style="--d:0.22s"><span class="b-teal">Core Idea (DeepSeekMath / DeepSeek-R1):</span> Eliminates PPO's Critic network by comparing <code>G</code> responses to the <strong>same prompt</strong> against their own group average (reinforce winners, suppress losers).</li>
+        <li class="anim" style="--d:0.30s"><span class="b-crimson">Compute Catch:</span> Saves the Critic, but generating <code>G=4–8</code> online completions per prompt is slow: in our pilot, GRPO reached <code>+0.7132</code> reward but took <strong>465.27s</strong> (2.25× slower than WSP).</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 8 (NEW): Disadvantages & Heavy Memory Cost -->
+    <section class="slide" data-fx="shutter">
+      <div class="kicker anim" style="--d:0.04s">07 · Disadvantages &amp; Memory Bottleneck</div>
+      <h1 class="slide-title anim" style="--d:0.08s">Why RL Alignment Is Heavy, Fragile &amp; Expensive in VRAM</h1>
+      <div class="chart-grid ablation">
+        <svg class="anim-chart" viewBox="0 0 430 300">
+          <text x="225" y="18" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Full Model Copies Needed in VRAM</text>
+          <line x1="65" y1="36" x2="65" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="65" y1="250" x2="405" y2="250" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="56" y="253" text-anchor="end" font-size="10.5" fill="#475569">0</text>
+          <text x="56" y="203" text-anchor="end" font-size="10.5" fill="#475569">1</text>
+          <text x="56" y="153" text-anchor="end" font-size="10.5" fill="#475569">2</text>
+          <text x="56" y="103" text-anchor="end" font-size="10.5" fill="#475569">3</text>
+          <text x="56" y="53" text-anchor="end" font-size="10.5" fill="#475569">4</text>
+          <text x="20" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" transform="rotate(-90 20 143)">Model Copies in Memory ↓ Better</text>
+
+          <!-- PPO: 4 (h=200) -->
+          <rect class="bar-anim bar-pos" style="transition-delay:0.10s" x="90" y="50" width="56" height="200" fill="#dc2626"/>
+          <text x="118" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">4×</text>
+          <text x="118" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">PPO</text>
+          <text x="118" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">+ Rollouts</text>
+
+          <!-- GRPO: 3 (h=150) -->
+          <rect class="bar-anim bar-pos" style="transition-delay:0.20s" x="172" y="100" width="56" height="150" fill="#d97706"/>
+          <text x="200" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">3×</text>
+          <text x="200" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">GRPO</text>
+          <text x="200" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">+ G× Rollouts</text>
+
+          <!-- DPO: 2 (h=100) -->
+          <rect class="bar-anim bar-pos" style="transition-delay:0.30s" x="254" y="150" width="56" height="100" fill="#1d4ed8"/>
+          <text x="282" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">2×</text>
+          <text x="282" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">DPO</text>
+          <text x="282" y="286" text-anchor="middle" font-size="9.5" fill="#64748b">+ Backprop</text>
+
+          <!-- WSP: 1 (h=50) -->
+          <rect class="bar-anim bar-pos" style="transition-delay:0.40s" x="336" y="200" width="56" height="50" fill="#0f766e"/>
+          <text x="364" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">1×</text>
+          <text x="364" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">WSP</text>
+          <text x="364" y="286" text-anchor="middle" font-size="9.5" fill="#0f766e">3.28 GB (T4)</text>
+        </svg>
+
+        <ul class="clean editorial" style="gap:18px;">
+          <li class="anim" style="--d:0.16s"><span class="b-crimson">1. Massive VRAM Multiplication:</span> Beyond model weights, gradients + Adam optimizer states multiply memory further. Our 1.5B RLHF pilot hit <strong>33.38 GB peak VRAM</strong> on H100.</li>
+          <li class="anim" style="--d:0.24s"><span class="b-amber">2. Slow Online Generation Bottleneck:</span> PPO and GRPO spend most wall-clock time generating rollouts (<code>400–465s</code> even on a tiny 1.5B model).</li>
+          <li class="anim" style="--d:0.32s"><span class="b-dark">3. Instability &amp; Reward Hacking:</span> PPO easily diverges or collapses safety guardrails without heavy hyperparameter sweeps.</li>
+          <li class="anim" style="--d:0.40s"><span class="b-blue">4. Alignment Tax (Full-Weight Drift):</span> Updating all layers via gradients risks degrading knowledge (MMLU) and math reasoning (GSM8K).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Research Problem -->
+    <section class="slide" data-fx="zoom">
+      <div class="kicker anim" style="--d:0.04s">08 · Research Problem</div>
       <h1 class="slide-title anim" style="--d:0.08s">Can Weight-Space Programming Replace RLHF (PPO, DPO, GRPO)?</h1>
       <div class="fig-wrap anim" style="--d:0.16s"><img src="figures/fig_rl_vs_wsp_memory.png" alt="RLHF vs WSP Memory" /></div>
       <ul class="clean editorial">
@@ -434,7 +683,7 @@
 
     <!-- SLIDE 5: Literature Review -->
     <section class="slide" data-fx="flip">
-      <div class="kicker anim" style="--d:0.04s">04 · Literature Review &amp; Novelty Audit</div>
+      <div class="kicker anim" style="--d:0.04s">09 · Literature Review &amp; Novelty Audit</div>
       <h1 class="slide-title anim" style="--d:0.08s">No Prior Work Combines All Three Pillars of WSP Alignment</h1>
       <table class="anim" style="--d:0.16s">
         <thead>
@@ -465,7 +714,7 @@
 
     <!-- SLIDE 6: Pilot Results -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">05 · Pilot Results (H100 NVL)</div>
+      <div class="kicker anim" style="--d:0.04s">10 · Pilot Results (H100 NVL)</div>
       <h1 class="slide-title anim" style="--d:0.08s">WSP vs. PPO &amp; GRPO on Qwen2.5-1.5B-Instruct (HH-RLHF, n=200)</h1>
       <div class="chart-grid">
         <svg class="anim-chart" viewBox="0 0 480 310">
@@ -546,7 +795,7 @@
 
     <!-- SLIDE 7: Ghost in the Residual Stream (Glitch) -->
     <section class="slide" data-fx="cube">
-      <div class="kicker anim" style="--d:0.04s">06 · Ghost in the Residual Stream</div>
+      <div class="kicker anim" style="--d:0.04s">11 · Ghost in the Residual Stream</div>
       <h1 class="slide-title anim" style="--d:0.08s">Why Positive-Only Steering Breaks: The Software Developer Glitch</h1>
       <ul class="clean editorial" style="margin-bottom:16px;">
         <li class="anim" style="--d:0.14s"><span class="b-crimson">Discovery (Qwen2.5-0.5B Layer 12, Latent #3460, French):</span> Boosting only the top 5 positive coordinates did not yield French: the model hallucinated being a Python/C++/Rust developer. Same on Qwen2.5-1.5B Extraversion (20% dev persona shift).</li>
@@ -571,7 +820,7 @@
 
     <!-- SLIDE 8: Ghost in the Residual Stream (Ablation) -->
     <section class="slide" data-fx="shutter">
-      <div class="kicker anim" style="--d:0.04s">07 · Ghost in the Residual Stream</div>
+      <div class="kicker anim" style="--d:0.04s">12 · Ghost in the Residual Stream</div>
       <h1 class="slide-title anim" style="--d:0.08s">Superposition, Destructive Interference &amp; The 18.2% Magnitude Collapse</h1>
       <div class="chart-grid ablation">
         <svg class="anim-chart" viewBox="0 0 360 300">
@@ -644,7 +893,7 @@
 
     <!-- SLIDE 9: Next Steps -->
     <section class="slide" data-fx="scan">
-      <div class="kicker anim" style="--d:0.04s">08 · Next Steps</div>
+      <div class="kicker anim" style="--d:0.04s">13 · Next Steps</div>
       <h1 class="slide-title anim" style="--d:0.08s">Closing the Gap &amp; Full Evaluation (Scaling, Alignment, Reasoning)</h1>
       <ul class="clean editorial" style="gap:24px; margin-top:26px;">
         <li class="anim" style="--d:0.14s; font-size:18px;"><span class="b-teal">1. Calibrate u_vector &amp; Multi-Layer W_down:</span> Replace uniform <code>1/√d_in</code> with empirical <code>E[h_mid]</code> across <code>[L-2, L, L+2]</code> and orthogonalize against <code>v_refusal</code> to close <code>+0.362 → +0.657+</code>.</li>
@@ -656,7 +905,7 @@
 
     <!-- SLIDE 10: References -->
     <section class="slide" data-fx="iris">
-      <div class="kicker anim" style="--d:0.04s">09 · References</div>
+      <div class="kicker anim" style="--d:0.04s">14 · References</div>
       <h1 class="slide-title anim" style="--d:0.08s">Cited Literature &amp; Prior-Art Audit</h1>
       <ul class="clean anim" style="--d:0.16s; gap:9px; font-size:14.5px; margin-top:6px;">
         <li><strong>[1] Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026).</strong> Sparks of Weight-Space Programming. MIT CSAIL.</li>
@@ -680,7 +929,7 @@
       <div class="hud-dots" id="hudDots"></div>
       <div class="hud-controls">
         <button class="hud-btn" onclick="prev()">← Prev</button>
-        <span id="counter">1 / 10</span>
+        <span id="counter">1 / 15</span>
         <button class="hud-btn" onclick="next()">Next →</button>
         <button class="hud-btn" onclick="toggleFull()">Fullscreen (F)</button>
       </div>
