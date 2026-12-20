@@ -1064,14 +1064,17 @@
     const CYCLE = 12.5; // seconds per full 5-stage loop
     let startTime = performance.now();
     let pinnedStage = null;
+    let frozenFinal = false;
 
     window._resetWspAnim = () => {
       pinnedStage = null;
+      frozenFinal = false;
       startTime = performance.now();
     };
 
     stepEls.forEach((el, sIdx) => {
       el.addEventListener("click", () => {
+        frozenFinal = false;
         if (pinnedStage === sIdx) {
           pinnedStage = null;
           startTime = performance.now() - (sIdx * (CYCLE / 5)) * 1000;
@@ -1138,7 +1141,7 @@
       ctx2.restore();
     }
 
-    function drawCurvePhoton(x1, y1, cx, cy, x2, y2, prog, color, width) {
+    function drawCurvePhoton(x1, y1, cx, cy, x2, y2, prog, color, width, showPhoton = true) {
       const p = clamp01(prog);
       if (p <= 0) return;
       ctx2.save();
@@ -1150,15 +1153,16 @@
       ctx2.quadraticCurveTo(cx, cy, x2, y2);
       ctx2.stroke();
 
-      // Travelling bright photon along Bezier
-      const u = (p * 1.4) % 1;
-      const px = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * cx + u * u * x2;
-      const py = (1 - u) * (1 - u) * y1 + 2 * (1 - u) * u * cy + u * u * y2;
-      ctx2.globalAlpha = 0.95;
-      ctx2.fillStyle = color;
-      ctx2.beginPath();
-      ctx2.arc(px, py, 3.2, 0, Math.PI * 2);
-      ctx2.fill();
+      if (showPhoton) {
+        const u = (p * 1.4) % 1;
+        const px = (1 - u) * (1 - u) * x1 + 2 * (1 - u) * u * cx + u * u * x2;
+        const py = (1 - u) * (1 - u) * y1 + 2 * (1 - u) * u * cy + u * u * y2;
+        ctx2.globalAlpha = 0.95;
+        ctx2.fillStyle = color;
+        ctx2.beginPath();
+        ctx2.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx2.fill();
+      }
       ctx2.restore();
     }
 
@@ -1168,13 +1172,20 @@
         requestAnimationFrame(render);
         return;
       }
+      if (frozenFinal) {
+        requestAnimationFrame(render);
+        return;
+      }
 
-      const elapsed = ((now - startTime) / 1000) % CYCLE;
+      const rawElapsed = (now - startTime) / 1000;
+      const isDone = pinnedStage === null && rawElapsed >= CYCLE;
+      const elapsed = Math.min(rawElapsed, CYCLE);
       const stageLen = CYCLE / 5;
       const activeStage = pinnedStage !== null ? pinnedStage : Math.min(4, Math.floor(elapsed / stageLen));
-      const tNorm = pinnedStage !== null ? (pinnedStage + 0.78) : (elapsed / stageLen);
+      const tNorm = pinnedStage !== null ? (pinnedStage + 0.95) : (isDone ? 5.0 : (elapsed / stageLen));
+      const animClock = isDone ? (startTime + CYCLE * 1000) : now;
 
-      stepEls.forEach((el, i) => el.classList.toggle("lit", i === activeStage));
+      stepEls.forEach((el, i) => el.classList.toggle("lit", isDone || i === activeStage));
 
       ctx2.clearRect(0, 0, CW, CH);
 
@@ -1192,7 +1203,7 @@
         [1028, "IN-PLACE W_down EDIT", "W_down += 0.5α · d · uᵀ", 4]
       ];
       headers.forEach(([hx, hTitle, hSub, sIdx]) => {
-        const isLit = activeStage === sIdx;
+        const isLit = isDone || activeStage === sIdx;
         ctx2.textAlign = "center";
         ctx2.font = "700 11.5px -apple-system, sans-serif";
         ctx2.fillStyle = isLit ? "#1d4ed8" : "#64748b";
@@ -1215,7 +1226,7 @@
       ctx2.fillText("Rejected (400)", 14, 326);
 
       for (let i = 0; i < 6; i++) {
-        const phase = ((now * 0.0014 + i * 0.17) % 1);
+        const phase = ((animClock * 0.0014 + i * 0.17) % 1);
         const cx1 = 18 + phase * 116;
         const cy1 = 152 + Math.sin(phase * Math.PI * 2 + i) * 10 + (phase * 42);
         ctx2.fillStyle = `rgba(15, 118, 110, ${0.25 + 0.75 * Math.sin(phase * Math.PI)})`;
@@ -1233,7 +1244,7 @@
       // Layer 14 residual vector strip (x=152..174, y=95..375)
       for (let k = 0; k < 34; k++) {
         const y = 98 + k * 8.1;
-        const wave = 0.5 + 0.5 * Math.sin(now * 0.004 + k * 0.55);
+        const wave = 0.5 + 0.5 * Math.sin(animClock * 0.004 + k * 0.55);
         const col = k % 2 === 0 ? `rgba(14, 165, 233, ${0.25 + 0.65 * wave * p1})` : `rgba(29, 78, 216, ${0.2 + 0.6 * wave * p1})`;
         ctx2.fillStyle = col;
         ctx2.fillRect(150, y, 22, 5.2);
@@ -1252,12 +1263,12 @@
         saeNodes.filter(n => n.isActive).slice(0, 14).forEach((n, i) => {
           const sy = 115 + (i / 13) * 240;
           drawCurvePhoton(175, sy, 226, (sy + n.y) * 0.5, n.x - 4, n.y, p2 + i * 0.03,
-            n.isTop3 ? "#0ea5e9" : "#94a3b8", n.isTop3 ? 1.7 : 0.85);
+            n.isTop3 ? "#0ea5e9" : "#94a3b8", n.isTop3 ? 1.7 : 0.85, !isDone);
         });
       }
       // Draw all SAE lattice nodes
       saeNodes.forEach((n) => {
-        const pulse = 0.65 + 0.35 * Math.sin(now * 0.005 + n.phase);
+        const pulse = 0.65 + 0.35 * Math.sin(animClock * 0.005 + n.phase);
         ctx2.beginPath();
         if (n.isTop3 && tNorm >= 1.6) {
           // Top-3 alignment features lock in and glow brightly!
@@ -1291,7 +1302,7 @@
       if (p3 > 0) {
         top3Nodes.forEach((n, idx3) => {
           const ty = 148 + idx3 * 88;
-          drawCurvePhoton(n.x + 6, n.y, 455, (n.y + ty) * 0.5, 512, ty, p3, "#0ea5e9", 2.1);
+          drawCurvePhoton(n.x + 6, n.y, 455, (n.y + ty) * 0.5, 512, ty, p3, "#0ea5e9", 2.1, !isDone);
           // Feature label floating cleanly
           ctx2.save();
           ctx2.globalAlpha = easeOut(p3);
@@ -1306,7 +1317,7 @@
             ctx2.fillRect(478 + m * 7.2, ty + 2, 5.2, 6);
           }
           // Converging beam into raw_dir
-          drawCurvePhoton(568, ty + 5, 592, (ty + 235) * 0.5, rawX - 8, 235, p3, "#0f766e", 1.8);
+          drawCurvePhoton(568, ty + 5, 592, (ty + 235) * 0.5, rawX - 8, 235, p3, "#0f766e", 1.8, !isDone);
           ctx2.restore();
         });
 
@@ -1334,7 +1345,7 @@
       const balX = 786;
       if (p4 > 0) {
         const ep4 = easeOut(p4);
-        drawCurvePhoton(rawX + 26, 235, 704, 235, balX - 42, 235, p4, "#0f766e", 2.0);
+        drawCurvePhoton(rawX + 26, 235, 704, 235, balX - 42, 235, p4, "#0f766e", 2.0, !isDone);
         drawGlowingLine(balX, 86, balX, 386, "#0f172a", 1.2, 0.85);
 
         // Animate middle 1,408 bars collapsing to 0 while top 64+ & 64- sharpen & glow!
@@ -1375,7 +1386,7 @@
         const mx = 946, my = 112, mw = 192, mh = 250;
 
         // Arrow from d to d_col
-        drawCurvePhoton(balX + 46, 235, 885, 235, mx - 24, 235, p5, "#0f766e", 2.2);
+        drawCurvePhoton(balX + 46, 235, 885, 235, mx - 24, 235, p5, "#0f766e", 2.2, !isDone);
 
         // d_col vertical strip on left of matrix
         specBars.slice(0, 30).forEach((b, r) => {
@@ -1439,6 +1450,7 @@
         ctx2.fillText("Zero Gradients · Zero Hooks · 3.28 GB VRAM", mx + mw / 2, my + mh + 39);
       }
 
+      if (isDone) frozenFinal = true;
       requestAnimationFrame(render);
     }
     requestAnimationFrame(render);
