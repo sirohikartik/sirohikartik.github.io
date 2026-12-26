@@ -604,6 +604,61 @@
       color: var(--muted);
     }
 
+    /* Math Club / People grid */
+    .people-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .person-cell {
+      padding: 24px 24px 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: background 0.22s ease;
+    }
+
+    .person-cell:hover {
+      background: var(--soft);
+    }
+
+    .person-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--person-color, var(--blue));
+      color: var(--person-color, var(--blue));
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .person-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .person-role {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
     /* Book callout */
     .book-row {
       display: flex;
@@ -722,6 +777,10 @@
         gap: 28px;
       }
 
+      .people-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
       .book-row {
         padding: 24px;
       }
@@ -759,6 +818,7 @@
         <a class="u-link" href="#how">Format</a>
         <a class="u-link" href="#timeline">Timeline</a>
         <a class="u-link" href="#meet">The Meet</a>
+        <a class="u-link" href="#people">People</a>
         <a class="u-link" href="#book">Book</a>
       </nav>
 
@@ -1088,6 +1148,75 @@
               </div>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Math Club People -->
+    <section id="people">
+      <div class="container">
+        <div class="section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Math Club</span>
+        </div>
+        <h2 class="section-title">People behind the club.</h2>
+        <p class="section-desc">
+          The GDGC AI Team members reading, writing problems, and defending proofs every week.
+        </p>
+
+        <div class="people-grid">
+          <article class="person-cell" style="--person-color: var(--blue);">
+            <span class="person-badge" aria-hidden="true">KS</span>
+            <div>
+              <h3 class="person-name">Kartik Sirohi</h3>
+              <span class="person-role">Lead of AI Domain</span>
+            </div>
+          </article>
+
+          <article class="person-cell" style="--person-color: var(--green);">
+            <span class="person-badge" aria-hidden="true">NB</span>
+            <div>
+              <h3 class="person-name">Nawdeep Bijarnia</h3>
+              <span class="person-role">Core Member</span>
+            </div>
+          </article>
+
+          <article class="person-cell" style="--person-color: var(--red);">
+            <span class="person-badge" aria-hidden="true">SR</span>
+            <div>
+              <h3 class="person-name">Simran Rawat</h3>
+              <span class="person-role">Core Member</span>
+            </div>
+          </article>
+
+          <article class="person-cell" style="--person-color: #d99b00;">
+            <span class="person-badge" aria-hidden="true">SM</span>
+            <div>
+              <h3 class="person-name">Sehaj Modi</h3>
+              <span class="person-role">Core Member</span>
+            </div>
+          </article>
+
+          <article class="person-cell" style="--person-color: var(--blue);">
+            <span class="person-badge" aria-hidden="true">RG</span>
+            <div>
+              <h3 class="person-name">Riya Goyal</h3>
+              <span class="person-role">Core Member</span>
+            </div>
+          </article>
+
+          <article class="person-cell" style="--person-color: var(--green);">
+            <span class="person-badge" aria-hidden="true">AS</span>
+            <div>
+              <h3 class="person-name">Atul Singh</h3>
+              <span class="person-role">Core Member</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
