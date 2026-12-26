@@ -619,28 +619,13 @@
       border-bottom: 1px solid var(--line);
       background: var(--paper);
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      flex-direction: column;
+      justify-content: center;
       transition: background 0.22s ease;
     }
 
     .person-cell:hover {
       background: var(--soft);
-    }
-
-    .person-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid var(--person-color, var(--blue));
-      color: var(--person-color, var(--blue));
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
     }
 
     .person-name {
@@ -1170,52 +1155,34 @@
         </p>
 
         <div class="people-grid">
-          <article class="person-cell" style="--person-color: var(--blue);">
-            <span class="person-badge" aria-hidden="true">KS</span>
-            <div>
-              <h3 class="person-name">Kartik Sirohi</h3>
-              <span class="person-role">Lead of AI Domain</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Kartik Sirohi</h3>
+            <span class="person-role">Lead of AI Domain</span>
           </article>
 
-          <article class="person-cell" style="--person-color: var(--green);">
-            <span class="person-badge" aria-hidden="true">NB</span>
-            <div>
-              <h3 class="person-name">Nawdeep Bijarnia</h3>
-              <span class="person-role">Core Member</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Nawdeep Bijarnia</h3>
+            <span class="person-role">Core Member</span>
           </article>
 
-          <article class="person-cell" style="--person-color: var(--red);">
-            <span class="person-badge" aria-hidden="true">SR</span>
-            <div>
-              <h3 class="person-name">Simran Rawat</h3>
-              <span class="person-role">Core Member</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Simran Rawat</h3>
+            <span class="person-role">Core Member</span>
           </article>
 
-          <article class="person-cell" style="--person-color: #d99b00;">
-            <span class="person-badge" aria-hidden="true">SM</span>
-            <div>
-              <h3 class="person-name">Sehaj Modi</h3>
-              <span class="person-role">Core Member</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Sehaj Modi</h3>
+            <span class="person-role">Core Member</span>
           </article>
 
-          <article class="person-cell" style="--person-color: var(--blue);">
-            <span class="person-badge" aria-hidden="true">RG</span>
-            <div>
-              <h3 class="person-name">Riya Goyal</h3>
-              <span class="person-role">Core Member</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Riya Goyal</h3>
+            <span class="person-role">Core Member</span>
           </article>
 
-          <article class="person-cell" style="--person-color: var(--green);">
-            <span class="person-badge" aria-hidden="true">AS</span>
-            <div>
-              <h3 class="person-name">Atul Singh</h3>
-              <span class="person-role">Core Member</span>
-            </div>
+          <article class="person-cell">
+            <h3 class="person-name">Atul Singh</h3>
+            <span class="person-role">Core Member</span>
           </article>
         </div>
       </div>
