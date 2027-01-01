@@ -4,17 +4,19 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Kartik Sirohi · Performance Engineering &amp; Research</title>
-<meta name="description" content="Kartik Sirohi — ML Systems Researcher at AfterQuery, Incoming SEP Intern at JP Morgan Chase, researcher focused on inference optimization, systems, and open-source. IT undergrad at NIT Jalandhar." />
+<meta name="description" content="Kartik Sirohi — Incoming SEP Intern at JP Morgan Chase, focused on performance engineering, inference optimization, GPU/CPU systems, and open-source. IT undergrad at NIT Jalandhar." />
 <meta name="author" content="Kartik Sirohi" />
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="adNps4z5m2vS8MU8YPm34B-X_Rz2pceV0L-IgZQJ074" />
 <link rel="canonical" href="https://sirohikartik.github.io/" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF176'/%3E%3Cstop offset='52%25' stop-color='%23FFD814'/%3E%3Cstop offset='100%25' stop-color='%23FF9E00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18.1 3.6L7.6 17.5h7.4L13.4 28.4 24.4 14.2h-7.5l1.2-10.6z' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preload" as="image" href="pikachu-intro.gif" />
 
 <!-- Open Graph / Social Media -->
 <meta property="og:type" content="profile" />
 <meta property="og:site_name" content="Kartik Sirohi" />
 <meta property="og:title" content="Kartik Sirohi · Performance Engineering &amp; Research" />
-<meta property="og:description" content="Kartik Sirohi — ML Systems Researcher at AfterQuery, Incoming SEP Intern at JP Morgan Chase, researcher focused on inference optimization, systems, and open-source. IT undergrad at NIT Jalandhar." />
+<meta property="og:description" content="Kartik Sirohi — Incoming SEP Intern at JP Morgan Chase, focused on performance engineering, inference optimization, GPU/CPU systems, and open-source. IT undergrad at NIT Jalandhar." />
 <meta property="og:url" content="https://sirohikartik.github.io/" />
 <meta property="og:image" content="https://sirohikartik.github.io/pfp.jpg" />
 <meta property="profile:first_name" content="Kartik" />
@@ -26,7 +28,7 @@
 <meta name="twitter:site" content="@sirohikartik_" />
 <meta name="twitter:creator" content="@sirohikartik_" />
 <meta name="twitter:title" content="Kartik Sirohi · Performance Engineering &amp; Research" />
-<meta name="twitter:description" content="Kartik Sirohi — ML Systems Researcher at AfterQuery, Incoming SEP Intern at JP Morgan Chase, researcher focused on inference optimization, systems, and open-source. IT undergrad at NIT Jalandhar." />
+<meta name="twitter:description" content="Kartik Sirohi — Incoming SEP Intern at JP Morgan Chase, focused on performance engineering, inference optimization, GPU/CPU systems, and open-source. IT undergrad at NIT Jalandhar." />
 <meta name="twitter:image" content="https://sirohikartik.github.io/pfp.jpg" />
 
 <!-- Google tag (gtag.js) -->
@@ -131,7 +133,10 @@
   a:hover{background-size:100% 1px;}
   @media (prefers-reduced-motion:reduce){a{transition:none;}}
 
+
   .page{
+    position:relative;
+    z-index:1;
     max-width:760px;
     margin:0 auto;
     padding:3.5rem 1.75rem 6rem;
@@ -178,6 +183,40 @@
     letter-spacing:-0.055em;
     line-height:1.15;
     color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:0.32rem;
+  }
+  .bolt-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:none;
+    padding:0;
+    margin-left:0.12rem;
+    cursor:pointer;
+    vertical-align:middle;
+    line-height:1;
+    transition:transform 0.22s cubic-bezier(.2,.8,.2,1), filter 0.22s ease;
+  }
+  .bolt-mark{
+    width:20px;
+    height:20px;
+    display:block;
+    filter:drop-shadow(0 0 8px rgba(255,212,26,0.6));
+    transition:filter 0.25s ease, transform 0.25s ease;
+  }
+  .bolt-btn:hover .bolt-mark,.bolt-btn:focus-visible .bolt-mark{
+    filter:drop-shadow(0 0 14px rgba(255,235,85,0.95));
+    transform:scale(1.1) rotate(-4deg);
+  }
+  .bolt-btn.is-spark .bolt-mark{
+    filter:drop-shadow(0 0 22px rgba(255,241,118,1));
+    transform:scale(1.18);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bolt-btn,.bolt-mark{transition:none;}
   }
   .role{font-size:0.98rem;color:var(--ink-soft);}
 
@@ -231,20 +270,22 @@
   .orbit-ring{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4;}
   .orbit-line{stroke:var(--ink-faint);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke 0.15s ease;}
   .js .oss-graph-wrap .orbit-line{animation:draw 0.7s cubic-bezier(.4,0,.2,1) forwards paused;}
-  .js .oss-graph-wrap.in-view .orbit-line{animation-play-state:running;}
+  .js.site-reveal .oss-graph-wrap.in-view .orbit-line{animation-play-state:running;}
   .orbit-center circle{fill:var(--paper);stroke:var(--signal);stroke-width:1.6;}
   .orbit-center-label{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--signal);}
   .orbit-node-group{cursor:pointer;opacity:0;}
-  .js .oss-graph-wrap.in-view .orbit-node-group{animation:dotin 0.4s ease forwards;}
+  .js.site-reveal .oss-graph-wrap.in-view .orbit-node-group{animation:dotin 0.4s ease forwards;}
   .orbit-node{fill:var(--paper);stroke:var(--good);stroke-width:1.6;transition:fill 0.15s ease,stroke 0.15s ease;}
   .orbit-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft);transition:fill 0.15s ease;}
   .orbit-count{font-family:var(--mono);font-size:9.5px;font-weight:600;fill:var(--good);transition:fill 0.15s ease;}
-  .orbit-node-group:hover .orbit-node,.orbit-node-group:focus-visible .orbit-node{fill:var(--good);stroke:var(--good);}
-  .orbit-node-group:hover .orbit-count,.orbit-node-group:focus-visible .orbit-count{fill:var(--paper);}
-  .orbit-node-group:hover .orbit-label,.orbit-node-group:focus-visible .orbit-label{fill:var(--ink);}
+  .orbit-node-group:hover .orbit-node,.orbit-node-group:focus-visible .orbit-node,.orbit-node-group.is-active .orbit-node{fill:var(--good);stroke:var(--good);}
+  .orbit-node-group:hover .orbit-count,.orbit-node-group:focus-visible .orbit-count,.orbit-node-group.is-active .orbit-count{fill:var(--paper);}
+  .orbit-node-group:hover .orbit-label,.orbit-node-group:focus-visible .orbit-label,.orbit-node-group.is-active .orbit-label{fill:var(--ink);}
+  .orbit-line.is-active{stroke:rgba(127,199,122,0.58);stroke-width:1.5;}
   .orbit-node-group:focus-visible{outline:none;}
-  .oss-caption{margin-top:0.6rem;text-align:center;font-family:var(--mono);font-size:0.78rem;color:var(--ink-soft);min-height:1.3em;}
+  .oss-caption{margin-top:0.6rem;text-align:center;font-family:var(--mono);font-size:0.78rem;color:var(--ink-soft);min-height:2.4em;line-height:1.55;}
   .oss-caption strong{color:var(--ink);font-weight:600;}
+  .oss-hint{margin-top:0.25rem;text-align:center;font-family:var(--mono);font-size:0.68rem;color:var(--ink-faint);letter-spacing:0.02em;}
   @media (prefers-reduced-motion:reduce){
     .js .oss-graph-wrap .orbit-line{animation:none;stroke-dashoffset:0;}
     .js .oss-graph-wrap.in-view .orbit-node-group{animation:none;opacity:1;}
@@ -689,7 +730,9 @@
     margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--rule);
     display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem 1.4rem;
   }
-  footer .eof{font-family:var(--sans);font-size:0.82rem;color:var(--ink-soft);}
+  footer .eof{font-family:var(--sans);font-size:0.82rem;color:var(--ink-soft);display:inline-flex;align-items:center;gap:0.45rem;flex-wrap:wrap;}
+  footer .bolt-mini{width:11px;height:11px;display:inline-block;opacity:0.86;filter:drop-shadow(0 0 5px rgba(255,204,0,0.55));vertical-align:-1px;}
+  footer .perf-sig{font-family:var(--mono);font-size:0.73rem;color:var(--ink-faint);font-variant-numeric:tabular-nums;}
   footer .flinks{font-family:var(--sans);font-size:0.82rem;display:flex;gap:1.1rem;flex-wrap:wrap;}
 
   :focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
@@ -813,7 +856,247 @@
     transform:none !important;
   }
 
+  /* ---- Split-Curtain Thunder Intro + Targeted Ignition Strike ---- */
+  #thunder-intro{
+    position:fixed;
+    inset:0;
+    z-index:9997;
+    pointer-events:none;
+    opacity:0;
+    visibility:hidden;
+    overflow:hidden;
+  }
+  .js:not(.intro-done) #thunder-intro{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+  #thunder-intro.is-split{
+    pointer-events:none;
+  }
+  .curtain-wing{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    will-change:transform, opacity;
+    transition:transform 0.68s cubic-bezier(.16,1,.3,1), opacity 0.22s ease 0.48s;
+  }
+  .curtain-black{
+    position:absolute;
+    inset:0;
+    background:#000000;
+  }
+  .curtain-left .curtain-black{
+    clip-path:polygon(0% 0%, 50.5% 0%, 50.5% 100%, 0% 100%);
+  }
+  .curtain-right .curtain-black{
+    clip-path:polygon(49.5% 0%, 100% 0%, 100% 100%, 49.5% 100%);
+  }
+  .curtain-edge-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
+    pointer-events:none;
+    opacity:0;
+    filter:drop-shadow(0 0 3px rgba(255,224,46,0.92)) drop-shadow(0 0 9px rgba(255,153,0,0.62));
+    transition:opacity 0.04s ease;
+  }
+  #thunder-intro.is-split .curtain-edge-svg{
+    opacity:1;
+  }
+  #thunder-intro.is-split .curtain-left{
+    transform:translateX(-72%);
+    opacity:0;
+  }
+  #thunder-intro.is-split .curtain-right{
+    transform:translateX(72%);
+    opacity:0;
+  }
+  #pika-charge{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    opacity:0;
+    transform:scale(0.9);
+    transition:opacity 0.24s cubic-bezier(.16,1,.3,1), transform 0.32s cubic-bezier(.16,1,.3,1), filter 0.16s ease;
+  }
+  #pika-charge.is-visible{
+    opacity:1;
+    transform:scale(1);
+  }
+  #pika-charge.is-surge{
+    opacity:1;
+    transform:scale(1.1);
+    filter:brightness(1.42) contrast(1.08);
+  }
+  #pika-charge.is-gone{
+    opacity:0;
+    transform:scale(1.24);
+    filter:brightness(2.2);
+    transition:opacity 0.14s ease-out, transform 0.16s ease-out, filter 0.14s ease-out;
+  }
+  .pika-halo{
+    position:absolute;
+    width:min(420px, 84vw);
+    height:min(420px, 84vw);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,222,42,0.34) 0%, rgba(255,153,0,0.14) 44%, rgba(0,0,0,0) 72%);
+    filter:blur(12px);
+    animation:pikaPulse 0.42s ease-in-out infinite alternate;
+  }
+  @keyframes pikaPulse{
+    from{transform:scale(0.94);opacity:0.75;}
+    to{transform:scale(1.08);opacity:1;}
+  }
+  #pika-gif{
+    position:relative;
+    width:min(280px, 66vw);
+    height:auto;
+    aspect-ratio:5 / 6;
+    object-fit:cover;
+    display:block;
+    -webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 53%, #000 50%, rgba(0,0,0,0.62) 72%, transparent 95%);
+    mask-image:radial-gradient(ellipse 68% 66% at 50% 53%, #000 50%, rgba(0,0,0,0.62) 72%, transparent 95%);
+    filter:drop-shadow(0 0 28px rgba(255,212,26,0.55));
+  }
+  #thunder-intro-flash{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    background:radial-gradient(ellipse 52% 85% at 50% 45%, rgba(255,222,42,0.34), rgba(255,152,0,0.12) 48%, rgba(0,0,0,0) 76%);
+    opacity:0;
+    pointer-events:none;
+  }
+  #thunder-intro-flash.is-lit{
+    animation:sheetFlash 0.52s ease-out forwards;
+  }
+  #thunder-stage{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    z-index:9998;
+    pointer-events:none;
+    overflow:visible;
+  }
+  #thunder-scroll-flash{
+    position:fixed;
+    inset:0;
+    z-index:210;
+    pointer-events:none;
+    opacity:0;
+  }
+
+  /* Electric charge reaction on Pikachu frame & name when ignition bolt hits */
+  .frame.is-charged{
+    border-color:#FFE135 !important;
+    box-shadow:0 0 0 1px rgba(255,238,102,0.78), 0 0 34px rgba(255,212,26,0.78), 0 0 68px rgba(255,152,0,0.4) !important;
+    transform:scale(1.025);
+  }
+  .frame.is-charged .corner{
+    opacity:1 !important;
+    border-color:#FFF176 !important;
+  }
+
+  /* Crisp entrance synced with the split-curtain ignition */
+  .js .site-nav{
+    transition:opacity 0.48s cubic-bezier(.22,1,.36,1), transform 0.48s cubic-bezier(.22,1,.36,1);
+  }
+  .js:not(.site-reveal) .site-nav{
+    opacity:0;
+    transform:translateY(-8px);
+  }
+
+  .js .filehead-left .logline:nth-child(1){
+    transition:opacity 0.5s cubic-bezier(.22,1,.36,1) 0.04s, transform 0.5s cubic-bezier(.22,1,.36,1) 0.04s;
+  }
+  .js .filehead-left .logline:nth-child(2){
+    transition:opacity 0.52s cubic-bezier(.22,1,.36,1) 0.1s, transform 0.52s cubic-bezier(.22,1,.36,1) 0.1s;
+  }
+  .js .page > .links{
+    transition:opacity 0.54s cubic-bezier(.22,1,.36,1) 0.16s, transform 0.54s cubic-bezier(.22,1,.36,1) 0.16s;
+  }
+  .js:not(.site-reveal) .filehead-left .logline,
+  .js:not(.site-reveal) .page > .links{
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  .js:not(.site-reveal) .frame{
+    opacity:0;
+    transform:scale(0.95);
+  }
+  .js.site-reveal .frame{
+    transition:opacity 0.5s cubic-bezier(.22,1,.36,1) 0.06s, transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .js.intro-done .frame{
+    transition:transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .js:not(.site-reveal) #oss .hunk,
+  .js:not(.site-reveal) #oss .oss-caption,
+  .js:not(.site-reveal) #oss .oss-hint,
+  .js:not(.site-reveal) #oss .oss-pr-links{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  .js.site-reveal #oss .hunk{
+    transition:opacity 0.55s cubic-bezier(.22,1,.36,1) 0.2s, transform 0.55s cubic-bezier(.22,1,.36,1) 0.2s;
+  }
+  .js.site-reveal #oss .oss-caption,
+  .js.site-reveal #oss .oss-hint,
+  .js.site-reveal #oss .oss-pr-links{
+    transition:opacity 0.58s cubic-bezier(.22,1,.36,1) 0.28s, transform 0.58s cubic-bezier(.22,1,.36,1) 0.28s;
+  }
+
+  .bolt-path{
+    fill:none;
+    stroke-linecap:round;
+    stroke-linejoin:miter;
+    stroke-miterlimit:4;
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+    animation:boltZip var(--zip-dur, 0.085s) cubic-bezier(.15,.85,.3,1) var(--zip-delay, 0s) forwards;
+  }
+  .bolt-group{
+    opacity:0;
+    animation:boltFlicker var(--life-dur, 0.36s) ease-out forwards;
+  }
+  @keyframes boltZip{
+    from{stroke-dashoffset:1;}
+    to{stroke-dashoffset:0;}
+  }
+  @keyframes boltFlicker{
+    0%{opacity:0;}
+    8%{opacity:1;}
+    26%{opacity:0.96;}
+    38%{opacity:0.22;}
+    50%{opacity:1;}
+    64%{opacity:0.55;}
+    74%{opacity:0.85;}
+    100%{opacity:0;}
+  }
+  @keyframes sheetFlash{
+    0%{opacity:0;}
+    12%{opacity:0.95;}
+    28%{opacity:0.22;}
+    42%{opacity:0.82;}
+    62%{opacity:0.18;}
+    100%{opacity:0;}
+  }
+
   @media (prefers-reduced-motion: reduce){
+    #thunder-intro,#thunder-stage,#thunder-scroll-flash{display:none !important;}
+    .js .site-nav,.js .filehead-left .logline,.js .page > .links,.js .frame,.js #oss .hunk,.js #oss .oss-caption,.js #oss .oss-hint,.js #oss .oss-pr-links{
+      opacity:1 !important;transform:none !important;transition:none !important;
+    }
     #p-aaai-c1,#p-aaai-c2,#p-ieee-pat,#p-comsys-pat,#p-ts-pat,#p1-dots,#p2-lines path,#p2-dots{
       animation:none!important;
       transform:none!important;
@@ -822,6 +1105,35 @@
 </style>
 </head>
 <body>
+<div id="thunder-intro" aria-hidden="true">
+  <div class="curtain-wing curtain-left">
+    <div class="curtain-black" id="curtain-black-left"></div>
+    <svg class="curtain-edge-svg" id="curtain-svg-left" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="curtain-wing curtain-right">
+    <div class="curtain-black" id="curtain-black-right"></div>
+    <svg class="curtain-edge-svg" id="curtain-svg-right" preserveAspectRatio="none"></svg>
+  </div>
+  <div id="pika-charge">
+    <div class="pika-halo"></div>
+    <img id="pika-gif" src="pikachu-intro.gif" alt="" width="500" height="600" decoding="async" fetchpriority="high" />
+  </div>
+  <div id="thunder-intro-flash"></div>
+</div>
+<div id="thunder-scroll-flash" aria-hidden="true"></div>
+<svg id="thunder-stage" aria-hidden="true" preserveAspectRatio="none">
+  <defs>
+    <filter id="thunder-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.0" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6.0" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
 <div id="scroll-progress"></div>
 
 <!-- STICKY TOP NAVBAR -->
@@ -835,9 +1147,9 @@
       <a href="https://scholar.google.com/citations?user=K5dQIX4AAAAJ&hl=en" title="Google Scholar" target="_blank"><i class="ai ai-google-scholar"></i></a>
     </div>
     <div class="site-nav-links">
+      <a href="#oss" target="_self">open-source</a>
       <a href="#research" target="_self">research</a>
       <a href="#experience" target="_self">experience</a>
-      <a href="#oss" target="_self">open-source</a>
       <a href="#projects" target="_self">projects</a>
       <a href="#posts" target="_self">posts</a>
     </div>
@@ -848,8 +1160,8 @@
 
   <div class="filehead">
     <div class="filehead-left">
-      <div class="logline"><span class="content"><h1><span style="font-weight:700;">Kartik</span> Sirohi</h1></span></div>
-      <div class="logline"><span class="content role"> IT undergrad at <a href="https://nitj.ac.in/">NIT Jalandhar</a> · ML Systems Researcher <span class="commit-org">@ AfterQuery</span> · Incoming SEP Intern <span class="commit-org">@ JP Morgan Chase</span></span></div>
+      <div class="logline"><span class="content"><h1><span style="font-weight:700;">Kartik</span> Sirohi<button type="button" class="bolt-btn" id="bolt-surge-btn" title="Speed — click to surge" aria-label="Lightning emblem — click to strike"><svg class="bolt-mark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bolt-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF176"/><stop offset="52%" stop-color="#FFD814"/><stop offset="100%" stop-color="#FF9E00"/></linearGradient></defs><path d="M13.6 1.8L5.2 13.1h5.9L9.8 22.2 18.8 10.6h-6l.8-8.8z" fill="url(#bolt-grad)"/></svg></button></h1></span></div>
+      <div class="logline"><span class="content role"> IT undergrad at <a href="https://nitj.ac.in/">NIT Jalandhar</a> · Incoming SEP Intern <span class="commit-org">@ JP Morgan Chase</span></span></div>
     </div>
     <div class="frame">
       <img src="pfp.jpg" alt="Kartik Sirohi" onerror="this.style.display='none'; this.parentElement.querySelector('.initials').style.display='block';" />
@@ -865,9 +1177,76 @@
     <a href="https://x.com/sirohikartik_"><i class="fa-brands fa-x-twitter" style="margin-right:4px;"></i>twitter</a>
   </span></div>
 
-   
+
+  <!-- OPEN SOURCE -->
+  <section id="oss" class="hoverable" style="margin-top:40px">
+    <div class="hunk"><span class="content">Open Source</span></div>
+    <div class="oss-graph-wrap" id="oss-graph-wrap">
+      <svg class="oss-graph" viewBox="0 0 360 360" role="img" aria-label="Diagram of open-source repositories Kartik has contributed patches to">
+        <circle cx="180" cy="180" r="130" class="orbit-ring" fill="none"/>
+        <line class="orbit-line" data-spoke="0" x1="180" y1="180" x2="180.0" y2="50.0" pathLength="1" style="animation-delay:0.05s"/>
+        <line class="orbit-line is-active" data-spoke="1" x1="180" y1="180" x2="281.6" y2="98.9" pathLength="1" style="animation-delay:0.18s"/>
+        <line class="orbit-line" data-spoke="2" x1="180" y1="180" x2="306.7" y2="208.9" pathLength="1" style="animation-delay:0.31s"/>
+        <line class="orbit-line" data-spoke="3" x1="180" y1="180" x2="236.4" y2="297.1" pathLength="1" style="animation-delay:0.44s"/>
+        <line class="orbit-line" data-spoke="4" x1="180" y1="180" x2="123.6" y2="297.1" pathLength="1" style="animation-delay:0.57s"/>
+        <line class="orbit-line" data-spoke="5" x1="180" y1="180" x2="53.3" y2="208.9" pathLength="1" style="animation-delay:0.70s"/>
+        <line class="orbit-line" data-spoke="6" x1="180" y1="180" x2="78.4" y2="98.9" pathLength="1" style="animation-delay:0.83s"/>
+        <g class="orbit-center">
+          <circle cx="180" cy="180" r="16"/>
+          <text x="180" y="184" text-anchor="middle" class="orbit-center-label">KS</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="0" tabindex="0" data-name="Apple / coreai-models" data-count="3" data-detail="RNG consolidation into CoreAIShared (#421) · DiffusionGemma FP32 RoPE buffer (#483) · SmolLM3 export configs (#496)" data-url="https://github.com/apple/coreai-models" style="animation-delay:0.55s">
+          <circle cx="180.0" cy="50.0" r="15" class="orbit-node"/>
+          <text x="180.0" y="27.0" text-anchor="middle" class="orbit-label">Apple</text>
+          <text x="180.0" y="55.0" text-anchor="middle" class="orbit-count">3</text>
+        </g>
+        <g class="orbit-node-group is-active" data-spoke="1" tabindex="0" data-name="llama.cpp" data-count="3" data-detail="Cooperative softmax register cache (60% less VRAM traffic, #28982) · Concat row-level memcpy (83–133× speedup, #24575) · SIMD vector kernel (#22209)" data-url="https://github.com/ggml-org/llama.cpp" style="animation-delay:0.67s">
+          <circle cx="281.6" cy="98.9" r="15" class="orbit-node"/>
+          <text x="281.6" y="75.9" text-anchor="middle" class="orbit-label">llama.cpp</text>
+          <text x="281.6" y="103.9" text-anchor="middle" class="orbit-count">3</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="2" tabindex="0" data-name="PyTorch" data-count="1" data-detail="NaN clamp fix (#172200)" data-url="https://github.com/pytorch/pytorch" style="animation-delay:0.79s">
+          <circle cx="306.7" cy="208.9" r="11" class="orbit-node"/>
+          <text x="306.7" y="234.9" text-anchor="middle" class="orbit-label">PyTorch</text>
+          <text x="306.7" y="213.9" text-anchor="middle" class="orbit-count">1</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="3" tabindex="0" data-name="OpenSRE" data-count="3" data-detail="Unit tests &amp; validation (#852, #917) · Tempo service tests (#882)" data-url="https://github.com/Tracer-Cloud/opensre" style="animation-delay:0.91s">
+          <circle cx="236.4" cy="297.1" r="15" class="orbit-node"/>
+          <text x="236.4" y="323.1" text-anchor="middle" class="orbit-label">OpenSRE</text>
+          <text x="236.4" y="302.1" text-anchor="middle" class="orbit-count">3</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="4" tabindex="0" data-name="alexandria3k" data-count="1" data-detail="O(n)→O(1) lookup (#63)" data-url="https://github.com/dspinellis/alexandria3k" style="animation-delay:1.03s">
+          <circle cx="123.6" cy="297.1" r="11" class="orbit-node"/>
+          <text x="123.6" y="323.1" text-anchor="middle" class="orbit-label">alexandria3k</text>
+          <text x="123.6" y="302.1" text-anchor="middle" class="orbit-count">1</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="5" tabindex="0" data-name="SciPy" data-count="1" data-detail="Gauss-Jacobi docs (#23129)" data-url="https://github.com/scipy/scipy" style="animation-delay:1.15s">
+          <circle cx="53.3" cy="208.9" r="11" class="orbit-node"/>
+          <text x="53.3" y="234.9" text-anchor="middle" class="orbit-label">SciPy</text>
+          <text x="53.3" y="213.9" text-anchor="middle" class="orbit-count">1</text>
+        </g>
+        <g class="orbit-node-group" data-spoke="6" tabindex="0" data-name="strif" data-count="1" data-detail="ensure_str &amp; ensure_bytes utilities (#10; incorporated upstream via #14, v3.2.0)" data-url="https://github.com/jlevy/strif" style="animation-delay:1.27s">
+          <circle cx="78.4" cy="98.9" r="11" class="orbit-node"/>
+          <text x="78.4" y="75.9" text-anchor="middle" class="orbit-label">strif</text>
+          <text x="78.4" y="103.9" text-anchor="middle" class="orbit-count">1</text>
+        </g>
+      </svg>
+      <div class="oss-caption" id="oss-caption"><strong>llama.cpp</strong> — Cooperative softmax register cache (60% less VRAM traffic, #28982) · Concat row-level memcpy (83–133× speedup, #24575) · SIMD vector kernel (#22209)</div>
+      <div class="oss-hint">13 patches across 7 repositories · hover or focus any node</div>
+    </div>
+    <div class="oss-pr-links" aria-label="Open-source pull requests">
+      <span><a href="https://github.com/apple/coreai-models">Apple</a> <a href="https://github.com/apple/coreai-models/pull/421">#421</a> <a href="https://github.com/apple/coreai-models/pull/483">#483</a> <a href="https://github.com/apple/coreai-models/pull/496">#496</a></span>
+      <span><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> <a href="https://github.com/ggml-org/llama.cpp/pull/28982">#28982</a> <a href="https://github.com/ggml-org/llama.cpp/pull/24575">#24575</a> <a href="https://github.com/ggml-org/llama.cpp/pull/22209">#22209</a></span>
+      <span><a href="https://github.com/pytorch/pytorch">PyTorch</a> <a href="https://github.com/pytorch/pytorch/pull/172200">#172200</a></span>
+      <span><a href="https://github.com/Tracer-Cloud/opensre">OpenSRE</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/852">#852</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/917">#917</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/882">#882</a></span>
+      <span><a href="https://github.com/dspinellis/alexandria3k">alexandria3k</a> <a href="https://github.com/dspinellis/alexandria3k/pull/63">#63</a></span>
+      <span><a href="https://github.com/scipy/scipy">SciPy</a> <a href="https://github.com/scipy/scipy/pull/23129">#23129</a></span>
+      <span><a href="https://github.com/jlevy/strif">strif</a> <a href="https://github.com/jlevy/strif/pull/10">#10</a></span>
+    </div>
+  </section>
+
   <!-- RESEARCH -->
-  <section id="research" style="margin-top:40px">
+  <section id="research">
     <div class="hunk"><span class="content">Research</span></div>
     <div class="logline">
       <span class="content">
@@ -1029,6 +1408,7 @@
 
   
   
+
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="hunk"><span class="content">Experience</span></div>
@@ -1104,73 +1484,6 @@
     </div>
   </section>
 
-  <!-- OPEN SOURCE -->
-  <section id="oss" class="hoverable">
-    <div class="hunk"><span class="content">Open Source</span></div>
-    <div class="logline" style="margin-bottom:1.1rem;"><span class="content" style="color:var(--ink-soft);font-size:0.88rem;font-style:italic;">&ldquo;If you&rsquo;ve ever run Ollama on CPU or CUDA, congratulations: you&rsquo;re running my code.&rdquo;</span></div>
-    <div class="oss-graph-wrap" id="oss-graph-wrap">
-      <svg class="oss-graph" viewBox="0 0 360 360" role="img" aria-label="Diagram of open-source repositories Kartik has contributed patches to">
-        <circle cx="180" cy="180" r="130" class="orbit-ring" fill="none"/>
-        <line class="orbit-line" x1="180" y1="180" x2="180.0" y2="50.0" pathLength="1" style="animation-delay:0.05s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="281.6" y2="98.9" pathLength="1" style="animation-delay:0.18s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="306.7" y2="208.9" pathLength="1" style="animation-delay:0.31s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="236.4" y2="297.1" pathLength="1" style="animation-delay:0.44s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="123.6" y2="297.1" pathLength="1" style="animation-delay:0.57s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="53.3" y2="208.9" pathLength="1" style="animation-delay:0.70s"/>
-        <line class="orbit-line" x1="180" y1="180" x2="78.4" y2="98.9" pathLength="1" style="animation-delay:0.83s"/>
-        <g class="orbit-center">
-          <circle cx="180" cy="180" r="16"/>
-          <text x="180" y="184" text-anchor="middle" class="orbit-center-label">KS</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="Apple / coreai-models" data-count="3" data-detail="RNG consolidation into CoreAIShared (#421) · DiffusionGemma FP32 RoPE buffer (#483) · SmolLM3 export configs (#496)" data-url="https://github.com/apple/coreai-models" style="animation-delay:0.55s">
-          <circle cx="180.0" cy="50.0" r="15" class="orbit-node"/>
-          <text x="180.0" y="27.0" text-anchor="middle" class="orbit-label">Apple</text>
-          <text x="180.0" y="55.0" text-anchor="middle" class="orbit-count">3</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="llama.cpp" data-count="3" data-detail="Cooperative softmax register cache (60% less VRAM traffic, #28982) · Concat row-level memcpy (83–133× speedup, #24575) · SIMD vector kernel (#22209)" data-url="https://github.com/ggml-org/llama.cpp" style="animation-delay:0.67s">
-          <circle cx="281.6" cy="98.9" r="15" class="orbit-node"/>
-          <text x="281.6" y="75.9" text-anchor="middle" class="orbit-label">llama.cpp</text>
-          <text x="281.6" y="103.9" text-anchor="middle" class="orbit-count">3</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="PyTorch" data-count="1" data-detail="NaN clamp fix (#172200)" data-url="https://github.com/pytorch/pytorch" style="animation-delay:0.79s">
-          <circle cx="306.7" cy="208.9" r="11" class="orbit-node"/>
-          <text x="306.7" y="234.9" text-anchor="middle" class="orbit-label">PyTorch</text>
-          <text x="306.7" y="213.9" text-anchor="middle" class="orbit-count">1</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="OpenSRE" data-count="3" data-detail="Unit tests &amp; validation (#852, #917) · Tempo service tests (#882)" data-url="https://github.com/Tracer-Cloud/opensre" style="animation-delay:0.91s">
-          <circle cx="236.4" cy="297.1" r="15" class="orbit-node"/>
-          <text x="236.4" y="323.1" text-anchor="middle" class="orbit-label">OpenSRE</text>
-          <text x="236.4" y="302.1" text-anchor="middle" class="orbit-count">3</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="alexandria3k" data-count="1" data-detail="O(n)→O(1) lookup (#63)" data-url="https://github.com/dspinellis/alexandria3k" style="animation-delay:1.03s">
-          <circle cx="123.6" cy="297.1" r="11" class="orbit-node"/>
-          <text x="123.6" y="323.1" text-anchor="middle" class="orbit-label">alexandria3k</text>
-          <text x="123.6" y="302.1" text-anchor="middle" class="orbit-count">1</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="SciPy" data-count="1" data-detail="Gauss-Jacobi docs (#23129)" data-url="https://github.com/scipy/scipy" style="animation-delay:1.15s">
-          <circle cx="53.3" cy="208.9" r="11" class="orbit-node"/>
-          <text x="53.3" y="234.9" text-anchor="middle" class="orbit-label">SciPy</text>
-          <text x="53.3" y="213.9" text-anchor="middle" class="orbit-count">1</text>
-        </g>
-        <g class="orbit-node-group" tabindex="0" data-name="strif" data-count="1" data-detail="ensure_str &amp; ensure_bytes utilities (#10; incorporated upstream via #14, v3.2.0)" data-url="https://github.com/jlevy/strif" style="animation-delay:1.27s">
-          <circle cx="78.4" cy="98.9" r="11" class="orbit-node"/>
-          <text x="78.4" y="75.9" text-anchor="middle" class="orbit-label">strif</text>
-          <text x="78.4" y="103.9" text-anchor="middle" class="orbit-count">1</text>
-        </g>
-      </svg>
-      <div class="oss-caption" id="oss-caption">hover or focus a node — 13 patches across 7 repositories</div>
-    </div>
-    <div class="oss-pr-links" aria-label="Open-source pull requests">
-      <span><a href="https://github.com/apple/coreai-models">Apple</a> <a href="https://github.com/apple/coreai-models/pull/421">#421</a> <a href="https://github.com/apple/coreai-models/pull/483">#483</a> <a href="https://github.com/apple/coreai-models/pull/496">#496</a></span>
-      <span><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> <a href="https://github.com/ggml-org/llama.cpp/pull/28982">#28982</a> <a href="https://github.com/ggml-org/llama.cpp/pull/24575">#24575</a> <a href="https://github.com/ggml-org/llama.cpp/pull/22209">#22209</a></span>
-      <span><a href="https://github.com/pytorch/pytorch">PyTorch</a> <a href="https://github.com/pytorch/pytorch/pull/172200">#172200</a></span>
-      <span><a href="https://github.com/Tracer-Cloud/opensre">OpenSRE</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/852">#852</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/917">#917</a> <a href="https://github.com/Tracer-Cloud/opensre/pull/882">#882</a></span>
-      <span><a href="https://github.com/dspinellis/alexandria3k">alexandria3k</a> <a href="https://github.com/dspinellis/alexandria3k/pull/63">#63</a></span>
-      <span><a href="https://github.com/scipy/scipy">SciPy</a> <a href="https://github.com/scipy/scipy/pull/23129">#23129</a></span>
-      <span><a href="https://github.com/jlevy/strif">strif</a> <a href="https://github.com/jlevy/strif/pull/10">#10</a></span>
-    </div>
-  </section>
-
   <!-- PROJECTS -->
   <section id="projects">
     <div class="hunk"><span class="content">Projects<span class="proj-index-line">01–15</span></span></div>
@@ -1178,8 +1491,8 @@
     <div class="proj-grid">
       <a class="proj-tile" href="https://github.com/sirohikartik/tinygpt"
          data-name="tinyGPT" data-anim="nodes"
-         data-tag="Systems · C++ · SIMD · OpenMP"
-         data-desc="A 30M-parameter GPT language model built from scratch in pure C++ with custom KV caching, manual SIMD (ARM NEON & SSE) vector intrinsics, and OpenMP multi-threaded parallelization. Delivers ~121 tokens/sec on Apple M1 with zero Python runtime dependency at inference."
+         data-tag="Systems · C++ · BLAS · SIMD · Metal · OpenMP"
+         data-desc="A 30M-parameter GPT language model built from scratch in pure C++ with custom KV caching, manual SIMD (ARM NEON & SSE), OpenMP, BLAS acceleration, and a custom Apple Metal GPU backend. Reaches 422+ tok/s peak (2.4 ms decode, 8.3 ms TTFT) on Apple M1 CPU vs 24.0 tok/s custom Metal and 11.5 tok/s PyTorch MPS."
          style="--cat:var(--cat-systems); --tile-index:0;">
         <div class="tile-canvas-wrap"><canvas></canvas></div>
         <span class="tile-name">tinyGPT<span class="arrow">↗</span></span>
@@ -1314,7 +1627,7 @@
           <li class="blog-item">
             <div class="blog-item-main">
               <a class="blog-title-link" href="https://medium.com/@kartik.orion.dev/from-44-gflop-s-to-376-gflop-s-learning-gpu-performance-through-matmul-a88bcf2b7092" target="_blank" rel="noopener">From 44 GFLOP/s to 376 GFLOP/s: Learning GPU Performance Through MatMul ↗</a>
-              <span class="blog-item-meta">Sep 2026 · Research</span>
+              <span class="blog-item-meta">Sep 2026 · Performance</span>
             </div>
             <div class="blog-item-desc">Notes on writing and tuning CUDA matrix multiplication kernels, from 44 to 376 GFLOP/s.</div>
           </li>
@@ -1352,7 +1665,11 @@
   </section>
 
   <footer>
-    <span class="eof">Kartik Sirohi</span>
+    <span class="eof">
+      <span>Kartik Sirohi</span>
+      <svg class="bolt-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.8L5.2 13.1h5.9L9.8 22.2 18.8 10.6h-6l.8-8.8z" fill="#FFD814"/></svg>
+      <span class="perf-sig" id="perf-sig" title="Measured live via PerformanceNavigationTiming API"></span>
+    </span>
     <span class="flinks">
       <a href="mailto:kartik.orion.dev@gmail.com">email</a>
       <a href="https://github.com/sirohikartik">github</a>
@@ -1780,7 +2097,9 @@
   var wrap=document.getElementById('oss-graph-wrap');
   var cap=document.getElementById('oss-caption');
   if(!wrap||!cap) return;
-  var def=cap.textContent;
+  var nodes=Array.prototype.slice.call(wrap.querySelectorAll('.orbit-node-group'));
+  var lines=Array.prototype.slice.call(wrap.querySelectorAll('.orbit-line'));
+  var defaultNode=wrap.querySelector('.orbit-node-group.is-active') || nodes[1] || nodes[0];
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!rm&&'IntersectionObserver' in window){
     var gio=new IntersectionObserver(function(entries){
@@ -1788,18 +2107,28 @@
     },{threshold:0.3});
     gio.observe(wrap);
   } else { wrap.classList.add('in-view'); }
-  document.querySelectorAll('.orbit-node-group').forEach(function(n){
+
+  function activateNode(target){
+    var spoke = target ? target.getAttribute('data-spoke') : null;
+    nodes.forEach(function(el){ el.classList.toggle('is-active', el === target); });
+    lines.forEach(function(ln){ ln.classList.toggle('is-active', ln.getAttribute('data-spoke') === spoke); });
+    if(target){
+      cap.innerHTML='<strong>'+target.dataset.name+'</strong> — '+target.dataset.detail;
+    }
+  }
+  activateNode(defaultNode);
+
+  nodes.forEach(function(n){
     n.setAttribute('role','link');
     n.setAttribute('aria-label',n.dataset.name+' — '+n.dataset.detail);
-    n.addEventListener('mouseenter',function(){cap.innerHTML='<strong>'+n.dataset.name+'</strong> — '+n.dataset.detail;});
-    n.addEventListener('focus',function(){cap.innerHTML='<strong>'+n.dataset.name+'</strong> — '+n.dataset.detail;});
-    n.addEventListener('mouseleave',function(){cap.textContent=def;});
-    n.addEventListener('blur',function(){cap.textContent=def;});
+    n.addEventListener('mouseenter',function(){activateNode(n);});
+    n.addEventListener('focus',function(){activateNode(n);});
+    n.addEventListener('mouseleave',function(){activateNode(defaultNode);});
+    n.addEventListener('blur',function(){activateNode(defaultNode);});
     n.addEventListener('click',function(){window.open(n.dataset.url,'_blank');});
     n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.open(n.dataset.url,'_blank');}});
   });
 })();
-
 
 /* ==================== MOBILE THUMBNAIL TAP-TO-OPEN ==================== */
 (function(){
@@ -1941,7 +2270,7 @@
       ctx.fillStyle = P.faint;
       ctx.fillText('fwd pass', 5, h - 5);
       ctx.fillStyle = P.blue;
-      ctx.fillText('121 tok/s', w - 48, h - 5);
+      ctx.fillText('422+ tok/s', w - 54, h - 5);
       ctx.fillStyle = 'rgba(107,174,239,0.6)';
       ctx.fillText('KV 88%', w - 38, 12);
     },
@@ -2988,6 +3317,535 @@
     });
   });
 
+})();
+
+/* ==================== PROCEDURAL REAL SVG THUNDER (SPLIT + IGNITION + SCROLL) ==================== */
+(function(){
+  var stage = document.getElementById('thunder-stage');
+  var intro = document.getElementById('thunder-intro');
+  var introFlash = document.getElementById('thunder-intro-flash');
+  var scrollFlash = document.getElementById('thunder-scroll-flash');
+  if(!stage) return;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){
+    document.documentElement.classList.add('site-reveal', 'intro-done');
+    return;
+  }
+
+  var svgNS = 'http://www.w3.org/2000/svg';
+
+  function syncViewBox(){
+    stage.setAttribute('viewBox', '0 0 ' + window.innerWidth + ' ' + window.innerHeight);
+  }
+  syncViewBox();
+  window.addEventListener('resize', syncViewBox, { passive: true });
+
+  // Recursive midpoint-displacement fractal lightning polyline generator
+  function genPoints(x1, y1, x2, y2, disp, depth){
+    if(depth <= 0) return [[x1, y1], [x2, y2]];
+    var mx = (x1 + x2) * 0.5;
+    var my = (y1 + y2) * 0.5;
+    var dx = x2 - x1, dy = y2 - y1;
+    var len = Math.hypot(dx, dy) || 1;
+    // Perpendicular displacement for authentic sharp lightning kinks
+    var nx = -dy / len, ny = dx / len;
+    var offset = (Math.random() - 0.5) * 2 * disp;
+    mx += nx * offset;
+    my += ny * offset;
+    var left = genPoints(x1, y1, mx, my, disp * 0.55, depth - 1);
+    var right = genPoints(mx, my, x2, y2, disp * 0.55, depth - 1);
+    return left.slice(0, -1).concat(right);
+  }
+
+  function ptsToD(pts){
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for(var i = 1; i < pts.length; i++){
+      d += ' L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+    }
+    return d;
+  }
+
+  function addLayeredStroke(group, d, width, delaySec, zipDurSec){
+    // 1. Tight electric amber-gold corona (crisp, not bloated)
+    var pGlow = document.createElementNS(svgNS, 'path');
+    pGlow.setAttribute('d', d);
+    pGlow.setAttribute('pathLength', '1');
+    pGlow.setAttribute('class', 'bolt-path');
+    pGlow.setAttribute('stroke', '#FF9900');
+    pGlow.setAttribute('stroke-width', (width * 2.3).toFixed(2));
+    pGlow.setAttribute('stroke-opacity', '0.42');
+    pGlow.setAttribute('filter', 'url(#thunder-glow)');
+    pGlow.style.setProperty('--zip-dur', zipDurSec + 's');
+    pGlow.style.setProperty('--zip-delay', delaySec + 's');
+    group.appendChild(pGlow);
+
+    // 2. Crisp Pikachu-yellow plasma sheath
+    var pMid = document.createElementNS(svgNS, 'path');
+    pMid.setAttribute('d', d);
+    pMid.setAttribute('pathLength', '1');
+    pMid.setAttribute('class', 'bolt-path');
+    pMid.setAttribute('stroke', '#FFD919');
+    pMid.setAttribute('stroke-width', (width * 1.35).toFixed(2));
+    pMid.setAttribute('stroke-opacity', '0.92');
+    pMid.style.setProperty('--zip-dur', zipDurSec + 's');
+    pMid.style.setProperty('--zip-delay', delaySec + 's');
+    group.appendChild(pMid);
+
+    // 3. Razor-thin sunlit-yellow filament core
+    var pCore = document.createElementNS(svgNS, 'path');
+    pCore.setAttribute('d', d);
+    pCore.setAttribute('pathLength', '1');
+    pCore.setAttribute('class', 'bolt-path');
+    pCore.setAttribute('stroke', '#FFF176');
+    pCore.setAttribute('stroke-width', (width * 0.72).toFixed(2));
+    pCore.style.setProperty('--zip-dur', zipDurSec + 's');
+    pCore.style.setProperty('--zip-delay', delaySec + 's');
+    group.appendChild(pCore);
+  }
+
+  function flashEdge(xPx, yPx, strength){
+    if(!scrollFlash) return;
+    var pctX = Math.max(0, Math.min(100, (xPx / window.innerWidth) * 100));
+    var pctY = Math.max(0, Math.min(100, (yPx / window.innerHeight) * 100));
+    scrollFlash.style.background =
+      'radial-gradient(ellipse 38% 55% at ' + pctX.toFixed(1) + '% ' + pctY.toFixed(1) + '%, ' +
+      'rgba(255,224,46,' + (0.24 * strength).toFixed(2) + '), ' +
+      'rgba(255,152,0,' + (0.09 * strength).toFixed(2) + ') 45%, rgba(0,0,0,0) 75%)';
+    scrollFlash.style.animation = 'none';
+    void scrollFlash.offsetWidth;
+    scrollFlash.style.animation = 'sheetFlash 0.34s ease-out forwards';
+  }
+
+  function spawnStrike(opts){
+    var x1 = opts.x1, y1 = opts.y1, x2 = opts.x2, y2 = opts.y2;
+    var disp = opts.disp || 68;
+    var branches = opts.branches || 3;
+    var trunkW = opts.width || 2.1;
+    var lifeMs = opts.lifeMs || 380;
+    var zipDur = opts.zipDur || 0.085;
+
+    var g = document.createElementNS(svgNS, 'g');
+    g.setAttribute('class', 'bolt-group');
+    g.style.setProperty('--life-dur', (lifeMs / 1000).toFixed(2) + 's');
+
+    // Main crooked trunk (reuse precomputed jagged crack when tearing the curtains)
+    var trunkPts = opts.pts || genPoints(x1, y1, x2, y2, disp, 6);
+    addLayeredStroke(g, ptsToD(trunkPts), trunkW, 0, zipDur);
+
+    // Sharp branching forks peeling off the main trunk in its direction of travel
+    var dirY = (y2 >= y1) ? 1 : -1;
+    for(var b = 0; b < branches; b++){
+      var idx = Math.floor(trunkPts.length * (0.18 + Math.random() * 0.56));
+      var origin = trunkPts[Math.min(trunkPts.length - 2, Math.max(2, idx))];
+      var dir = (b % 2 === 0 ? 1 : -1) * (Math.random() > 0.25 ? 1 : -1);
+      var reachY = (y2 - origin[1]) * (0.32 + Math.random() * 0.42);
+      var reachX = dir * (48 + Math.random() * 115);
+      var bx2 = origin[0] + reachX;
+      var by2 = origin[1] + dirY * Math.max(36, Math.abs(reachY));
+      var bPts = genPoints(origin[0], origin[1], bx2, by2, disp * 0.46, 5);
+      var fracDelay = (idx / trunkPts.length) * zipDur;
+      addLayeredStroke(g, ptsToD(bPts), trunkW * 0.52, fracDelay, zipDur * 0.78);
+
+      // Occasional crisp sub-twig fork
+      if(opts.subTwigs && b < 2){
+        var sOrigin = bPts[Math.floor(bPts.length * 0.45)];
+        var sbPts = genPoints(
+          sOrigin[0], sOrigin[1],
+          sOrigin[0] + dir * (28 + Math.random() * 55),
+          sOrigin[1] + dirY * (32 + Math.random() * 58),
+          disp * 0.24, 3
+        );
+        addLayeredStroke(g, ptsToD(sbPts), trunkW * 0.32, fracDelay + 0.03, zipDur * 0.65);
+      }
+    }
+
+    stage.appendChild(g);
+    setTimeout(function(){
+      if(g.parentNode) g.parentNode.removeChild(g);
+    }, lifeMs + 120);
+  }
+
+  // Generate strictly y-monotonic jagged lightning polyline so left/right curtain clip-paths interlock cleanly
+  function genCrackPoints(x1, y1, x2, y2, disp, depth){
+    if(depth <= 0) return [[x1, y1], [x2, y2]];
+    var mx = (x1 + x2) * 0.5 + (Math.random() - 0.5) * 2 * disp;
+    var spanY = y2 - y1;
+    var my = (y1 + y2) * 0.5 + (Math.random() - 0.5) * Math.min(spanY * 0.24, 18);
+    my = Math.max(y1 + 2, Math.min(y2 - 2, my));
+    var left = genCrackPoints(x1, y1, mx, my, disp * 0.56, depth - 1);
+    var right = genCrackPoints(mx, my, x2, y2, disp * 0.56, depth - 1);
+    return left.slice(0, -1).concat(right);
+  }
+
+  function addStaticEdgeBolt(svgEl, d, width){
+    var layers = [
+      { stroke: '#FF9900', w: width * 2.1, op: '0.45' },
+      { stroke: '#FFD919', w: width * 1.3, op: '0.92' },
+      { stroke: '#FFF176', w: width * 0.72, op: '1' }
+    ];
+    for(var i = 0; i < layers.length; i++){
+      var p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', layers[i].stroke);
+      p.setAttribute('stroke-width', layers[i].w.toFixed(2));
+      p.setAttribute('stroke-opacity', layers[i].op);
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('stroke-linejoin', 'miter');
+      p.setAttribute('stroke-miterlimit', '4');
+      svgEl.appendChild(p);
+    }
+  }
+
+  var curtainBlackL = document.getElementById('curtain-black-left');
+  var curtainBlackR = document.getElementById('curtain-black-right');
+  var curtainSvgL = document.getElementById('curtain-svg-left');
+  var curtainSvgR = document.getElementById('curtain-svg-right');
+  var crackPts = null;
+  var crackPrepared = false;
+
+  function ensureCrackReady(){
+    if(crackPrepared || !intro) return crackPts;
+    crackPrepared = true;
+    var w = window.innerWidth, h = window.innerHeight;
+    var cx = w * 0.5;
+    var disp = Math.min(78, w * 0.09);
+    var topX = cx + (Math.random() - 0.5) * Math.min(44, w * 0.05);
+    var botX = cx + (Math.random() - 0.5) * Math.min(54, w * 0.06);
+    crackPts = genCrackPoints(topX, 0, botX, h, disp, 6);
+    // Clamp interior peaks well inside viewport so 72% translation clears all teeth cleanly
+    var minX = w * 0.34, maxX = w * 0.66;
+    for(var i = 0; i < crackPts.length; i++){
+      crackPts[i][0] = Math.max(minX, Math.min(maxX, crackPts[i][0]));
+    }
+    crackPts[0][1] = 0;
+    crackPts[crackPts.length - 1][1] = h;
+
+    // Interlocking jagged clip-paths for left and right black curtains
+    var seamCoords = [];
+    for(var j = 0; j < crackPts.length; j++){
+      var px = ((crackPts[j][0] / w) * 100).toFixed(2) + '%';
+      var py = ((crackPts[j][1] / h) * 100).toFixed(2) + '%';
+      seamCoords.push(px + ' ' + py);
+    }
+    if(curtainBlackL){
+      curtainBlackL.style.clipPath = 'polygon(0% 0%, ' + seamCoords.join(', ') + ', 0% 100%)';
+    }
+    if(curtainBlackR){
+      curtainBlackR.style.clipPath = 'polygon(' + seamCoords.join(', ') + ', 100% 100%, 100% 0%)';
+    }
+
+    // Draw blazing yellow jagged lightning edges + side energy spurs onto each sliding wing
+    var seamD = ptsToD(crackPts);
+    var wings = [
+      { svg: curtainSvgL, dir: -1 },
+      { svg: curtainSvgR, dir: 1 }
+    ];
+    for(var k = 0; k < wings.length; k++){
+      var svgEl = wings[k].svg;
+      var dir = wings[k].dir;
+      if(!svgEl) continue;
+      svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svgEl.innerHTML = '';
+      addStaticEdgeBolt(svgEl, seamD, 1.4);
+      // 3 crisp crackling spurs peeling off the torn lightning border onto each curtain wing
+      for(var s = 0; s < 3; s++){
+        var sIdx = Math.floor(crackPts.length * (0.2 + s * 0.27 + Math.random() * 0.08));
+        var orig = crackPts[Math.min(crackPts.length - 2, Math.max(2, sIdx))];
+        var sx2 = orig[0] + dir * (38 + Math.random() * 72);
+        var sy2 = orig[1] + (32 + Math.random() * 68);
+        var spurPts = genPoints(orig[0], orig[1], sx2, sy2, 18, 4);
+        addStaticEdgeBolt(svgEl, ptsToD(spurPts), 0.75);
+      }
+    }
+    return crackPts;
+  }
+
+  // Expose helper so clicking the hero lightning emblem also triggers a real SVG strike
+  function fireEdgeStrike(preferSide){
+    var w = window.innerWidth, h = window.innerHeight;
+    var margin = Math.max(0, (w - 760) * 0.5);
+    var side = preferSide || (Math.random() < 0.5 ? -1 : 1);
+    var x1, x2;
+    if(margin >= 90){
+      // Strike cleanly within the outer dramatic dark flank
+      var band = Math.min(margin * 0.85, 250);
+      x1 = side < 0 ? (24 + Math.random() * (band - 30)) : (w - 24 - Math.random() * (band - 30));
+      x2 = x1 + (Math.random() - 0.5) * Math.min(130, band * 0.7);
+    } else {
+      // Narrow screen: fast edge strike hugging outer 12%
+      x1 = side < 0 ? (10 + Math.random() * 34) : (w - 10 - Math.random() * 34);
+      x2 = x1 + (side < 0 ? 18 : -18) + (Math.random() - 0.5) * 28;
+    }
+    var y1 = -12;
+    var y2 = h * (0.62 + Math.random() * 0.42);
+    spawnStrike({
+      x1: x1, y1: y1, x2: x2, y2: y2,
+      disp: margin >= 90 ? 54 : 30,
+      branches: 2 + Math.floor(Math.random() * 3),
+      width: 1.25,
+      lifeMs: 340,
+      zipDur: 0.075,
+      subTwigs: false
+    });
+    flashEdge(x1, h * 0.35, 0.85);
+  }
+
+  // ---- 1. OPENING: Pikachu appears -> induces yellow lightning -> tears screen open -> Portfolio emerges ----
+  var introFinished = false;
+  var introTimers = [];
+  var heroBoltEl = document.getElementById('bolt-surge-btn');
+  var pfpFrameEl = document.querySelector('.frame');
+  var pikaChargeEl = document.getElementById('pika-charge');
+  var pikaGifEl = document.getElementById('pika-gif');
+
+  function scheduleIntro(fn, ms){
+    var id = setTimeout(function(){
+      if(!introFinished) fn();
+    }, ms);
+    introTimers.push(id);
+    return id;
+  }
+
+  function clearIntroTimers(){
+    for(var i = 0; i < introTimers.length; i++) clearTimeout(introTimers[i]);
+    introTimers.length = 0;
+  }
+
+  function firePikaArc(angleRad, distFactor, width, lifeMs){
+    var w = window.innerWidth, h = window.innerHeight;
+    var cx = w * 0.5, cy = h * 0.5;
+    var r0 = Math.min(w, h) * 0.06;
+    var r1 = Math.max(w, h) * distFactor;
+    spawnStrike({
+      x1: cx + Math.cos(angleRad) * r0,
+      y1: cy + Math.sin(angleRad) * r0,
+      x2: cx + Math.cos(angleRad) * r1,
+      y2: cy + Math.sin(angleRad) * r1,
+      disp: Math.min(54, r1 * 0.14),
+      branches: 1,
+      width: width,
+      lifeMs: lifeMs,
+      zipDur: 0.055,
+      subTwigs: false
+    });
+  }
+
+  function finishIntro(){
+    if(introFinished) return;
+    introFinished = true;
+    clearIntroTimers();
+    if(pikaChargeEl) pikaChargeEl.classList.add('is-gone');
+    ensureCrackReady();
+    if(intro) intro.classList.add('is-split');
+    document.documentElement.classList.add('site-reveal');
+
+    // More thunder as the portfolio emerges: ignition strike into ⚡ -> arc into Pikachu + outer flank bolt!
+    var w = window.innerWidth;
+    if(heroBoltEl){
+      var br = heroBoltEl.getBoundingClientRect();
+      var bx = br.left + br.width * 0.5;
+      var by = br.top + br.height * 0.5;
+      spawnStrike({
+        x1: bx + (Math.random() - 0.5) * 40,
+        y1: -14,
+        x2: bx,
+        y2: by,
+        disp: 26,
+        branches: 2,
+        width: 1.35,
+        lifeMs: 380,
+        zipDur: 0.06,
+        subTwigs: false
+      });
+
+      setTimeout(function(){
+        heroBoltEl.classList.add('is-spark');
+        setTimeout(function(){ heroBoltEl.classList.remove('is-spark'); }, 440);
+      }, 45);
+
+      if(pfpFrameEl && w >= 420){
+        var fr = pfpFrameEl.getBoundingClientRect();
+        var fx = fr.left + fr.width * 0.25;
+        var fy = fr.top + fr.height * 0.48;
+        setTimeout(function(){
+          spawnStrike({
+            x1: bx,
+            y1: by,
+            x2: fx,
+            y2: fy,
+            disp: 22,
+            branches: 1,
+            width: 1.05,
+            lifeMs: 300,
+            zipDur: 0.05,
+            subTwigs: false
+          });
+          pfpFrameEl.classList.add('is-charged');
+          setTimeout(function(){ pfpFrameEl.classList.remove('is-charged'); }, 650);
+        }, 55);
+      }
+    }
+
+    // Companion flank thunderbolt crackling down the outer edge as the portfolio emerges
+    setTimeout(function(){ fireEdgeStrike(Math.random() < 0.5 ? -1 : 1); }, 110);
+
+    setTimeout(function(){
+      document.documentElement.classList.add('intro-done');
+      stage.style.zIndex = '220';
+      if(intro && intro.parentNode) intro.parentNode.removeChild(intro);
+    }, 740);
+  }
+
+  if(intro){
+    // Allow instant skip on click, Escape, or Space
+    intro.addEventListener('click', finishIntro);
+    document.addEventListener('keydown', function onIntroKey(e){
+      if(e.key === 'Escape' || e.key === ' '){
+        if(e.key === ' ') e.preventDefault();
+        finishIntro();
+        document.removeEventListener('keydown', onIntroKey);
+      }
+    });
+
+    var seqStarted = false;
+    function pulseIntroFlash(strength, durSec){
+      if(!introFlash) return;
+      introFlash.style.background =
+        'radial-gradient(ellipse 56% 85% at 50% 50%, rgba(255,222,42,' + (0.36 * strength).toFixed(2) +
+        '), rgba(255,152,0,' + (0.14 * strength).toFixed(2) + ') 48%, rgba(0,0,0,0) 76%)';
+      introFlash.style.animation = 'none';
+      void introFlash.offsetWidth;
+      introFlash.style.animation = 'sheetFlash ' + durSec + 's ease-out forwards';
+    }
+
+    function runPikaIntro(){
+      if(seqStarted || introFinished) return;
+      seqStarted = true;
+
+      // 1. Pikachu appears immediately and charges up Volt Tackle
+      requestAnimationFrame(function(){
+        if(pikaChargeEl && !introFinished) pikaChargeEl.classList.add('is-visible');
+      });
+
+      // 2. 460ms: Pikachu begins inducing crackling yellow arcs outward
+      scheduleIntro(function(){
+        firePikaArc(-Math.PI * 0.78, 0.34, 1.0, 250);
+        firePikaArc(Math.PI * 0.18, 0.36, 0.95, 250);
+        pulseIntroFlash(0.45, 0.24);
+      }, 460);
+
+      // 3. 680ms: Charge intensifies — Pikachu lunges & sparks jump wider
+      scheduleIntro(function(){
+        if(pikaChargeEl) pikaChargeEl.classList.add('is-surge');
+        firePikaArc(-Math.PI * 0.22, 0.44, 1.2, 260);
+        firePikaArc(Math.PI * 0.76, 0.42, 1.15, 260);
+        pulseIntroFlash(0.7, 0.24);
+      }, 680);
+
+      // 4. 840ms: Full Thunderbolt discharge — massive center fault line + radial burst!
+      scheduleIntro(function(){
+        var w = window.innerWidth, h = window.innerHeight;
+        var pts = ensureCrackReady();
+        pulseIntroFlash(1.0, 0.52);
+        if(pikaChargeEl) pikaChargeEl.classList.add('is-gone');
+
+        spawnStrike({
+          x1: pts[0][0],
+          y1: 0,
+          x2: pts[pts.length - 1][0],
+          y2: h,
+          pts: pts,
+          disp: Math.min(78, w * 0.09),
+          branches: 6,
+          width: 1.9,
+          lifeMs: 500,
+          zipDur: 0.075,
+          subTwigs: true
+        });
+        firePikaArc(-Math.PI * 0.92, 0.55, 1.3, 320);
+        firePikaArc(Math.PI * 0.06, 0.55, 1.3, 320);
+      }, 840);
+
+      // 5. 970ms: Jagged yellow lightning wings rip the screen open -> Portfolio emerges!
+      scheduleIntro(finishIntro, 970);
+    }
+
+    // Start immediately once GIF is decoded, with a 450ms failsafe so slow networks never stall
+    if(!pikaGifEl || (pikaGifEl.complete && pikaGifEl.naturalWidth > 0)){
+      runPikaIntro();
+    } else {
+      pikaGifEl.addEventListener('load', runPikaIntro, { once: true });
+      pikaGifEl.addEventListener('error', runPikaIntro, { once: true });
+      setTimeout(runPikaIntro, 450);
+    }
+  } else {
+    document.documentElement.classList.add('site-reveal', 'intro-done');
+  }
+
+  // ---- 2. RANDOM FAST & FLASHY SVG THUNDERBOLTS WHILE SCROLLING (MAX 2 STRIKES) ----
+  var lastScrollY = window.scrollY || 0;
+  var scrollAccum = 0;
+  var scrollStrikes = 0;
+  var maxScrollStrikes = 2;
+  var firstSide = Math.random() < 0.5 ? -1 : 1;
+  var nextThreshold = 420 + Math.random() * 280;
+  var lastStrikeAt = 0;
+
+  function onScrollThunder(){
+    if(!introFinished || scrollStrikes >= maxScrollStrikes) return;
+    var curY = window.scrollY || 0;
+    scrollAccum += Math.abs(curY - lastScrollY);
+    lastScrollY = curY;
+
+    var now = performance.now();
+    if(scrollAccum >= nextThreshold && (now - lastStrikeAt) > 1500){
+      scrollAccum = 0;
+      nextThreshold = 680 + Math.random() * 420;
+      lastStrikeAt = now;
+      var side = (scrollStrikes === 0) ? firstSide : -firstSide;
+      scrollStrikes++;
+      fireEdgeStrike(side);
+      if(scrollStrikes >= maxScrollStrikes){
+        window.removeEventListener('scroll', onScrollThunder);
+      }
+    }
+  }
+  window.addEventListener('scroll', onScrollThunder, { passive: true });
+
+  // Hook hero lightning bolt click to also unleash an instant SVG strike!
+  var heroBolt = document.getElementById('bolt-surge-btn');
+  if(heroBolt){
+    heroBolt.addEventListener('click', function(){
+      heroBolt.classList.add('is-spark');
+      setTimeout(function(){ heroBolt.classList.remove('is-spark'); }, 260);
+      fireEdgeStrike(-1);
+      setTimeout(function(){ fireEdgeStrike(1); }, 85);
+    });
+  }
+})();
+
+/* ==================== LIVE PERFORMANCE NAVIGATION TIMING SIGNATURE ==================== */
+(function(){
+  var el = document.getElementById('perf-sig');
+  if(!el || !window.performance) return;
+  function reportTiming(){
+    var ms = 0;
+    if(typeof performance.getEntriesByType === 'function'){
+      var entries = performance.getEntriesByType('navigation');
+      if(entries && entries.length){
+        var nav = entries[0];
+        var raw = (nav.domContentLoadedEventEnd > 0 ? nav.domContentLoadedEventEnd : nav.responseEnd) - nav.startTime;
+        if(raw > 0) ms = Math.round(raw);
+      }
+    }
+    if(ms <= 0 && typeof performance.now === 'function'){
+      ms = Math.max(1, Math.round(performance.now()));
+    }
+    if(ms > 0) el.textContent = 'rendered in ' + ms + ' ms';
+  }
+  if(document.readyState === 'complete') setTimeout(reportTiming, 0);
+  else window.addEventListener('load', function(){ setTimeout(reportTiming, 0); }, { once: true });
 })();
 </script>
 </body>
